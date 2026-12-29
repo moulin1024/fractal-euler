@@ -110,10 +110,38 @@ any singular point.
 \input{induction}
 \input{geometry}
 \input{directions}
-\section{Open problems}\label{sec:discussion}
+\section{Summary and discussion}\label{sec:discussion}
 
-The constructions of Theorems~\ref{thm:fractal-blowup}
-and~\ref{thm:directional-regularity} leave two natural questions open.
+We have constructed smooth, unforced periodic solutions of
+\eqref{eq:euler} that blow up on a compact set of any prescribed
+Hausdorff dimension $0\le D\le3$ and stay close to a given smooth field
+in every $W^{1,p}$ norm with $p<\infty$ up to the blowup time
+(Theorem~\ref{thm:fractal-blowup}). Near the singular set the normalized
+gradient has a rank-one limit, and the vorticity direction is Dini
+continuous but not uniformly H\"older continuous
+(Theorem~\ref{thm:directional-regularity}). The construction arranges
+localized Craik--Criminale waves in a synchronized tree. The number and
+placement of the children determine $D$, while the bounds for a single
+step do not depend on their number.
+
+These solutions limit what a regularity criterion for \eqref{eq:euler}
+can assert. In contrast to the partial regularity theorem for the
+Navier--Stokes equations \cite{CKN82}, there is no bound below three on
+the Hausdorff dimension of the singular set. In the
+Beale--Kato--Majda criterion \cite{BKM84}, the maximum norm of the
+vorticity cannot be replaced by an $L^p$ norm with $p<\infty$. Nor does
+it prevent blowup if the vorticity direction has the modulus of
+continuity $[\log(e/r)]^{-m}$ near the singular set, however large $m$
+is. A H\"older bound, on the other hand, cannot hold for these solutions:
+together with the $L^p$ bounds, it would keep the vorticity bounded along
+the singular trajectories (Proposition~\ref{prop:dini-holder}).
+
+Our results leave several questions open. The initial data that lead to
+blowup are dense in the sense explained after
+Theorem~\ref{thm:fractal-blowup}, but we do not know whether the blowup is
+stable under small perturbations of the data. We also do not describe the
+solution near the singular set after the blowup time. Two further
+questions concern the sharpness of the two theorems.
 
 \begin{openproblem}[Positive-volume blowup]
 Can smooth, unforced periodic solutions of \eqref{eq:euler} blow up on
@@ -130,6 +158,12 @@ Dini modulus $[\log(e/r)]^{-m}$ of
 Theorem~\ref{thm:directional-regularity} and uniform H\"older
 continuity?
 \end{openproblem}
+
+\section*{AI disclosure}
+
+Claude Opus 5.6 (Anthropic) was used to search for the blowup solution, to
+develop the proof, to write the manuscript, and to write the Lean
+formalization.
 
 \appendix
 \input{handover}
