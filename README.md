@@ -29,3 +29,7 @@ lake exe cache get
 ```
 
 Theorems 2.1 and 2.2 have end-to-end proofs, collected in [main_theorems](lean/FractalPaper/AssembleMain.lean). They depend only on Lean's three standard axioms `propext`, `Classical.choice` and `Quot.sound`. The project also proves companion results on maximal deviations in moving frames, continuation criteria and frozen models, which are not part of the paper. Some steps are proved differently in Lean and in the paper. The [Lean README](lean/README.md#differences-from-the-paper) lists these differences.
+
+## License
+
+The paper and the Lean code in this repository are released under the [MIT license](LICENSE). It does not cover the libraries that Lake downloads, such as mathlib and EulerBlowupPublic.
