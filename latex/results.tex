@@ -1,0 +1,114 @@
+\section{Introduction}\label{sec:main}
+
+The unforced three-dimensional incompressible Euler equations
+\begin{equation}\label{eq:euler}
+ \partial_t u+(u\cdot\nabla)u+\nabla P=0,\qquad
+ \divg u=0,\qquad \omega=\curl u,
+\end{equation}
+posed on the flat torus $\T^3=(\R/2\pi\Z)^3$, govern the motion of an
+ideal incompressible fluid. Whether smooth initial data, without
+boundaries or external forcing, can develop a singularity in finite time
+has long been a central question of mathematical fluid dynamics.
+Classical analysis constrains such a singularity in two ways. The
+Beale--Kato--Majda criterion \cite{BKM84} and its refinements in
+$\mathrm{BMO}$ and dyadic Littlewood--Paley spaces
+\cite{KT00,Planchon03} quantify the blowup of vorticity magnitude and
+frequency cascades. Constantin, Fefferman, and Majda \cite{CFM96} and
+Deng, Hou, and Yu \cite{DHY05} showed that local regularity of the
+vorticity direction $\omega/|\omega|$ and coherence of vortex-line
+stretching strongly inhibit blowup. For the three-dimensional
+Navier--Stokes equations, the partial regularity theorem of Caffarelli,
+Kohn, and Nirenberg \cite{CKN82} also restricts the singular set to have
+zero one-dimensional parabolic Hausdorff measure. The inviscid equations
+\eqref{eq:euler} have no viscous dissipation, and no analytical upper
+bound on the Hausdorff dimension of a singular set has been available.
+
+Over the past decade, finite-time singularities have been constructed in
+several settings.
+Motivated by the boundary-driven vortex-stretching scenario of Luo and
+Hou \cite{LH14}, Elgindi \cite{Elgindi21} proved finite-time blowup for
+unforced $C^{1,\alpha}$ solutions on $\R^3$ without swirl, and Chen and
+Hou \cite{CH22} established stable nearly self-similar blowup for smooth
+solutions in the presence of a solid boundary. In parallel, a multiscale
+cascade paradigm emerged from forced problems: C\'ordoba and
+Mart\'inez-Zoroa \cite{CMZ23} constructed blowup for 3D Euler with a
+uniform $C^{1,\frac12-\varepsilon}\cap L^2$ external force (and, with
+Zheng \cite{CMZZ23}, unforced singularities in
+$C^\infty(\R^3\setminus\{0\})\cap C^{1,\alpha}\cap L^2$). In 2026, this
+multiscale wave-amplification program reached smooth data: first
+obtaining uniformly space-time smooth forcing in fluid models
+\cite{ABC26ipm}, and subsequently establishing finite-time blowup for smooth, unforced
+three-dimensional Euler flows—via oscillatory layers on $\R^3$ by Zheng
+\cite{Zheng26}, via localized Craik--Criminale shear waves \cite{CC86}
+and an endpoint method on $\T^3$ by Alp\"oge, Buckmaster, and
+Coiculescu \cite{ABC26}, and in a moving-particle framework establishing
+density of blowup data and terminal regularity by Jaswal
+\cite{Jaswal26}.
+
+These constructions target isolated point singularities or symmetric
+geometries. Once blowup of smooth unforced flows is known, two questions
+arise:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item \emph{Fractal geometry of the singular set.} In the absence of a
+Caffarelli--Kohn--Nirenberg bound, can the singular set have arbitrary
+Hausdorff dimension $D\in[0,3]$, even full dimension $D=3$ with zero
+three-dimensional volume?
+\item \emph{Directional regularity and fixed-time stealth.} In view of
+the Constantin--Fefferman--Majda criterion, how smooth can the vorticity
+direction remain up to blowup, and does any $W^{1,p}$ norm with
+$p<\infty$ detect the singularity at a fixed time?
+\end{enumerate}
+
+We address both questions with a single construction based on synchronized
+trees of localized Craik--Criminale shear waves
+(Figure~\ref{fig:blowup-morphology}). Addressing~\textup{(1)}, we
+construct smooth unforced periodic Euler flows with \emph{fractal
+blowup}, arbitrarily close to any prescribed smooth divergence-free
+field $v$ on $\T^3$ and near any point $z\in\T^3$. Their first singular
+set is a compact set of any prescribed Hausdorff dimension $0\le D\le3$
+(a point for $D=0$, a Cantor set otherwise), with zero volume even at
+$D=3$. The particle flow extends to a volume-preserving homeomorphism
+preserving this dimension, the vorticity diverges uniformly along every
+space-time approach to the singular set, and away from it the solution
+continues smoothly across the blowup time.
+
+\input{fig_blowup}
+
+Turning to~\textup{(2)}, near the singular set the normalized velocity
+gradient approaches a rank-one limit and the vorticity direction
+$\omega/|\omega|$ extends \emph{Dini continuously} up to blowup while
+failing every positive-order spatial H\"older bound. The terminal
+velocity is not differentiable at any singular point. Moreover, this
+singularity is stealthy at fixed times: in every
+$W^{1,p}$ norm ($1\le p<\infty$) and in the super-polynomial Orlicz
+gauges of~\eqref{eq:orlicz}, the solution stays arbitrarily close to the smooth background $v$
+up to the blowup time (Figure~\ref{fig:stealth-comparison}).
+
+\emph{This fixed-time stealth separates our solutions from the earlier
+ones, already for a single singular point ($D=0$).} The solutions of
+\cite{ABC26} and \cite{Jaswal26}, with the large parameter of their
+construction large enough, converge in $H^1$ at the blowup time, but
+their terminal vorticity lies in no $L^p$ with $p>2$
+\cite[Theorem~1.5]{Jaswal26}. Since the velocity converges uniformly, a
+bounded sequence of $W^{1,p}$ norms would place the terminal velocity in
+$W^{1,p}$. Hence for every $p>2$ their $W^{1,p}$ norm diverges as
+$t\uparrow T$ and detects the blowup at fixed times. Our solutions stay
+close to $v$ in all these norms, up to and including the blowup time.
+The difference lies in the choice of scales. In
+\cite{ABC26,Jaswal26} a wave of frequency $\lambda$ reaches a gradient of
+order $\lambda^{1/4}$ on a fraction $\lambda^{-1/2}$ of its packet, up
+to factors $\lambda^{o(1)}$, and these two effects balance exactly at
+$p=2$. In our construction the total volume of the packets of each
+generation is eventually smaller than every fixed power of the inverse
+gradient (Lemma~\ref{lem:volume}), so no finite $p$ is critical.
+
+\paragraph{Organization of the paper.}
+Section~\ref{sec:results} states the main results and outlines the
+construction, and Section~\ref{sec:notation} fixes the notation and the
+parameters. Section~\ref{sec:engine} constructs a single step, and
+Section~\ref{sec:induction} closes the induction on the tree.
+Theorem~\ref{thm:fractal-blowup} is proved in Section~\ref{sec:packing},
+with the divergence of the vorticity along singular trajectories
+supplied by Section~\ref{sec:joint-blowup}, where
+Theorem~\ref{thm:directional-regularity} is proved. Open problems follow
+in Section~\ref{sec:discussion}.

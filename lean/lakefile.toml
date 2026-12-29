@@ -1,0 +1,19 @@
+name = "fractal_paper"
+version = "0.1.0"
+defaultTargets = ["FractalPaper"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+# Fork of mcoiculescu/EulerBlowupPublic, branch without-odd-symmetry.
+[[require]]
+name = "TorusEuler"
+git = "https://github.com/moulin1024/EulerBlowupPublic.git"
+rev = "bcb790b5d460e24a5ae5b9bd460a2647833577e2"
+subDir = "formalization/lean"
+
+[[lean_lib]]
+name = "FractalPaper"

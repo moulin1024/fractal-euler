@@ -1,0 +1,85 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[>=stealth]
+\definecolor{ssblue}{HTML}{3B6998}
+\definecolor{stealthred}{HTML}{A4243B}
+\definecolor{eulerianochre}{HTML}{C67B1F}
+
+% Panel (a): 0 <= D <= 2 (single peak plane)
+\begin{scope}[shift={(0,0)}]
+  \draw[black!30, rounded corners=1.5pt, line width=0.5pt] (0,0) rectangle (3.65,3.25);
+  \node[font=\footnotesize, text=black!85] at (1.825,2.92) {(a) $0\le D\le 2$};
+
+  \fill[ssblue!14, draw=ssblue!70, line width=0.55pt]
+    (0.42,1.15) -- (2.82,1.15) -- (3.24,1.98) -- (0.84,1.98) -- cycle;
+  \foreach \i in {0,1,2,3}{
+    \foreach \j in {0,1,2}{
+      \fill[ssblue] ({0.80 + 0.56*\i + 0.12*\j}, {1.32 + 0.22*\j}) circle (1.55pt);
+    }
+  }
+  % Mesh spacing a_j^{mesh}
+  \draw[black!75, <->, line width=0.5pt] (0.80,1.02) -- (1.36,1.02);
+  \node[below, font=\scriptsize, text=black!80] at (1.08,1.00) {$a_j^{\rm mesh}$};
+
+  \node[font=\scriptsize, text=ssblue!95!black] at (1.825,0.34) {single peak plane};
+\end{scope}
+
+% Panel (b): 2 < D <= 5/2 (m_j^\parallel parallel peak planes)
+\begin{scope}[shift={(4.10,0)}]
+  \draw[black!30, rounded corners=1.5pt, line width=0.5pt] (0,0) rectangle (3.65,3.25);
+  \node[font=\footnotesize, text=black!85] at (1.825,2.92) {(b) $2 < D\le 5/2$};
+
+  \foreach \z in {0.0, 0.44, 0.88, 1.32}{
+    \fill[eulerianochre!14, draw=eulerianochre!75, line width=0.5pt]
+      (0.38,0.82+\z) -- (2.68,0.82+\z) -- (3.08,1.28+\z) -- (0.78,1.28+\z) -- cycle;
+    \foreach \i in {0,1,2,3}{
+      \foreach \j in {0,1}{
+        \fill[eulerianochre!90!black] ({0.76 + 0.54*\i + 0.14*\j}, {0.94+\z + 0.18*\j}) circle (1.25pt);
+      }
+    }
+  }
+  % Plane spacing d_j^\parallel
+  \draw[black!75, <->, line width=0.5pt] (3.20,1.28) -- (3.20,1.72);
+  \node[right, font=\scriptsize, text=black!80, inner sep=1.5pt] at (3.22,1.50) {$d_j^\parallel$};
+
+  \node[font=\scriptsize, text=eulerianochre!95!black] at (1.825,0.34) {$m_j^\parallel$ peak planes};
+\end{scope}
+
+% Panel (c): 5/2 < D <= 3 (n_j offset layers inside band width w_j)
+\begin{scope}[shift={(8.20,0)}]
+  \draw[black!30, rounded corners=1.5pt, line width=0.5pt] (0,0) rectangle (3.65,3.25);
+  \node[font=\footnotesize, text=black!85] at (1.825,2.92) {(c) $5/2 < D\le 3$};
+
+  \foreach \z in {0.0, 0.96}{
+    \fill[stealthred!9, draw=stealthred!55, line width=0.45pt]
+      (0.38,0.78+\z) -- (2.66,0.78+\z) -- (3.06,1.20+\z) -- (0.78,1.20+\z) -- cycle;
+    \fill[stealthred!17, draw=stealthred!75, line width=0.5pt]
+      (0.38,1.16+\z) -- (2.66,1.16+\z) -- (3.06,1.58+\z) -- (0.78,1.58+\z) -- cycle;
+    \draw[stealthred!55, line width=0.4pt] (0.38,0.78+\z) -- (0.38,1.16+\z);
+    \draw[stealthred!55, line width=0.4pt] (2.66,0.78+\z) -- (2.66,1.16+\z);
+    \draw[stealthred!55, line width=0.4pt] (3.06,1.20+\z) -- (3.06,1.58+\z);
+    \foreach \dz in {0.0, 0.13, 0.26}{
+      \foreach \i in {0,1,2,3}{
+        \fill[stealthred] ({0.82 + 0.50*\i + 0.16*\dz}, {0.96+\z+\dz}) circle (1.2pt);
+      }
+    }
+  }
+  % Band thickness w_j and layer spacing b_j^{lay}
+  \draw[black!75, <->, line width=0.5pt] (3.18,1.20) -- (3.18,1.58);
+  \node[right, font=\scriptsize, text=black!80, inner sep=1.5pt] at (3.20,1.39) {$w_j$};
+  \draw[stealthred!90!black, <->, line width=0.45pt] (3.18,2.16) -- (3.18,2.34);
+  \node[right, font=\tiny, text=stealthred!90!black, inner sep=1.5pt] at (3.20,2.25) {$b_j^{\rm lay}$};
+
+  \node[font=\scriptsize, text=stealthred!95!black] at (1.825,0.34) {$n_j$ layers per band};
+\end{scope}
+\end{tikzpicture}
+\caption{Three geometric packing regimes inside a parent plateau
+$B_{r_{j-1}}(\alpha_u)$ (Lemma~\ref{lem:bands}, scales compressed).
+\textup{(a)}~A single peak plane reaches $0\le D\le2$.
+\textup{(b)}~Stacking $m_j^\parallel$ parallel peak planes at spacing
+$d_j^\parallel$ adds up to $1/2$.
+\textup{(c)}~Placing $n_j$ offset layers at spacing $b_j^{\rm lay}$
+inside each band of width $w_j$ supplies the final $1/2$, while the
+deficit in \eqref{eq:band-layers} forces zero volume even at $D=3$.}
+\label{fig:packing-regimes}
+\end{figure}

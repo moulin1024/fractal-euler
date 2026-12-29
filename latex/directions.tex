@@ -1,0 +1,453 @@
+\section{Blowup, directions, and nondifferentiability}\label{sec:joint-blowup}
+
+In this section we prove Theorem~\ref{thm:directional-regularity}
+(together with the joint space-time vorticity divergence in
+Theorem~\ref{thm:fractal-blowup}\textup{(i)}). Near a singular
+trajectory, the velocity gradient is a sum of rank-one shear matrices,
+one from each generation, which could in principle cancel. We show that
+no cancellation occurs: the oriented amplitude--wavevector pairs of
+successive generations differ by summable amounts
+(Lemma~\ref{lem:frame-align}), and the profile weights are nonnegative
+up to a summable error, trapping the full gradient inside a narrow cone
+around a fixed rank-one matrix $a_*k_*^T$ throughout a space-time tube
+(Proposition~\ref{prop:tube-cone}). From this cone estimate we deduce
+Dini directional continuity together with the failure of every
+positive-order uniform spatial H\"older bound
+(Proposition~\ref{prop:dini-holder}), and finally the divergence of
+terminal difference quotients of $u_T$
+(Corollary~\ref{prop:terminal-nondiff}).
+
+Throughout this section we fix a single solution constructed in
+Section~\ref{sec:packing} and work in normalized time until the final
+rescaling. For each node $w\in V_i$, let
+$\mathcal E_w(t):=(\hat a_w(t),\hat k_w(t))$ denote its oriented
+orthonormal pair, equipped with the distance equal to the sum of the
+two Euclidean distances.
+
+\subsection{Aligned frames and the singular cone}
+
+Comparing frames solely at the clock instants $s_i$ would leave a gap
+during the growth window of generation $i+1$. We therefore control the
+frame drift across the entire interval on which a child wave carries
+non-negligible amplitude.
+
+\begin{lemma}[Frame alignment along tree paths]\label{lem:frame-align}
+For each generation $i\ge0$, each parent $w\in V_i$, and each child
+$v\in V_{i+1}$ of $w$, the oriented pairs satisfy the parent drift bound
+\begin{equation}\label{eq:node-drift}
+ \sup_{s_i\le t\le T_i}|\mathcal E_w(t)-\mathcal E_w(s_i)|
+ \le C M_{i-1}^4 M_i^{-1/4}=C M_i^{-0.24},
+\end{equation}
+and, in the rescaled handover variable
+$\tau=\sqrt{2b_w M_i}(t-s_i)\in[0,\tau_*]$ of
+Appendix~\ref{app:handover} with $\kappa=\kappa_w$, the transfer bounds
+\begin{equation}\label{eq:completed-turn}
+ |\mathcal E_v(t)-\mathcal E_w(t)|\le C
+ \begin{cases}
+  \sqrt{\bar\kappa_i}+M_i^{-1/6},
+       &\kappa^{-3/4}\le\tau<\tau_*,\\
+  \bar\kappa_i/D_i^2+M_i^{-1/6}, &\tau=\tau_*,
+ \end{cases}
+\end{equation}
+and the early-transfer amplitude bound
+\begin{equation}\label{eq:early-turn}
+ G_v(t)\le C M_{i+1}\exp(-c\bar\kappa_i^{-1/4})
+       \le C M_{i+1}^{-3}\qquad(0\le\tau\le\kappa^{-3/4}).
+\end{equation}
+Consequently, for every $\alpha\in\Sigma_{\rm lag}$ with level-$j$
+ancestor $v_j=v_j(\alpha)$ and terminal image $x_*=X(T_*,\alpha)$, the
+orthogonal unit pair
+\[
+ (a_*,k_*)(x_*):=\lim_{j\to\infty}\mathcal E_{v_j}(s_j)
+\]
+exists uniformly on $\Sigma_{\rm phys}$. Moreover, every limiting pair
+passing through $v_j$—and every subsequent pair $\mathcal E_v(t)$ along
+such a path with $\tau\ge\kappa^{-3/4}$—lies within $Ce^{-c'j^3}$ of
+$\mathcal E_{v_j}(s_j)$, with constants independent of the number of
+paths.
+\end{lemma}
+
+\begin{proof}
+We establish the three single-step estimates
+\eqref{eq:node-drift}--\eqref{eq:early-turn} and then sum them along
+tree paths.
+
+\emph{Step 1 (Parent drift and completed turn).}
+For any $w\in V_i$, the reference ODE~\eqref{eq:engine-reference}
+together with the prior gradient bound $O(M_{i-1}^4)$ and the duration
+bound $T_i-s_i\le M_i^{-1/4}$ immediately yields~\eqref{eq:node-drift}.
+
+Now let $v\in V_{i+1}$ be a child of $w\in V_i$, and work on
+$[s_i,s_{i+1}]$ in the handover coordinates of
+Appendix~\ref{app:handover} with $\kappa:=\kappa_w$,
+$\ell:=\sqrt{M_i/(2b_w)}$, $\tau:=\sqrt{2b_w M_i}(t-s_i)$, and
+$\tau_*:=D_w^{\rm eff}/\kappa$. By Proposition~\ref{prop:tree-sync} and
+its proof, we have $D_w^{\rm eff}\asymp D_i$, $D_w^{\rm eff}\ge1$,
+$\kappa\asymp\bar\kappa_i$, $J:=2+\tau_*\le M_i^{1/10000}$, and
+$\epsilon\le M_i^{-1/5}$. Setting $d:=\kappa\tau$,
+$Q:=1+\kappa\tau^2/2$, and $r^2:=1+Q^2$, the projection formulas
+\eqref{eq:handover-projections} express the child directions in the
+moving parent frame as the normalizations of
+\[
+ (1,\alpha/\ell,\psi/\ell),\qquad
+ (-d/\ell,Q,1)+O(\epsilon J^5),\qquad
+ |\alpha|+|\psi|\le CJ^2,
+\]
+where the positive first coordinate uses $X>0$ from
+Appendix~\ref{app:handover}. Their distance to the parent pair is
+therefore at most $C(Q^{-1}+J^2/\ell+\epsilon J^5)$. Since
+$Q\ge\kappa^{-1/2}/2$ for $\tau\ge\kappa^{-3/4}$ and
+$Q\ge(D_w^{\rm eff})^2/(2\kappa)$ at $\tau=\tau_*$, we obtain both
+cases of~\eqref{eq:completed-turn}.
+
+\emph{Step 2 (Amplitude suppression during the early turn).}
+On the initial range $0\le\tau\le\kappa^{-3/4}$ the directions are not
+yet aligned, so we bound the entire child amplitude $G_v(t)$. By the
+frozen scalar equation~\eqref{eq:frozen-scalar}, the logarithmic
+derivative $g:=\bar z'/\bar z$ solves $g'=r^{-2}+d^2r^{-4}-g^2$ with
+$g(0)=1$. Because $1/r$ starts below $g(0)=1$ and satisfies
+$(1/r)'=-Qd/r^3\le0$, it is a subsolution, whence $g\ge1/r$ on
+$[0,\tau_*]$. On the subinterval
+$[\kappa^{-3/4},2\kappa^{-3/4}]\subset[0,\tau_*]$, we have
+$\kappa r^2\le\kappa+(\sqrt\kappa+2)^2\le10$; integrating $g\ge1/r$
+across this subinterval yields a logarithmic gain of at least
+$c\kappa^{-1/4}$. Comparing the growth estimate~\eqref{eq:handover-growth}
+at $\tau$ and $\tau_*$ (using $G_v(s_{i+1})=M_{i+1}$ and monotonicity
+of $\bar z$) gives the first inequality in~\eqref{eq:early-turn}. The
+second inequality follows because
+$\sigma_{i+1}\bar\kappa_i^{1/4}\le400q^3 e^{-q^2/4}400^i e^{-ci^3}$
+tends to zero uniformly in $i\ge0$ as $Q_{-1}$ grows, by the parameter
+schedule following~\eqref{eq:F1}.
+
+\emph{Step 3 (Summation along paths).}
+Summing one drift~\eqref{eq:node-drift} and one endpoint
+turn~\eqref{eq:completed-turn} per generation, and using
+$\bar\kappa_i\le e^{-q^2-ci^3}$, shows that the tail from generation
+$j$ onward is bounded by $Ce^{-c'j^3}$, even when one last incomplete
+transfer in the first case of~\eqref{eq:completed-turn} is included.
+Hence $(a_*,k_*)(x_*)$ exists uniformly on $\Sigma_{\rm phys}$, is an
+orthogonal unit pair, and stays within $Ce^{-c'j^3}$ of
+$\mathcal E_{v_j}(s_j)$ (along with every later active pair on paths
+through $v_j$).
+\end{proof}
+
+We next decompose each gradient increment into a nonnegative rank-one
+part plus a summable error, localize all late packets meeting a small
+tube around a singular trajectory, and sum the positive weights to
+obtain the uniform cone estimate.
+
+\begin{proposition}[Non-cancellation and the rank-one tube cone]\label{prop:tube-cone}
+Set $\varpi_j:=L_j^{-2}$ for each $j\ge0$. Then the following
+statements hold:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item \emph{Nonnegative increment decomposition.}
+For every generation $i\ge1$ and every $(t,x)\in[0,T_*]\times\T^3$,
+there exist a scalar weight $m_i^+(t,x)\ge0$ (which vanishes outside
+$\bigcup_{v\in V_i}\cS_{i,v}(t)$ and during the early-turn window
+$0\le\tau\le\kappa^{-3/4}$) and a remainder $\mathcal R_i(t,x)$ such
+that
+\begin{equation}\label{eq:positive-increment}
+ \nabla\Delta U_i=m_i^+\,\hat a_v\hat k_v^T+\mathcal R_i,\qquad
+ m_i^+\ge0,\qquad \|\mathcal R_i\|_\infty\le C M_i^{-3},
+\end{equation}
+where $v\in V_i$ is the unique node with $x\in\cS_{i,v}(t)$ whenever
+$m_i^+(t,x)>0$.
+\item \emph{Tube cone estimate.}
+Let $\alpha\in\Sigma_{\rm lag}$ have level-$j$ ancestor $v_j$ and
+terminal image $x_*=X(T_*,\alpha)$, and set $P_*:=a_*(x_*)k_*(x_*)^T$,
+$n_*:=k_*(x_*)\times a_*(x_*)$, and
+$B(t,x):=G_{v_j}(t)+\sum_{i>j}m_i^+(t,x)$. Then for all sufficiently
+large $j$ and every $(t,x)$ in the tube
+\[
+ s_j\le t<T_*,\qquad |x-X(t,\alpha)|\le\varpi_j,
+\]
+every generation-$i$ packet ($i>j$) meeting $(t,x)$ descends from
+$v_j$, and
+\begin{equation}\label{eq:tube-cone}
+ \|A-BP_*\|_{\rm op}+|\omega-Bn_*|\le\varepsilon_j B,\qquad
+ B\ge\frac{M_j}{2},\qquad \varepsilon_j:=C e^{-cj^3}.
+\end{equation}
+\item \emph{Joint space-time blowup.}
+Uniformly in $x_*\in\Sigma_{\rm phys}$, as $(t,x)\to(T_*,x_*)$ with
+$t<T_*$, we have $|\omega(t,x)|\to\infty$,
+$A/\|A\|_{\rm op}\to P_*$, $\omega/|\omega|\to n_*$, and
+$|\omega|/\|A\|_{\rm op}\to1$. Moreover, $\omega_T\notin L^\infty$,
+and there exists a relative neighborhood of $\{T_*\}\times\Sigma_{\rm phys}$
+in $[0,T_*]\times\T^3$ on which both $\|A\|_{\rm op}\ge1$ and
+$|\omega|\ge1$ for $t<T_*$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We verify~\textup{(i)}--\textup{(iii)} in turn.
+
+\emph{Step 1 (Nonnegative increment decomposition).}
+At any $(t,x)\in[0,T_*]\times\T^3$, at most one transported ball
+$\cS_{i,v}(t)$ of a given generation $i\ge1$ contains $x$. On
+$\cS_{i,v}(t)$, let $\theta\in[0,1]$ denote the transported spatial
+cutoff and define
+$m_i^+:=\chi_i\theta G_v\big(f'_{\delta_i}(\phi/h_i)\big)_+$, setting
+$m_i^+:=0$ outside $\bigcup_{v\in V_i}\cS_{i,v}(t)$ and throughout the
+early-turn window~\eqref{eq:early-turn} of its transfer from level
+$i-1$. When $m_i^+=0$, no choice of $v$ is needed. Before activation
+the error is controlled by~\eqref{eq:early}. During the active window,
+the gradient expansion~\eqref{eq:gradient-expansion} carries an error
+of at most $C L_i^{-1/3}$ by~\eqref{eq:F2}; replacing the local
+rank-one product inside the envelope by $a_v k_v^T$ costs at most
+$C K_i^{16}L_{i-1}\rho_i=C M_i^{-160}$ by~\eqref{eq:slow-close}; the
+negative part of $f'_{\delta_i}$ contributes at most
+$C\delta_i M_i=C M_i^{-3}$; and the positive part discarded during the
+early turn is bounded by $C M_i^{-3}$ via~\eqref{eq:early-turn}.
+Summing these four bounds yields~\eqref{eq:positive-increment}. Note
+that at any fixed $t<T_*$, only finitely many $m_i^+$ can be nonzero.
+
+\emph{Step 2 (Ancestor localization and tube cone).}
+Fix $\alpha\in\Sigma_{\rm lag}$ and $(t,x)$ in the level-$j$ tube
+$s_j\le t<T_*$, $|x-X(t,\alpha)|\le\varpi_j$. By~\eqref{eq:flow-tail},
+we have $|x-X_j(t,\alpha)|\le\varpi_j+C L_{j+1}^{-0.48}$. Multiplying
+by the Bernstein bound $\|\nabla^2 U_j\|_\infty\le C L_j M_j^4$ gives
+$o(1)$, so~\eqref{eq:G3-branch} at $\alpha$ implies
+\[
+ \nabla U_j(t,x)=G_{v_j}(t)\hat a_{v_j}(t)\hat k_{v_j}(t)^T
+  +O(M_{j-1}^4+1),\qquad G_{v_j}(t)\ge\frac{M_j}{2}
+\]
+for all sufficiently large $j$, as in~\eqref{eq:terminal-peak}.
+
+Now suppose that $i>j$ and $x=X_{i-1}(t,\beta)\in\cS_{i,v}(t)$ for some
+$v\in V_i$ and $\beta\in\overline B_{\rho_i}(\alpha_v)$. Using
+$|X_j(t,\beta)-x|\le C L_{j+1}^{-0.48}$ from~\eqref{eq:flow-tail}
+together with the inverse Lipschitz bound for $X_j$ in
+\eqref{eq:step-output}, we obtain
+\begin{equation}\label{eq:tube-ancestor}
+ |\beta-\alpha|\le C M_j^4(\varpi_j+L_{j+1}^{-0.48})=o(\rho_j),
+\end{equation}
+because $M_j^4\varpi_j/\rho_j=\exp(324\sigma_j+Q_{j-1}-2Q_j)\to0$. By
+\eqref{eq:plateau-radius}, every descendant ball nests inside the
+level-$j$ ball of its level-$j$ ancestor, while distinct level-$j$
+balls are separated by at least $10\rho_j$ by~\eqref{eq:flat-sep}.
+Hence $v$ must descend from $v_j$. (The same comparison at $t=T_*$
+using two copies of $X$ shows that any two points of $\Sigma_{\rm phys}$
+at distance at most $\varpi_j$ share a common level-$j$ ancestor.)
+
+By Lemma~\ref{lem:frame-align}, every pair $(\hat a_v,\hat k_v)$
+carrying a positive weight $m_i^+(t,x)>0$ with $i>j$ differs from
+$(a_*,k_*)(x_*)$ by at most $C e^{-cj^3}$. Recall that for
+$A_{lm}=\partial_m u_l$, the linear curl operator maps $ak^T$ to
+$k\times a$. Summing~\eqref{eq:positive-increment} over $i>j$ and
+using $M_{j-1}^4/M_j=M_j^{-0.99}$ yields~\eqref{eq:tube-cone}. Because
+$\|P_*\|_{\rm op}=|n_*|=1$, the normalized limits and the ratio
+$|\omega|/\|A\|_{\rm op}$ have errors $O(\varepsilon_j)$ throughout the
+tube, and $1/|\omega|\le4/M_j$ for all large $j$.
+
+\emph{Step 3 (Joint space-time blowup).}
+Let $V:=\sup_{t<T_*}\|u(t)\|_\infty<\infty$. Whenever $t<T_*$ and
+$|x-x_*|+(T_*-t)\le\varpi_j/(1+V)$, we have
+$|X(t,\alpha)-x_*|\le V(T_*-t)$ and
+$T_*-s_j\ge\bar\Omega_j^{-1}\gg\varpi_j$, so $(t,x)$ lies in the
+level-$j$ tube of $\alpha$. Letting $j\to\infty$ proves the uniform
+joint space-time limits in~\textup{(iii)} and provides a relative
+neighborhood of $\{T_*\}\times\Sigma_{\rm phys}$ on which
+$\|A\|_{\rm op}\ge1$ and $|\omega|\ge1$ for $t<T_*$. At regular points
+of the terminal slice $t=T_*$ inside a smaller ball around $x_*$,
+Lemma~\ref{lem:local-continuation} shows that $\omega_T$ is the locally
+uniform limit of $\omega(t)$ off the closed null set $\Sigma_{\rm phys}$;
+hence $|\omega_T|\ge M_j/4$ almost everywhere in a ball around $x_*$
+for every large $j$, proving $\omega_T\notin L^\infty$
+(Figure~\ref{fig:tube-cone}).
+\end{proof}
+
+\input{fig_tube_cone}
+
+\subsection{Dini continuity and failure of H\"older bounds}
+
+We now show that the normalized gradient, vorticity direction, and
+reciprocal vorticity magnitude extend Dini continuously to a relative
+neighborhood of $\{T_*\}\times\Sigma_{\rm phys}$ with an arbitrary
+logarithmic modulus, yet cannot satisfy any positive-order uniform
+spatial H\"older bound near any terminal singular point.
+
+\begin{proposition}[Dini directional regularity and H\"older obstruction]\label{prop:dini-holder}
+Restrict the relative neighborhood of $\{T_*\}\times\Sigma_{\rm phys}$
+from Proposition~\ref{prop:tube-cone}\textup{(iii)} to $t>T_*/2$, and
+for $t<T_*$ define
+\[
+ \mathcal D(t,x):=\left(\frac{A}{\|A\|_{\rm op}},\
+ \frac{\omega}{|\omega|},\ \frac{1}{|\omega|}\right).
+\]
+Then:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item \emph{Arbitrary logarithmic Dini modulus.}
+The map $\mathcal D$ and the ratio $|\omega|/\|A\|_{\rm op}$ extend
+continuously to this relative neighborhood (with $1/|\omega|=0$ on
+$\{T_*\}\times\Sigma_{\rm phys}$). For every $m>0$, there exists a
+constant $C_{u,m}>0$ (depending on the fixed solution and $m$) such
+that between any two points $(t,x),(t',x')$ in the neighborhood at
+small distance $r=|t-t'|+|x-x'|>0$, the oscillations of $\mathcal D$
+and $|\omega|/\|A\|_{\rm op}$ are bounded by $C_{u,m}[\log(e/r)]^{-m}$,
+and $(a_*,k_*)$ obeys the same modulus on $\Sigma_{\rm phys}$.
+\item \emph{Failure of every spatial H\"older bound.}
+On any neighborhood of any terminal singular point
+$x_*\in\Sigma_{\rm phys}$, neither $\omega/|\omega|$ nor
+$A/\|A\|_{\rm op}$ satisfies a spatial H\"older bound of any positive
+order $\gamma>0$ uniform as $t\uparrow T_*$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We first prove the two-point oscillation bound by splitting according
+to whether either point enters a late packet, then convert the decay
+rate into a logarithmic modulus, and finally establish the H\"older
+obstruction via the Biot--Savart stretching integral.
+
+\emph{Step 1 (Two-point oscillation for $t,t'<T_*$).}
+Fix $(t,x)$ and $(t',x')$ in the neighborhood with $t,t'<T_*$ and
+distance $0<r=|t-t'|+|x-x'|\le\varpi_j$. We claim that
+$|\mathcal D(t,x)-\mathcal D(t',x')|\le Ce^{-cj^3}$.
+
+\emph{Case 1: One point lies in a late packet.}
+Suppose without loss of generality that $(t,x)\in\cS_{i,v}(t)$ for some
+$i>j$ and $v\in V_i$. Then necessarily $t\ge s_j$. Because every node
+in the trees of Section~\ref{sec:packing} admits an infinite
+descendant path, we may choose $\alpha\in\Sigma_{\rm lag}$ passing
+through $v$. By the Lipschitz bound for $X_{i-1}$ and
+\eqref{eq:flow-tail}, we have
+\[
+ |x-X(t,\alpha)|\le2M_{i-1}^4\rho_i+C L_i^{-0.48}\le C L_j^{-1}.
+\]
+For the second point, $|x'-X(t',\alpha)|$ exceeds this bound by at most
+$(1+V)\varpi_j$. Since $L_j^{-1}/\varpi_{j-1}=L_{j-1}^{2-p_j}\to0$ and
+$s_j-\varpi_j>s_{j-1}$, both $(t,x)$ and $(t',x')$ belong to the same
+level-$(j-1)$ tube of $\alpha$. By~\eqref{eq:tube-cone}, their
+oscillation is bounded by
+$C(\varepsilon_{j-1}+M_{j-1}^{-1})\le Ce^{-cj^3}$ after decreasing $c$.
+
+\emph{Case 2: Neither point lies in a late packet.}
+Suppose neither $(t,x)$ nor $(t',x')$ belongs to any $\cS_{i,v}$ with
+$i>j$. Then by~\eqref{eq:positive-increment}, the full gradient $A$ at
+each point differs from $\nabla U_j$ by at most
+$C\sum_{i>j}M_i^{-3}$. To compare $\nabla U_j$ at the two points,
+observe that $\Delta P_j=-\tr((\nabla U_j)^2)$ together with the upper
+Hessian bound in~\eqref{eq:step-output} yields
+$\|\nabla^2 P_j\|_\infty\le CM_j^8$. Combining this with the flow
+identities~\eqref{eq:flow-identities} and Bernstein's inequality for
+the transport term gives
+\[
+ \|\nabla^2 U_j\|_\infty+\|\partial_t\nabla U_j\|_\infty
+ \le C L_j M_j^8.
+\]
+The difference between the full gradients at $(t,x)$ and $(t',x')$ is
+therefore at most $C(L_j^{-1}M_j^8+M_{j+1}^{-3})\le Ce^{-cj^3}$.
+Because $\|A\|_{\rm op}\ge1$ and $|\omega|\ge1$ at both points,
+normalization and reciprocation preserve this bound up to an absolute
+factor, establishing the claim.
+
+\emph{Step 2 (Extension to $T_*$ and logarithmic modulus).}
+Applying the linear curl map to the first component of $\mathcal D$ and
+taking its norm transmits the same oscillation bound to
+$|\omega|/\|A\|_{\rm op}$. If either time equals $T_*$, we shift both
+times backward by the same small amount (preserving $r$) and pass to
+the limit using~\eqref{eq:tube-cone} at singular points and
+Lemma~\ref{lem:local-continuation} elsewhere. For $(a_*,k_*)$ on
+$\Sigma_{\rm phys}$, the same bound follows directly from the common
+level-$j$ ancestor property established after~\eqref{eq:tube-ancestor}
+together with Lemma~\ref{lem:frame-align}.
+
+Finally, to express $e^{-cj^3}$ in terms of $r$, choose $j$ such that
+$\varpi_{j+1}<r\le\varpi_j$. Since $p_i\le p_0+i$, we have
+\[
+ \log\log(e/r)\le\log(1+2Q_{j+1})\le C_u(1+j)\log(j+2),
+\]
+whence $Ce^{-cj^3}\le C_{u,m}[\log(e/r)]^{-m}$ for every fixed $m>0$.
+Taking any $m>1$ makes this modulus Dini integrable against $dr/r$ near
+$r=0$, proving~\textup{(i)}.
+
+\emph{Step 3 (Obstruction to uniform spatial H\"older bounds).}
+Suppose for contradiction that in some open ball around a terminal
+singular point $x_*=X(T_*,\alpha)$, the vorticity direction
+$n=\omega/|\omega|$ satisfies a uniform spatial H\"older bound of order
+$\gamma>0$ for all $t$ sufficiently close to $T_*$; decreasing $\gamma$
+if necessary, we may assume $0<\gamma\le1$. Follow the singular
+trajectory $x=X(t,\alpha)$ inside a smaller concentric ball where $n$
+is defined, write $n=n(t,x)$, and let $G$ denote the zero-mean periodic
+Green function of $-\Delta$ on $\T^3$. Because $-\Delta u=\curl\omega$,
+the Biot--Savart stretching identity gives
+\[
+ \frac{d}{dt}\log|\omega(t,X(t,\alpha))|=n^T A(t,x)n
+ =\operatorname{pv}\!\int_{\T^3} n\cdot
+ \big[(\nabla^2 G(x-y)n)\times\omega(t,y)\big]\,dy
+\]
+(with normalized volume on $\T^3$). Subtracting a cutoff multiple of
+the local fundamental solution $|x|^{-1}$ and solving for a smooth
+remainder by Fourier series shows that $G$ is a cutoff multiple of
+$|x|^{-1}$ plus a smooth function; the local delta term in $\nabla^2 G$
+vanishes in the contraction above because $\omega(t,x)$ is parallel to
+$n$. Near $x$, the inequality $|n\times n(t,y)|\le|n-n(t,y)|$ bounds
+the integrand by $C|x-y|^{-3+\gamma}|\omega(t,y)|$. Choosing
+$p>3/\gamma$ ensures $(3-\gamma)p/(p-1)<3$, so H\"older's inequality
+combined with the uniform-in-time $L^p$ vorticity bound of
+Section~\ref{sec:packing} (and smoothness of $G$ away from $x$) yields
+a uniform upper bound on $\frac{d}{dt}\log|\omega(t,X(t,\alpha))|$.
+Integrating in time bounds $\log|\omega(t,X(t,\alpha))|$ from above as
+$t\uparrow T_*$, contradicting the divergence in~\eqref{eq:tube-cone}.
+The same obstruction applies to $A/\|A\|_{\rm op}$ because its curl
+vector has length bounded below nearby. (Note that this argument uses a
+spatial neighborhood and imposes no such restriction on the singular
+trace $\Sigma_{\rm phys}$ alone.)
+\end{proof}
+
+\begin{remark}[Sharpness of the Dini--Orlicz absolute bound]\label{rem:dini-test}
+The logarithmic Dini modulus of Proposition~\ref{prop:dini-holder} and
+the fixed-time Orlicz slice bounds~\eqref{eq:orlicz-slice} do not by
+themselves force the absolute stretching integral to converge. Indeed,
+on scalar test data set $L(r):=\log\log(e^e/r)$,
+$F(r):=\exp(L(r)^4)$, and $\eta(r):=\exp(-L(r)^3)$ for $0<r<1/2$. For
+every fixed $b,\gamma>0$ we have
+$\log(1+\Psi_{b,\gamma}(F))=O_{b,\gamma}(L^{4\gamma})=o(\log(1/r))$,
+so $\Psi_{b,\gamma}(F)$ is integrable against $r^2\,dr$, while
+$\eta(r)=o([\log(e/r)]^{-m})$ for every fixed $m>0$; nevertheless,
+$\int_0^{1/2}F(r)\eta(r)\,dr/r=\infty$. This comparison tests only the
+absolute integral estimate and makes no claim of realizing these scalar
+profiles by an Euler flow.
+\end{remark}
+
+\subsection{Terminal nondifferentiability}
+
+Integrating the cone estimate~\eqref{eq:tube-cone} along short line
+segments shows that $u_T$ is not differentiable at any singular point.
+
+\begin{corollary}[Divergence of terminal difference quotients]\label{prop:terminal-nondiff}
+Let $x_*\in\Sigma_{\rm phys}$ and let $d\in\Sph^2$ satisfy
+$b:=k_*(x_*)\cdot d\ne0$. As $h\to0$ with either sign,
+\[
+ V_h:=\frac{u_T(x_*+hd)-u_T(x_*)}{h}\quad\text{satisfies}\quad
+ \operatorname{sgn}(b)\,a_*(x_*)\cdot V_h\longrightarrow+\infty,\qquad
+ \frac{V_h}{|V_h|}\longrightarrow\operatorname{sgn}(b)\,a_*(x_*).
+\]
+\end{corollary}
+
+\begin{proof}
+Let $V=\sup_{t<T_*}\|u(t)\|_\infty$ and let $j$ be large. If
+$0<|h|\le\varpi_j/(2(1+V))$ and $0<T_*-t\le\varpi_j/(2(1+V))$, then the
+segment from $x_*$ to $x_*+hd$ lies in the level-$j$ tube of
+$X(T_*)^{-1}(x_*)$ at time $t$. Put $V_h(t):=(u(t,x_*+hd)-u(t,x_*))/h$
+and $I:=\int_0^1B(t,x_*+\theta hd)\,d\theta$. By the fundamental theorem
+of calculus and~\eqref{eq:tube-cone},
+\[
+ |V_h(t)-b\,a_*(x_*)\,I|\le\varepsilon_jI,\qquad I\ge\frac{M_j}{2}.
+\]
+Once $\varepsilon_j\le|b|/2$, this gives
+$\operatorname{sgn}(b)\,a_*(x_*)\cdot V_h(t)\ge|b|M_j/4$ and places
+$V_h(t)/|V_h(t)|$ within $4\varepsilon_j/|b|$ of
+$\operatorname{sgn}(b)\,a_*(x_*)$. For fixed $h$ both bounds pass to
+$t=T_*$, since $u(t)$ converges uniformly (Section~\ref{sec:packing}).
+Letting $j\to\infty$ proves the claim.
+\end{proof}
+
+Returning to physical units scales gradients and difference quotients
+by $\lambda^{-1}>0$ and alters space-time distances by bounded factors
+for each fixed solution, so Propositions~\ref{prop:tube-cone}
+and~\ref{prop:dini-holder} and Corollary~\ref{prop:terminal-nondiff}
+persist unchanged. The Dini constants and neighborhood may depend on the
+solution, whereas no choice of the outer scale $Q_{-1}$ depends on the
+modulus exponent $m$. This completes the proof of
+Theorem~\ref{thm:directional-regularity}.

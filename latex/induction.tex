@@ -1,0 +1,357 @@
+\section{Peak locking and tree synchronization}\label{sec:induction}
+
+Having constructed a single simultaneous branching step in
+Section~\ref{sec:engine}, we now close the multi-generation induction.
+Two mechanisms make simultaneous branching across an arbitrary finite
+tree possible: first, each parent wave displaces particle labels almost
+orthogonally to its own wavevector, locking all child balls inside its
+peak bands (Lemma~\ref{lem:peak-lock}, Figure~\ref{fig:peak-lock}); second, feeding these parent
+shears into the finite-shear ODE handover of Appendix~\ref{app:handover}
+keeps the coupling parameters of every branch uniformly close to common
+reference values along the shared time schedule $[s_j,s_{j+1}]$
+(Proposition~\ref{prop:tree-sync}).
+
+\subsection{Propagation of the parent peak}
+
+The children of a parent node $u\in V_j$ are planted near the peaks of
+its wave at the initial time. We now verify that their Lagrangian
+trajectories remain locked inside these peak bands throughout the active
+window $[s_j,T_j]$, so that every child experiences the full rank-one
+gradient of its parent. Crucially, the resulting error is a negative
+power of $M_j$ uniformly on an entire ball around each child and is
+independent of the number of offset layers placed in the band.
+
+\begin{lemma}[Peak preservation on child balls]\label{lem:peak-lock}
+Let $j\ge0$, let $u\in V_j$ be a parent node satisfying the hypotheses
+of Lemma~\ref{lem:single-step-flat}, and define the peak-band
+neighborhood
+\[
+ \mathcal P_{j,u}:=\left\{\alpha\in\overline B_{\rho_j/3}(\alpha_u):
+ \dist\big(\phi_{0,u}(\alpha)/h_j,2\pi\Z\big)\le M_j^{-110}\right\}.
+\]
+Then the following statements hold:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item For every child $w$ of $u$ satisfying the separation
+condition~\eqref{eq:flat-sep} and the radius
+bound~\eqref{eq:plateau-radius}, we have
+$\overline B_{5\rho_{j+1}}(\alpha_w)\subset\mathcal P_{j,u}$.
+\item For every $\alpha\in\mathcal P_{j,u}$ and every
+$t\in[s_j,T_j]$, the gradient of $U_j$ along the trajectory
+$X_j(t,\alpha)$ satisfies
+\begin{equation}\label{eq:G3-branch}
+ \left\|\nabla U_j(t,X_j(t,\alpha))-A_u^*(t)-a_u(t)k_u(t)^T\right\|
+ \le M_j^{-100}.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Throughout the proof we fix $j\ge0$ and abbreviate $M=M_j$, $h=h_j$,
+$\rho=\rho_j$, $K=K_j$, $L=L_{j-1}$, $\Lambda=L_j$, and
+$\delta=\delta_j$, as in Section~\ref{sec:engine}. We proceed in
+three steps: verifying the spatial inclusion, tracking the wave phase
+along trajectories starting in $\mathcal P_{j,u}$, and inserting the
+phase bound into the gradient expansion.
+
+\emph{Step 1 (Spatial inclusion).}
+Let $w$ be a child of $u$ satisfying \eqref{eq:flat-sep} and
+\eqref{eq:plateau-radius}. Since $\rho_{j+1}\le h^2\ll\rho$ by
+\eqref{eq:plateau-radius} and \eqref{eq:F2}, the ball
+$\overline B_{5\rho_{j+1}}(\alpha_w)$ is contained in
+$\overline B_{\rho/3}(\alpha_u)$, where the initial phase $\phi_{0,u}$
+is affine with gradient $k_{0,u}$. For every
+$\alpha\in\overline B_{5\rho_{j+1}}(\alpha_w)$, the triangle inequality
+and \eqref{eq:flat-sep} therefore give
+\[
+ \dist\big(\phi_{0,u}(\alpha)/h,2\pi\Z\big)
+ \le \tfrac12 M^{-110}+5|k_{0,u}|\rho_{j+1}/h
+ \le \tfrac12 M^{-110}+10Kh\le M^{-110},
+\]
+where the final two inequalities use $|k_{0,u}|\le2K$,
+$\rho_{j+1}\le h^2$, $K=M^{10}$, and $h=\Lambda^{-1/2}\le M^{-150}$ from
+\eqref{eq:F2}. Notice that this bound depends only on the offset of
+$\alpha_w$ from the nearest peak plane and is therefore uniform in the
+number of layers placed inside the band. This proves~\textup{(i)}.
+
+\emph{Step 2 (Phase preservation along trajectories).}
+Now fix $\alpha\in\mathcal P_{j,u}$ and consider the relative flow
+$Z(t,\alpha)$ defined in Section~\ref{sec:engine}. By
+\eqref{eq:relative-flow}, the point $Z(t,\alpha)$ remains inside
+$\overline B_{5\rho/12}(\alpha_u)$ for all $t\in[0,T_j]$, a region on
+which the envelope $\psi_u$ of Section~\ref{sec:engine} is identically
+equal to $1$.
+Define the rescaled phase along the relative trajectory by
+\[
+ \Theta(t):=k_{0,u}\cdot(Z(t,\alpha)-\alpha_u)/h.
+\]
+Because the oscillatory drift $B_{\rm osc}$ is orthogonal to $k_{0,u}$
+(that is, $k_{0,u}\cdot B_{\rm osc}=0$), the wave does not transport the
+particle across its own phase planes; differentiating $\Theta$ yields
+$\dot\Theta(t)=k_{0,u}\cdot e(t,Z(t,\alpha))/h$. Integrating over
+$[0,T_j]$ and applying the error bound in \eqref{eq:relative-flow}
+(which also incorporates the global mean drift prior to startup), we
+obtain
+\[
+ \dist\big(\Theta(t),2\pi\Z\big)\le M^{-110}+\cC_N hL^4
+ \qquad(0\le t\le T_j).
+\]
+
+\emph{Step 3 (Gradient estimate).}
+Finally, let $t\in[s_j,T_j]$. On this interval the temporal cutoff
+satisfies $\chi_j(t)=1$, so we may evaluate the gradient expansion
+\eqref{eq:gradient-expansion} at $X_j(t,\alpha)=X(t,Z(t,\alpha))$ and
+combine it with the slow-field comparison \eqref{eq:slow-close} and the
+profile estimate
+$|f'_\delta(\Theta)-1|\le C\delta^{-1}\dist(\Theta,2\pi\Z)$. The total
+deviation from $A_u^*(t)+a_u(t)k_u(t)^T$ is bounded by
+\[
+ CK^{16}L\rho+CM\delta^{-1}M^{-110}+\cC_N hL^8
+ \le CM^{-160}+CM^{-105}+M^{-147}\le M^{-100},
+\]
+where the dominant contribution is the second term, arising from the
+initial phase offset permitted in \eqref{eq:flat-sep}. Only the
+generation-$j$ field $U_j$ and the prescribed radius bound for
+generation $j+1$ have been used, completing the proof
+of~\eqref{eq:G3-branch}.
+\end{proof}
+
+\input{fig_peak_lock}
+
+\subsection{Synchronization and induction}
+
+We now iterate the construction across all generations. At each transfer
+from parent to child, the two shear coupling parameters of a daughter
+wave are determined, up to small errors, by those of its parent. To
+ensure that every node of a given generation operates on the same
+shared clock $s_j$, we must show that these couplings remain uniformly
+close to common reference values along every path of the tree.
+
+For each generation $j\ge0$ and each node $u\in V_j$, we define at time
+$s_j$ the orthonormal frame
+\[
+ e_{1,u}:=\hat a_u(s_j),\qquad
+ e_{2,u}:=\hat k_u(s_j),\qquad
+ e_{3,u}:=e_{1,u}\times e_{2,u},
+\]
+and the associated coupling parameters
+\[
+ b_u:=e_{2,u}^T A_u^*(s_j)e_{1,u},\qquad
+ \kappa_u:=\frac{e_{3,u}^T A_u^*(s_j)e_{1,u}}{b_u},\qquad
+ r_u:=\log\!\left(\frac{\kappa_u}{\bar\kappa_j}\right).
+\]
+Here $r_u$ (indexed by a tree node $u$) denotes the logarithmic
+coupling deviation, whereas $r_j$ denotes a spatial radius. At other
+times $t$, we evaluate the same frame by inserting the reference
+directions at time $t$.
+
+\begin{proposition}[Synchronization on the tree]\label{prop:tree-sync}
+Assume that $Q_{-1}$ is sufficiently large (depending only on the
+prescribed background field $v$). Then for any successive choices of
+nonempty finite generations $\{V_j\}_{j\ge1}$ satisfying the radius
+bound~\eqref{eq:plateau-radius} and the separation
+condition~\eqref{eq:flat-sep}, the inductive construction runs
+indefinitely, every generation satisfies
+Lemmas~\ref{lem:single-step-flat} and~\ref{lem:peak-lock}, and the
+coupling parameters obey the uniform bounds
+\begin{equation}\label{eq:tree-sync}
+ |r_u|\le Ce^{-q^2/2},\qquad |b_u-1|\le Ce^{-q^2},
+ \qquad \frac{3}{4}\le b_u\le\frac{5}{4}
+\end{equation}
+for all nodes $u\in\bigcup_{j\ge0}V_j$.
+\end{proposition}
+
+\begin{proof}
+We argue by induction on the generation index $j\ge0$. Our inductive
+hypothesis at stage $j$ asserts that:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
+\item the wave inputs \eqref{eq:wave-inputs} hold at generation $j$;
+\item for every node $u$ in the tree prefix up to generation $j$, we
+have $|r_u|+|\log b_u|\le\frac{1}{20}$; and
+\item for every parent-child edge $(u,w)$ from level $i<j$ to level
+$i+1$, we have $\kappa_w/\kappa_u\in[1,3]D_i^{-2}$.
+\end{enumerate}
+Once these hypotheses hold at stage $j$,
+Lemmas~\ref{lem:single-step-flat} and~\ref{lem:peak-lock} produce the
+approximate solution $U_j$ together with its gradient estimate on all
+child balls, and Proposition~\ref{prop:handover} governs the evolution
+of the daughter waves. We first verify the base case at the root, next
+check the hypotheses of Proposition~\ref{prop:handover} (time horizon
+and perturbation size $\epsilon$), then close the coupling recurrence
+along tree paths to obtain the stronger bounds~\eqref{eq:tree-sync}
+(which in turn preserve~\textup{(b)}), and finally verify the wave
+inputs~\eqref{eq:wave-inputs} at generation $j+1$.
+
+\emph{Step 1 (Base case at the root).}
+At the root $o$, we solve the reference ODE \eqref{eq:engine-reference}
+with initial data $a_o(0)=M_0 e$ and $k_o(0)=k^{\rm in}$. Since
+$e\times k^{\rm in}=(m+\kappa_0 n)/\sqrt{1+\kappa_0^2}$, the projections
+of $A_o^*(0)e$ onto $k^{\rm in}$ and $e\times k^{\rm in}$ are
+\[
+ \frac{\lambda|d|}{\sqrt{1+\kappa_0^2}}(1,\kappa_0)=(1,\kappa_0),
+\]
+with $d$ and $\lambda$ as in Lemma~\ref{lem:galerkin-init}.
+Consequently, $b_o=1$ and $\kappa_o=\kappa_0$ identically, which is the
+normalization arranged in that lemma. By the Galerkin bounds of
+Lemma~\ref{lem:galerkin-init}, both $A_o^*$ and $\dot A_o^*$ are
+uniformly controlled in terms of $v$; hence over $[0,T_0]$ the
+variations of $a_o/M_0$, $k_o$, and the primary coupling are $O_v(T_0)$,
+which verifies~\eqref{eq:wave-inputs} at $j=0$. Applying
+Lemma~\ref{lem:single-step-flat} to the root produces the approximation
+$U_0$ with its pressure and starts the common clock. (The same argument
+applies to finitely many roots at once, provided that their balls
+satisfy~\eqref{eq:flat-sep} and that all of them have this normalization
+with the same $\lambda$.)
+
+\emph{Step 2 (Time horizon for the handover).}
+Assume now that the inductive hypothesis holds at stage $j$, and let
+$w\in V_{j+1}$ be a child of $u\in V_j$. We prepare to apply
+Proposition~\ref{prop:handover} with the matrix paths and parameters
+\[
+ A=A_u^*,\qquad
+ \mathcal A(t)=\nabla U_j(t,X_j(t,\alpha_w)),\qquad
+ (a,k)=(a_u,k_u),\qquad b_*=b_u,\qquad \kappa=\kappa_u.
+\]
+By Lemma~\ref{lem:peak-lock} (specifically~\eqref{eq:G3-branch}), the
+difference $\mathcal A(t)-(A_u^*(t)+a_u(t)k_u(t)^T)$ has operator norm
+at most $M_j^{-100}$ on $[s_j,T_j]$. This is the sole place where the
+parent phase enters the transfer; in particular, neither $A_u^*$ nor the
+parent frame changes when $w$ is placed off the central peak plane, and
+no time derivative of the perturbation is needed.
+
+To verify the time-interval hypothesis of
+Proposition~\ref{prop:handover}, we set $\Omega_u:=\sqrt{2b_uM_j}$.
+The rescaled terminal time and effective transfer parameter are then
+\[
+ \tau_u^*:=\Omega_u(s_{j+1}-s_j)=\frac{\sqrt{b_u}\,D_j}{\bar\kappa_j},
+ \qquad
+ D_u^{\rm eff}:=\kappa_u\tau_u^*=\sqrt{b_u}\,e^{r_u}D_j.
+\]
+By the inductive bound $|r_u|+|\log b_u|\le\frac{1}{20}$ and the
+parameter estimate~\eqref{eq:F3} for $\bar\kappa_j$, we have
+$D_u^{\rm eff}\ge1$ and $J_u:=2+\tau_u^*\le M_j^{1/10000}$. It follows
+that
+\[
+ \frac{\tau_u^*+1}{\Omega_u}\le C M_j^{-1/2+1/10000}<T_j-s_j,\qquad
+ \Omega_u(T_{j+1}-s_{j+1})\le CM_j^{-99.5}<\tau_{\rm ext}.
+\]
+Both matrix paths are therefore smooth up to rescaled time $\tau_u^*+1$,
+and the extension window in Proposition~\ref{prop:handover} covers
+$[s_j,T_{j+1}]$. On the completed field $U_j$, we solve the daughter
+equations up to $\tau_u^*+1$ with $\ell_u:=\sqrt{M_j/(2b_u)}$, initial
+wavevector $k_w(s_j)=e_{2,u}+e_{3,u}$, and initial amplitude $a_w(s_j)$
+chosen as any positive multiple of
+$e_{1,u}-\ell_u^{-1}e_{2,u}+\ell_u^{-1}e_{3,u}$.
+
+\emph{Step 3 (Bounding the perturbation parameter $\epsilon$).}
+It remains to bound the perturbation size $\epsilon$ in
+\eqref{eq:handover-data}, which requires controlling the time variation
+of the parent data. Only the previous-generation field $U_{j-1}$ enters
+$\dot A_u^*=(D_t A)^\#(t,\alpha_u)$. By~\eqref{eq:step-output}, the two
+largest eigenvalues of the pressure Hessian of $U_{j-1}$ are at most
+$H_v+1$, while $|\Delta P|=|\tr(A^2)|\le3M_{j-1}^8$; hence the smallest
+eigenvalue is at least $-2(H_v+1)-3M_{j-1}^8$. Combining this bound with
+the flow identities~\eqref{eq:flow-identities} and the residual estimate
+$\|\nabla R\|_\infty\le1$ yields
+\[
+ \|\dot A_u^*\|\le2(H_v+1)+4M_{j-1}^8+1\le M_{j-1}^{10}
+\]
+once $Q_{-1}$ is taken sufficiently large depending on $v$. Moreover, by
+\eqref{eq:engine-reference}, both the frame angular velocity and
+$|\partial_t\log G_u|$ are $O(M_{j-1}^4)$. Since the active interval has
+length at most $M_j^{-1/4}$ and $M_{j-1}^{10}=M_j^{1/40}$, the total
+variations of both couplings and of $G_u/M_j$ are at most
+$CM_j^{-1/4}M_{j-1}^{10}=CM_j^{-0.225}$. Summing the three contributions
+to $\epsilon$ gives
+\[
+ \epsilon\le C\big(M_j^{-1/4}M_{j-1}^{10}
+      +M_j^{-1/2}M_{j-1}^4+M_j^{-100}\big)\le M_j^{-1/5},
+ \qquad \epsilon J_u^{20}\le M_j^{-0.198}.
+\]
+Thus all hypotheses of Proposition~\ref{prop:handover} are satisfied.
+
+\emph{Step 4 (Coupling recurrence and uniform bounds).}
+Applying the output estimates~\eqref{eq:handover-output} of
+Proposition~\ref{prop:handover}, we obtain
+\[
+ \frac{b_w}{b_u}=1+O(\kappa_u^2+\epsilon J_u^{13}),\qquad
+ \frac{\kappa_w}{\kappa_u}=2(D_u^{\rm eff})^{-2}\big(1+O(\sqrt{\kappa_u})\big).
+\]
+Because $|2r_u+\log b_u|\le\frac{1}{10}$ by the inductive hypothesis and
+$\kappa_u$ is uniformly small, the second relation immediately gives
+$\kappa_w/\kappa_u\in[1,3]D_j^{-2}$, verifying~\textup{(c)} at stage
+$j+1$. Taking logarithms and substituting the reference recurrence
+$\bar\kappa_{j+1}=2\bar\kappa_j/D_j^2$, we rewrite these two relations
+as
+\begin{equation}\label{eq:r-recurrence}
+ r_w=-r_u-\log b_u+\delta_{u,w},\qquad
+ \log b_w=\log b_u+\eta_{u,w},
+\end{equation}
+where $|\delta_{u,w}|\le C(\sqrt{\bar\kappa_j}+M_j^{-0.19})$ and
+$|\eta_{u,w}|\le C(\bar\kappa_j^2+M_j^{-0.19})$.
+
+Crucially, the system~\eqref{eq:r-recurrence} does not amplify errors:
+the shifted variable $\widetilde r_u:=r_u+\frac12\log b_u$ satisfies
+\[
+ \widetilde r_w=-\widetilde r_u+\delta_{u,w}+\tfrac12\eta_{u,w},
+\]
+so $|\widetilde r_w|\le|\widetilde r_u|+|\delta_{u,w}|+\frac12|\eta_{u,w}|$.
+Since the root satisfies $r_o=\log b_o=0$, summing the absolute errors
+along each root-to-node path and using $\bar\kappa_i\le e^{-q^2-ci^3}$
+together with $M_i=\exp(q^3 400^i)$ yields the uniform
+estimates~\eqref{eq:tree-sync}. In particular,
+$|r_w|+|\log b_w|\le\frac{1}{20}$ for $q$ sufficiently large, verifying
+inductive hypothesis~\textup{(b)} at stage $j+1$.
+
+\emph{Step 5 (Wave inputs at generation $j+1$).}
+Finally, we rescale $a_w$ by the unique positive constant ensuring
+$G_w(s_{j+1})=M_{j+1}$ and restrict $(a_w,k_w)$ to $[s_j,T_{j+1}]$. By
+linearity of the daughter ODE, this rescaling leaves both couplings and
+all amplitude ratios unchanged. Proposition~\ref{prop:handover} provides
+a uniform positive lower bound on the primary coupling, together with
+$G_w\le2M_{j+1}$, $\beta_w\le4M_{j+1}$, and bounds $CJ_u^2$ on the
+wavevector magnitude, its reciprocal, and the historical amplitude
+ratio—all of which lie strictly below $K_{j+1}$.
+
+It remains to check the startup smallness condition in
+\eqref{eq:wave-inputs}. During the common startup interval
+$[s_j,s_j+\bar\Omega_j^{-1}]$, the rescaled time satisfies
+$\tau\le\sqrt{b_u}<2$. Combining the entrance estimate of
+Proposition~\ref{prop:handover} with \eqref{eq:F3} and the relation
+$\sigma_{j+1}=o(Q_{j+2})$ from \eqref{eq:F4}, we obtain
+\[
+ \sup_{s_j\le t\le s_j+\bar\Omega_j^{-1}}\beta_w(t)
+ \le CM_{j+1}e^{-c_1/\sqrt{\kappa_u}}
+ \le e^{-40Q_{j+2}}=L_{j+1}^{-40p_{j+2}}.
+\]
+This verifies all of \eqref{eq:wave-inputs} at generation $j+1$ before
+its spatial construction. Applying Lemmas~\ref{lem:single-step-flat}
+and~\ref{lem:peak-lock} closes the induction.
+\end{proof}
+
+\begin{remark}[Persistence of estimates across time intervals]\label{rem:intervals}
+The time intervals appearing in the induction serve distinct roles; in
+particular, no finite-stage gradient bound along a peak is propagated
+directly through an infinite sequence of subsequent gradients.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{0.59\linewidth}@{}}
+\toprule
+Field & Normalized times & Available estimate\\
+\midrule
+$U_j$ & $[0,T_j]$ & Residual, Hessian upper bound, and both deformations
+in \eqref{eq:step-output}.\\
+$U_j$ & $[s_j,T_j]$ & Parent gradient on every child ball
+in \eqref{eq:G3-branch}.\\
+$\Delta U_{j+1}$ & $[0,s_j]$ & Small increment at each fixed spatial
+order for large $j$, by \eqref{eq:early}.\\
+$\Delta U_{j+1}$ & $[s_j,s_j+\bar\Omega_j^{-1}]$ &
+Small gradient from the entrance amplitude and \eqref{eq:gradient-expansion}.\\
+$U_{j+1}$ & $[0,T_{j+1}]$ & Next approximation, with
+\mbox{$s_{j+1}<T_*<T_{j+1}<T_j$}.\\
+\bottomrule
+\end{tabular}
+\end{center}
+On the interval $[s_j,s_{j+1}]$, all increments from generation $j+2$
+onward remain in their early quiescent intervals.
+\end{remark}

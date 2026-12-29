@@ -1,0 +1,314 @@
+\section{Transfer through a finite shear}\label{app:handover}
+
+This appendix describes how a new wave grows in the gradient of its
+parent. The parent wave adds the shear $ak^T$ of size $M$ to the
+background gradient $A$. The daughter $(a^+,k^+)$ evolves in the sum, up to a
+small error $E$. We show that it is amplified by a factor that is
+exponentially large in $\kappa^{-1/2}$, where $\kappa$ is the ratio of
+the two couplings of the parent. We also show that at the end of the transfer the daughter
+has couplings of the same form, with $\kappa$ replaced by nearly
+$2\kappa D^{-2}$. The construction can therefore be repeated.
+The statement concerns prescribed matrix paths only and is used in
+Sections~\ref{sec:induction} and~\ref{sec:joint-blowup}.
+In this appendix $D$ denotes
+a terminal ODE parameter. It is unrelated to Hausdorff dimension.
+
+\subsection{Data and conclusion}
+Let $A(t)$ be a trace-free matrix and let the nonvanishing parent vectors satisfy
+\[
+ \dot k=-A^Tk,\qquad
+ \dot a=-Aa+2\hat k\hat k^T Aa,\qquad a\cdot k=0 .
+\]
+Hats denote normalization of a nonzero vector. In the orthonormal frame
+$O=(e_1,e_2,e_3)=(\hat a,\hat k,\hat a\times\hat k)$ write
+$G=|a||k|$, $b=A_{21}$ and $c=A_{31}$. Here $A_{ij}=e_i^TAe_j$.
+The daughter sees the matrix
+$\mathcal A=A+ak^T+E$ in physical coordinates. At time $s$ suppose that
+\[
+ G(s)=M,\qquad b(s)=b_*\in[1/2,2],\qquad c(s)=\kappa b_*.
+\]
+Write
+\[
+ \ell=\sqrt{M/(2b_*)},\quad \Omega=2b_*\ell,\quad
+ \tau=\Omega(t-s),\quad \tau_*=D/\kappa,\quad J=2+\tau_* .
+\]
+On $0\le\tau\le\tau_*+1$ take
+\begin{equation}\label{eq:handover-data}
+\begin{split}
+ \epsilon=\ell^{-1}+\sup\bigg(&|G/M-1|+|b/b_*-1|+|c/b_*-\kappa|\\
+              &+\frac{\|A\|}{b_*\ell}+\frac{\|E\|}{b_*}\bigg).
+\end{split}
+\end{equation}
+
+\begin{proposition}[Finite shear transfer]\label{prop:handover}
+There are absolute constants $\kappa_*,c_*,\tau_{\rm ext}>0$ with
+$\kappa_*\le1/16$ and $\tau_{\rm ext}<1$ for which the following holds.
+Assume $A$ and $E$ are continuous on $0\le\tau\le\tau_*+1$.
+The estimates use no derivative of $E$. Suppose
+$0<\kappa\le\kappa_*$, $D\ge1$ and $\epsilon J^{20}\le c_*$.
+Use the same reference equations for $(a^+,k^+)$ with driver $\mathcal A$.
+In the frame at $s$ take
+\[
+ k^+(s)=e_2+e_3,\qquad
+ a^+(s)=\frac{M\eta}{\sqrt2}(e_1-\ell^{-1}e_2+\ell^{-1}e_3),
+ \qquad \eta>0 .
+\]
+Let $b^+=(\hat k^+)^T\mathcal A\hat a^+$ and
+$c^+=(\hat a^+\times\hat k^+)^T\mathcal A\hat a^+$.
+At $\tau=\tau_*$,
+\begin{equation}\label{eq:handover-output}
+ b^+=b_*(1+O(\kappa^2+\epsilon J^{13})),\qquad
+ \kappa^+:=c^+/b^+=2\kappa D^{-2}(1+O(\sqrt\kappa)).
+\end{equation}
+Given $M^+>0$, choose $\eta$ so that $G^+=|a^+||k^+|=M^+$ at $\tau_*$.
+Throughout $[0,\tau_*+\tau_{\rm ext}]$ we have
+\[
+ \begin{gathered}
+ b^+\ge c_*,\quad 1/2\le |k^+|\le CJ^2,\quad
+ G^+\le 2M^+,\quad |a^+|\le4M^+,\\
+ \sup_{\tau_1\le\tau_2}\frac{|a^+(\tau_1)|}{|a^+(\tau_2)|}\le CJ^2,
+ \qquad \sup_{0\le\tau\le2}|a^+(\tau)|
+ \le CM^+\exp(-c_1/\sqrt\kappa),\quad c_1=2e^{-1/8}/\sqrt{13}.
+ \end{gathered}
+\]
+The constants are uniform in $D$. The proof also gives
+\eqref{eq:handover-projections}, \eqref{eq:handover-growth}
+and \eqref{eq:riccati-tail} below.
+\end{proposition}
+
+\begin{proof}
+We compare the daughter with a \emph{frozen} system, in which the
+couplings of the parent are constant and all terms of size $\epsilon$ are
+dropped. The frozen system reduces to a scalar equation. The difficulty is that the
+comparison takes place on a long interval, of length about $D/\kappa$ in
+rescaled time. We can afford errors $\epsilon J^{15}$, since
+$\epsilon J^{20}\le c_*$, but no exponential of $J$. For this reason we
+measure the amplitude relative to the growing frozen solution, where the
+principal propagator is a contraction. The last
+part of the proof computes the couplings at the end of the
+interval.
+
+\emph{Step 1 (Rescaling in the moving parent frame).}
+We first rescale the daughter equations so that their coefficients
+remain uniformly bounded. Normalizing the parent equations gives $\dot e_1=be_2-ce_3$,
+$\dot e_2=-be_1-A_{23}e_3$ and $\dot G/G=-A_{11}-A_{22}=A_{33}$. Thus
+\[
+ C=O^T\dot O=\begin{pmatrix}0&-b&c\\ b&0&A_{23}\\ -c&-A_{23}&0\end{pmatrix}.
+\]
+Let $S=\mathrm{diag}(\ell,1,1)$, $H=S^{-2}$,
+$\mathcal A_o=O^T\mathcal A O$, $k^+=OS^{-T}\zeta$,
+$a^+=(M/\ell)OSy$. With primes denoting $\tau$ derivatives, put
+\[
+ B=\Omega^{-1}S^{-1}(\mathcal A_o-C)S,\qquad
+ D_1=\Omega^{-1}S^{-1}(\mathcal A_o+C)S .
+\]
+Direct substitution yields
+\[
+ \zeta'=-B^T\zeta,\qquad
+ y'=-D_1y+\frac{\zeta^T(B+D_1)y}{\zeta^TH\zeta}H\zeta .
+\]
+The initial vectors are $(0,1,1)$ and $\eta(1,-1,1)/\sqrt2$, and
+$\zeta\cdot y=0$ is preserved.
+
+We compute the coefficients to leading order. With $E_o=O^TEO$ and $\Omega=2b_*\ell$,
+the entries amplified by conjugation satisfy
+\[
+ 2b_*\begin{pmatrix} B_{21} & (D_1)_{21}\\ B_{31}&(D_1)_{31}\end{pmatrix}
+ =\begin{pmatrix} (E_o)_{21}&2b+(E_o)_{21}\\
+                2c+(E_o)_{31}&(E_o)_{31}\end{pmatrix}.
+\]
+Both $(1,2)$ entries equal $G/M+O(\epsilon)$ since $\ell\Omega=M$.
+All remaining entries are $O(\epsilon)$ by \eqref{eq:handover-data}. Thus
+\[
+ B=\begin{pmatrix}0&1&0\\0&0&0\\\kappa&0&0\end{pmatrix}+O(\epsilon)
+   =:B_0+O(\epsilon),\quad
+ D_1=\begin{pmatrix}0&1&0\\1&0&0\\0&0&0\end{pmatrix}+O(\epsilon)
+   =:D_0+O(\epsilon).
+\]
+
+\emph{Step 2 (The frozen scalar evolution).}
+The leading-order system can be solved almost explicitly. Replacing
+$B,D_1,H$ by $B_0,D_0,H_0=\mathrm{diag}(0,1,1)$, we set
+\[
+ d=\kappa\tau,\qquad Q=1+\kappa\tau^2/2,\qquad r=\sqrt{1+Q^2}.
+\]
+The frozen covector is $\bar\zeta=(-d,Q,1)$. For $y=(X,Y,Z)$ the frozen
+first two equations are $X'=-Y$ and
+$Y'=(-1+\kappa Q)X/r^2-2QdY/r^2$. For both evolutions introduce
+$z=rX$, $w=r'X-rY$. Since $r''/r=\kappa Q/r^2+d^2/r^4$ the frozen pair obeys
+\begin{equation}\label{eq:frozen-scalar}
+ \bar z'=\bar w,\qquad \bar w'=W\bar z,\qquad
+ W=r^{-2}+d^2r^{-4},\qquad \bar z(0)=\bar w(0)=\eta .
+\end{equation}
+Both components are positive and increasing. By $d^2=2\kappa(Q-1)$ we
+have $0<W\le1$. The logarithmic derivative $g=\bar w/\bar z$ of $\bar z$ satisfies
+$g'=W-g^2$, hence $(1+\tau)^{-1}\le g\le1$. For a lower bound on the growth
+it suffices to consider $0\le\tau\le\kappa^{-1/2}$. There
+$W\ge4/13$, and comparison with $\eta\cosh(2\tau/\sqrt{13})$ gives
+\[
+ \bar z(\tau_*)\ge(\eta/2)\exp(2/\sqrt{13\kappa}).
+\]
+
+\emph{Step 3 (Stability over the whole transfer interval).}
+We now show that $z$ and $w$ differ from $\bar z$ and $\bar w$ by a
+relative error $O(\epsilon J^{11})$. We begin with the covector $\zeta$,
+which enters the amplitude equation. The propagator of $-B_0^T$ has
+norm at most $CJ^2$ since $B_0^3=0$. Variation of constants bounds $\sup|\zeta|$ by
+$CJ^2+C\epsilon J^3\sup|\zeta|$. Thus
+$|\zeta-\bar\zeta|\le C\epsilon J^5$ and $\zeta_3\ge1/2$.
+Since $\|H-H_0\|=\ell^{-2}\le\epsilon^2$ and $|\zeta|+|\bar\zeta|\le CJ^2$,
+the numerator and denominator of $P=H\zeta\zeta^T/(\zeta^TH\zeta)$
+each differ from the frozen ones by $O(\epsilon J^7)$.
+The frozen denominator is $r^2\ge2$ and the frozen projection norm
+is $|\bar\zeta|/r\le\sqrt{1+2\kappa}$. The projection error is therefore
+$O(\epsilon J^7)$.
+
+Next we reduce the amplitude equation to two components. The map
+$L_\zeta$ lifting $(X,Y)$ to $(X,Y,Z)$ with
+$Z=-(\zeta_1X+\zeta_2Y)/\zeta_3$ has norm $O(J^2)$ and error
+$O(\epsilon J^7)$. Writing $\Pi$ for the first two coordinates, the
+reduced matrix $\Pi[-D_1+P(B+D_1)]L_\zeta$ has error $O(\epsilon J^9)$.
+The common change to $(z,w)$ has matrix
+$T=r\left(\begin{smallmatrix}1&0\\r'/r&-1\end{smallmatrix}\right)$
+of bounded condition number since $|r'/r|\le C$. The term $T'T^{-1}$
+cancels in the matrix difference.
+
+We now measure the solution relative to the frozen one.
+In coordinates $U=(z/\bar z,w/\bar w)^T$ the principal matrix has rows
+$(-g,g)$ and $(W/g,-W/g)$. Its propagator contracts the maximum norm
+by the upper derivative test at a component of largest absolute value.
+The conjugated error is $O(\epsilon J^{10})$ since $g+1/g\le CJ$.
+The principal flow also fixes $\mathbf{1}=(1,1)^T=U(0)$. Thus no
+exponential of $J$ arises, and variation of constants
+over length at most $J$ gives
+\[
+ \sup_\tau |U(\tau)-\mathbf{1}|_\infty
+ \le C\epsilon J^{11}\sup_\tau |U(\tau)|_\infty .
+\]
+Taking $c_*$ small and absorbing gives
+\[
+ z/\bar z=1+O(\epsilon J^{11}),\qquad
+ w/\bar w=1+O(\epsilon J^{11}).
+\]
+In particular $X>0$.
+
+\emph{Step 4 (Projections, amplitude gain, and coupling expansions).}
+Returning to the original variables, we establish all remaining
+assertions except \eqref{eq:handover-output} and
+\eqref{eq:riccati-tail}. We write $\zeta=(p,q,r_3)$, $\alpha=Y/X$, $\psi=Z/X$,
+$u=(1,\alpha/\ell,\psi/\ell)$, $v=(p/\ell,q,r_3)$,
+$P_1=|u|$, $S_1=|v|$. These two vectors, normalized and rotated by $O$,
+are the daughter directions. The identities
+$\alpha=r'/r-w/z$ and $\psi=-(p+q\alpha)/r_3$ give
+\begin{equation}\label{eq:handover-projections}
+\begin{aligned}
+ \zeta&=(-d,Q,1)+O(\epsilon J^5),\\
+ \alpha&=\bar\alpha+O(\epsilon J^{11}),\quad
+ \bar\alpha=Qd/r^2-g,\qquad
+ \psi=d-Q\bar\alpha+O(\epsilon J^{13}),\\
+ |\psi|&\le CJ^2,\quad P_1=1+O(\epsilon^2J^4),\quad
+ S_1=r+O(\epsilon J^5).
+\end{aligned}
+\end{equation}
+Consequently
+\begin{equation}\label{eq:handover-growth}
+ G^+=M z P_1 S_1/r=M\bar z(1+O(\epsilon J^{15})).
+\end{equation}
+This is the gain in the gradient.
+Linearity in the polarization gives a unique positive $\eta$ for the
+prescribed $M^+$ and leaves both directions unchanged.
+Since $g\le1$, choose $\tau_{\rm ext}$ with $e^{\tau_{\rm ext}}\le5/4$.
+The bound on $G^+$ follows by monotonicity of $\bar z$ and smallness
+of $c_*$. Since $|k^+|=S_1\in[1/2,CJ^2]$, we have $|a^+|\le4M^+$ and
+for $\tau_1\le\tau_2$,
+\[
+ \frac{|a^+(\tau_1)|}{|a^+(\tau_2)|}
+ \le C\frac{\bar z(\tau_1)S_1(\tau_2)}{\bar z(\tau_2)S_1(\tau_1)}
+ \le CJ^2 .
+\]
+On $0\le\tau\le2$ we have $\bar z\le e^2\eta$. The earlier lower bound
+at $\tau_*$ gives $M\eta\le CM^+\exp(-2/\sqrt{13\kappa})$ and proves
+the entrance estimate.
+
+It remains to compute the two couplings. Set
+$(\ell d_1,d_2,d_3)^T=\mathcal A_o u/b_*$,
+$a_{ij}=(O^T(A+E)O)_{ij}/b_*$. Thus
+\[
+ d_1=2(G/M)\alpha+a_{11}/\ell+(a_{12}\alpha+a_{13}\psi)/\ell^2,
+ \quad d_i=a_{i1}+(a_{i2}\alpha+a_{i3}\psi)/\ell\quad(i=2,3).
+\]
+The scalar products with $v$ and $u\times v$ give, respectively,
+\[
+\begin{aligned}
+ \mathcal B_+&=p d_1+q d_2+r_3d_3,\qquad
+ b^+/b_*=\mathcal B_+/(P_1S_1),\\
+ \mathcal N_+&=(\alpha r_3-\psi q)d_1+
+       (\psi p/\ell^2-r_3)d_2+(q-\alpha p/\ell^2)d_3,\qquad
+ c^+/b^+=\frac{\mathcal N_+}{P_1\mathcal B_+}.
+\end{aligned}
+\]
+Since $|a_{ij}|/\ell\le C\epsilon$, $|\alpha|\le C$ and $|\psi|\le CJ^2$,
+we have $d_1=2\bar\alpha+O(\epsilon J^{11})$ and
+$(d_2,d_3)=(1,\kappa)+O(\epsilon J^2)$. Substituting
+\eqref{eq:handover-projections} and
+$\bar\alpha-Q(d-Q\bar\alpha)=-r^2g$ gives
+\begin{equation}\label{eq:coupling-expansion}
+\begin{aligned}
+ \mathcal B_+&=Q+\kappa+2dg-2Qd^2/r^2+O(\epsilon J^{13}),\\
+ \mathcal N_+&=2r^2g^2-2Qdg-1+\kappa Q+O(\epsilon J^{15}).
+\end{aligned}
+\end{equation}
+The largest error in $\mathcal N_+$ comes from $\psi qd_1$.
+Replacing $\psi$ costs $O(\epsilon J^{13}J^2)$ and replacing $d_1$
+costs $O(\epsilon J^{11}J^4)$. Since $2Qd^2/r^2=4\kappa Q(Q-1)/r^2
+\le4\kappa$, the leading part of $\mathcal B_+$ is at least $Q-3\kappa$.
+Together with $P_1S_1\asymp Q$ this gives the positive lower bound for
+$b^+$ throughout the interval.
+
+\emph{Step 5 (Terminal coupling ratio via Riccati comparison).}
+We finally evaluate \eqref{eq:coupling-expansion} at $d=D$. The terms
+$2r^2g^2$, $2Qdg$ and $\kappa Q$ of $\mathcal N_+$ are individually of size $D^2$ for large $D$ and
+cancel to leading order. We therefore need $g$ with a relative error
+$O(\sqrt\kappa/D)$ and not only its size.
+For $d>0$ put $H_1=d^2g/\kappa-d$. Differentiation gives
+\[
+ \frac{dH_1}{dd}=\frac{\mathcal F-H_1^2}{d^2},\qquad
+ \mathcal F=\frac{d^4}{\kappa^2r^2}\left(1+\frac{d^2}{r^2}\right).
+\]
+For $d\ge\kappa^{1/4}$ we have $\kappa/d^2\le\sqrt\kappa$ and
+$d^2/r^2\le4\kappa^2/d^2$. Thus
+\[
+ \mathcal F=\frac{4(1+d^2/r^2)}{1+4\kappa/d^2+8\kappa^2/d^4}
+ =4+O(\sqrt\kappa)
+\]
+uniformly. In the variable
+$\sigma=\kappa^{-1/4}-1/d$ the equation becomes
+$dH_1/d\sigma=\mathcal F-H_1^2$. At $\sigma=0$ its initial value is
+at least $-\kappa^{1/4}$. Take $a_\pm=\sqrt{4\pm C\sqrt\kappa}$ so that
+$a_-^2\le\mathcal F\le a_+^2$. Thus $H_1$ is attracted to the value $2$. More
+precisely, scalar comparison gives, for $\sigma>0$,
+\[
+ a_-\tanh\big(a_-\sigma-\operatorname{arctanh}(\kappa^{1/4}/a_-)\big)
+ \le H_1 \le a_+\coth(a_+\sigma).
+\]
+The upper barrier dominates any finite initial value. For
+$\sigma\ge\tfrac12\kappa^{-1/4}$ the barriers differ from $a_\pm$
+by $O(\exp(-c_2\kappa^{-1/4}))$ for an absolute $c_2>0$. Hence
+\begin{equation}\label{eq:riccati-tail}
+ H_1=2+O(\sqrt\kappa),\qquad
+ g=\kappa(d+2+O(\sqrt\kappa))/d^2\qquad(d\ge2\kappa^{1/4}).
+\end{equation}
+At $d=D\ge1$ we have $D\ge2\kappa^{1/4}$, $Qg-D/2=H_1/2+g$ and
+$Dg=O(\kappa)$. Completing the square in \eqref{eq:coupling-expansion}
+before estimating the terms that grow with $D$ gives
+\[
+ \begin{aligned}
+ \mathcal N_+&=2(Qg-D/2)^2-1+\kappa+2g^2+O(\epsilon J^{15})
+             =1+O(\sqrt\kappa),\\
+ \mathcal B_+&=Q+O(\kappa+\epsilon J^{13}).
+ \end{aligned}
+\]
+Here $\epsilon J^{15}\le c_*(\kappa/D)^5$. Since $r/Q=1+O(Q^{-2})$ and
+$Q^{-1}=(2\kappa/D^2)(1+O(\kappa/D^2))$, substitution in the two ratios
+gives \eqref{eq:handover-output} uniformly in $D$.
+\end{proof}

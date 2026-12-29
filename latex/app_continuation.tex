@@ -1,0 +1,218 @@
+\section{Local continuation away from the singular set}\label{app:continuation}
+
+This appendix provides the complete proof of
+Lemma~\ref{lem:local-continuation}.
+
+\begin{proof}[Proof of Lemma~\ref{lem:local-continuation}]
+We first show that $u$ and $P$, with all derivatives, have limits at
+$T_*$ locally uniformly off $\Sigma_{\rm phys}$. This does not yet
+continue the solution, because the pressure is nonlocal and $u$ is
+singular at $\Sigma_{\rm phys}$. In the second part of the proof we
+therefore modify the fields near $\Sigma_{\rm phys}$ and solve on the
+whole torus an Euler system with a smooth force and a smooth prescribed
+divergence. Both vanish near $K$, so that the original equation holds
+there.
+
+\emph{Step 1 (Local spatial convergence away from $\Sigma_{\rm phys}$).}
+We first show that $u$ admits a smooth spatial limit off
+$\Sigma_{\rm phys}$ because the active packet supports shrink toward
+$\Sigma_{\rm phys}$.
+Every node has a descendant label in $\Sigma_{\rm lag}$. When
+$\cS_{j,v}(t)$ is active, $t\ge s_{j-1}$ for $j\ge1$. Comparing with
+such a label, using \eqref{eq:flow-tail} and the uniform velocity bound,
+gives for $x\in\cS_{j,v}(t)$
+\[
+ \dist(x,\Sigma_{\rm phys})
+ \le 2M_{j-1}^4\rho_j+C L_j^{-0.48}+C_v(T_*-s_{j-1})\longrightarrow0
+\]
+uniformly in $v,t$. On any compact subset of the complement the
+oscillatory term $O_j$ in \eqref{eq:osc-split} is therefore supported
+at distance at least $d_0>0$ from that compact set for every large $j$.
+The $L^1$ norm of the differentiated kernel of $S_{L_j}$ of order
+$m$ at distances $\ge d_0$ is bounded by
+$C_m L_j^m(1+L_jd_0)^{-m-2}$ by periodizing a Schwartz kernel.
+For the global mean $H_j^{\rm av}$ use its $C^m$ bound in
+\eqref{eq:osc-split} and the uniform kernel $L^1$ norm.
+The resulting series is summable for every fixed $m$ since $p_j\to\infty$.
+Thus $u$ has a smooth spatial trace locally off $\Sigma_{\rm phys}$.
+
+\emph{Step 2 (Global $W^{1,q}$ and local smooth convergence of mixed derivatives).}
+To control time derivatives, we work with the material derivatives of
+the exact solution for $t<T_*$, because their divergence and curl are
+polynomials in quantities already controlled. Set
+$\mathcal D=\partial_t+u\cdot\nabla$, $V_i'=\mathcal D^i u$,
+$A_i'=\nabla V_i'$ and $P_i'=\mathcal D^iP$.
+We first show by induction on $i$ that all $V_i'$ converge globally in
+$W^{1,q}$ as $t\uparrow T_*$ for every $1<q<\infty$.
+We have proved the case $i=0$. Since $V_1'=-\nabla P$, we have
+$\curl V_1'=0$ and $\divg V_1'=\tr((A_0')^2)$.
+The identity
+\[
+ \mathcal D A_i'=A_{i+1}'-A_i'A_0'
+\]
+shows inductively, by taking trace and skew part, that $\divg V_i'$
+and $\curl V_i'$ for $i\ge1$ are polynomials in $A_0',\ldots,A_{i-1}'$.
+Each product of $d$ factors converges in $L^q$ by the induction at
+exponent $dq$. The means vanish for $i\ge1$ by conservation of the mean
+velocity and $\int\mathcal D f=\frac{d}{dt}\int f$.
+To pass from the divergence and curl to the full gradient, we apply to
+differences $w$ of the fields at two times the periodic
+divergence--curl inequality
+\[
+ \|w\|_{W^{1,q}}\le C_q(\|\divg w\|_q+\|\curl w\|_q).
+\]
+It follows from $\Delta w=\nabla\divg w-\curl\curl w$, the
+Calder\'on--Zygmund $L^q$ bound for double Riesz transforms and
+Poincar\'e's inequality. This completes the induction.
+
+For the pressure, $Y_i'=\nabla P_i'$ satisfies
+$Y_0'=-V_1'$ and $Y_{i+1}'=\mathcal D Y_i'+(A_0')^T Y_i'$.
+Expansion gives polynomials in finitely many $V_i',A_i'$.
+Since $\int P_i'=(d/dt)^i\int P=0$, Poincar\'e's inequality gives
+global convergence of $P_i'$ in $W^{1,q}$ as well.
+
+Global convergence in $W^{1,q}$ now improves to local convergence of all
+derivatives. On nested open sets
+$G\Subset G'\Subset\T^3\setminus\Sigma_{\rm phys}$
+we use the interior estimate
+\[
+ \|w\|_{W^{m+2,q}(G)}
+ \le C\big(\|\Delta w\|_{W^{m,q}(G')}+\|w\|_{L^q(G')}\big).
+\]
+The divergence and curl polynomials give local convergence of $\Delta V_i'$
+in every spatial order once the lower $V_k'$ converge in all such orders.
+Applying the estimate to differences and using Sobolev embedding proves
+the induction, starting with spatial convergence of $u$. The pressure
+gradient recurrence gives the same conclusion for $P_i'$.
+For either family $B_i'$ we have
+$\partial_t B_i'=B_{i+1}'-u\cdot\nabla B_i'$.
+Induction on time order gives local uniform convergence of all mixed
+derivatives. Integration up to $T_*$ identifies their one-sided traces.
+
+\emph{Step 3 (Smooth cutoff and extension across $T_*$).}
+We now cut off $u$ and $P$ near $\Sigma_{\rm phys}$, extend the
+truncated fields smoothly past $T_*$, and record the resulting force
+and divergence.
+Choose open sets $K\subset G$ and $\overline G\subset G'$ with
+$\overline{G'}\cap\Sigma_{\rm phys}=\varnothing$, and smooth functions
+$\chi,\vartheta\colon\T^3\to[0,1]$ such that
+\[
+ \chi=1\ \text{on }G',\qquad
+ \supp\chi\cap\Sigma_{\rm phys}=\varnothing,\qquad
+ \vartheta=0\ \text{on }G,\qquad
+ \vartheta=1\ \text{outside }G' .
+\]
+By the preceding step $\chi u$ and $\chi P$ are smooth up to $T_*$ on
+the whole torus. We extend these two fields in time
+(cf.\ \cite{Seeley64}). Choose $\zeta\in C_c^\infty((-1,1))$ equal to
+one near zero. For either field $g$ keep $g$ up to $T_*$ and set, for
+$s\ge0$,
+\[
+ g(T_*+s,x)=\sum_{m\ge0}
+    \frac{s^m}{m!}\,\zeta(s/\varepsilon_m)\,\partial_t^m g(T_*,x).
+\]
+Take $\varepsilon_0=1$ and choose $\varepsilon_m\downarrow0$ so that
+for $m\ge1$ all derivatives of the $m$th term of total order at most
+$m-1$ have supremum at most $2^{-m}$. This is possible because a
+derivative with $a$ time differentiations in this range costs at most
+$C_{m,g}\varepsilon_m^{m-a}$. The series converges with every fixed
+derivative and matches every one-sided time derivative. Denote the
+extensions of $\chi u$ and $\chi P$ by $\widetilde u$ and
+$\widetilde P$, and put
+\[
+ \widetilde g=\partial_t\widetilde u
+     +\widetilde u\cdot\nabla\widetilde u+\nabla\widetilde P,\qquad
+ \varrho=\vartheta\left(\divg\widetilde u-
+   \frac{\int_{\T^3}\vartheta\divg\widetilde u}{\int_{\T^3}\vartheta}\right).
+\]
+The denominator is positive since $\vartheta=1$ near $\Sigma_{\rm phys}$.
+At every time $\varrho$ has zero mean and vanishes on $G$.
+For $t<T_*$ the fields $\widetilde g$ and $\divg\widetilde u$ vanish on
+$G'$, where $(\widetilde u,\widetilde P)=(u,P)$. Since $\vartheta=1$
+outside $G'$ and $\divg\widetilde u$ has zero mean, we have
+\begin{equation*}
+ \vartheta\widetilde g=\widetilde g,\qquad
+ \varrho=\divg\widetilde u\qquad(t<T_*).
+\end{equation*}
+Thus before $T_*$ the fields $\vartheta\widetilde g$ and $\varrho$ are
+exactly the force and the divergence of $(\widetilde u,\widetilde P)$.
+After $T_*$ we do not use these two identities. There we look for a new
+velocity $u'$, with force $\vartheta\widetilde g$ and divergence $\varrho$.
+
+\emph{Step 4 (Removing the prescribed divergence).}
+To reduce to divergence-free velocity fields, we write $\varrho$ as the
+divergence of a smooth field $\mathsf d$. Write $\langle\cdot\rangle_i$
+for the mean in the coordinate $x_i$ and $\mathbf e_i$ for the
+corresponding unit vector, and set
+\[
+ (\mathsf R_i\varrho)(x)=\frac1{2\pi}\int_0^{2\pi}
+      s\,\varrho(x+s\mathbf e_i)\,ds,\qquad
+ \partial_i\mathsf R_i\varrho=\varrho-\langle\varrho\rangle_i .
+\]
+The identity is an integration by parts in $s$. Averaging one
+coordinate at a time, we obtain
+\[
+ \mathsf d=\big(\mathsf R_1\varrho,\
+   \mathsf R_2\langle\varrho\rangle_1,\
+   \mathsf R_3\langle\langle\varrho\rangle_1\rangle_2\big),\qquad
+ \divg\mathsf d=\varrho .
+\]
+These operations commute with time differentiation. Thus $\mathsf d$
+is smooth on the whole torus, also across $T_*$. It need not vanish
+near $K$, and this does no harm, since only the sum $w+\mathsf d$ below has
+to solve the unforced equation there. Put
+$f=\vartheta\widetilde g-\partial_t\mathsf d-\mathsf d\cdot\nabla\mathsf d$
+and consider
+\[
+ \partial_t w+(w+\mathsf d)\cdot\nabla w+w\cdot\nabla\mathsf d
+    +\nabla\pi=f,\qquad \divg w=0 .
+\]
+For $u'=w+\mathsf d$ this system is equivalent to
+\[
+ \partial_t u'+u'\cdot\nabla u'+\nabla\pi=\vartheta\widetilde g,\qquad
+ \divg u'=\varrho .
+\]
+In particular $(\widetilde u-\mathsf d,\widetilde P)$ solves it for
+$t<T_*$. For every solution, also after $T_*$, the pair $(u',\pi)$
+solves the unforced equation on $G$, where $\vartheta$ and $\varrho$
+vanish.
+
+\emph{Step 5 (Local-in-time solvability across $T_*$).}
+It remains to solve the modified system for $w$ on an interval crossing
+$T_*$. We start from a time $t_0<T_*$ with initial datum
+$(\widetilde u-\mathsf d)(t_0)$. The Galerkin velocities $w$
+satisfy, for integers $m\ge3$ and the upper right derivative,
+\[
+ D_t^+\|w\|_{H^m}
+ \le C_m\big(\|\nabla w\|_\infty+\|\mathsf d\|_{C^{m+1}}\big)\|w\|_{H^m}
+     +\|f\|_{H^m}.
+\]
+We check this for the two kinds of terms. The terms containing
+$\mathsf d$ are linear in $w$, and in its transport
+term the highest derivative of $w$ leaves only $\divg\mathsf d$ after
+integration by parts. For the remaining terms,
+after transport by $w$ cancels, the order-$m$ commutator contains products
+of derivatives of $w$ of orders $a+1$ and $m-a$, $0\le a\le m-1$.
+For $\theta=a/(m-1)$ and $1/p=\theta/2$, Gagliardo--Nirenberg interpolation gives
+\[
+ \|\nabla^{a+1}w\|_{L^p}
+ \le C_m\|\nabla w\|_\infty^{1-\theta}\|w\|_{H^m}^{\theta}.
+\]
+Using $1-\theta$ for the other factor gives the $L^2$ product bound
+by H\"older. Lower orders follow similarly, with first order immediate.
+The $H^3$ estimate and $H^3\hookrightarrow C^1$ give a common lifespan
+for all $t_0$ near $T_*$, since the data and force are uniformly bounded in
+$H^3$ and the drift in $C^4$. The higher estimates then give uniform $H^m$ bounds for
+each fixed $m\ge3$, and the projected equation bounds $\partial_t w$
+in $H^{m-1}$. Sobolev compactness gives a smooth solution and
+the $L^2$ difference estimate gives uniqueness. Choose $t_0$ so that
+this interval crosses $T_*$. The zero-mean pressure $\pi$ is
+recovered from the divergence of the equation.
+
+On $[t_0,T_*)$ uniqueness gives $w=\widetilde u-\mathsf d$ and therefore
+$\pi=\widetilde P-\int_{\T^3}\widetilde P$. The mean on the right is
+already smooth across $T_*$. Hence the pair
+$(w+\mathsf d,\ \pi+\int_{\T^3}\widetilde P)$ is smooth across $T_*$,
+agrees with $(u,P)$ on $G$ for $t_0\le t<T_*$ and solves the unforced
+equation on $G$ throughout.
+\end{proof}

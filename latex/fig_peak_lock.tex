@@ -1,0 +1,117 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[>=stealth]
+\definecolor{ssblue}{HTML}{3B6998}
+\definecolor{stealthred}{HTML}{A4243B}
+
+% === Left: Parent ball cross-section in the (a_u, k_{0,u})-plane ===
+\begin{scope}[shift={(0,0)}]
+  % Outer parent support B_{\rho_j}(\alpha_u)
+  \draw[black!55, dashed, line width=0.65pt, fill=black!2] (0,0) circle (2.00cm);
+  \node[anchor=south west,font=\scriptsize,text=black!75]
+    at (1.15,1.62) {$B_{\rho_j}(\alpha_u)$};
+
+  % Inner plateau \overline{B}_{\rho_j/3}(\alpha_u) where \psi_u = 1
+  \begin{scope}
+    \clip (0,0) circle (1.28cm);
+    \fill[white] (-1.4,-1.4) rectangle (1.4,1.4);
+    % Parallel peak bands \mathcal{P}_{j,u}
+    \foreach \y in {-0.92,-0.46,0,0.46,0.92}{
+      \fill[stealthred!16] (-1.35,\y-0.085) rectangle (1.35,\y+0.085);
+      \draw[stealthred!45, line width=0.35pt] (-1.35,\y-0.085) -- (1.35,\y-0.085);
+      \draw[stealthred!45, line width=0.35pt] (-1.35,\y+0.085) -- (1.35,\y+0.085);
+    }
+    % Disjoint child balls inside the peak bands
+    \foreach \x/\y in {
+      -0.72/0.46, -0.18/0.46, 0.34/0.46, 0.82/0.46,
+      -0.90/0.00, -0.32/0.00, 0.24/0.00, 0.78/0.00,
+      -0.62/-0.46, -0.04/-0.46, 0.52/-0.46,
+      -0.28/0.92, 0.32/0.92,
+      -0.28/-0.92, 0.28/-0.92
+    }{
+      \fill[stealthred] (\x,\y) circle (1.5pt);
+    }
+    % Orthogonal drift arrows B_{osc} \perp k_{0,u}
+    \draw[ssblue,->,line width=0.75pt] (-0.88,0.46) -- (-0.40,0.46);
+    \draw[ssblue,->,line width=0.75pt] (0.40,-0.46) -- (0.88,-0.46);
+  \end{scope}
+  \draw[black!75, line width=0.7pt] (0,0) circle (1.28cm);
+
+  % Label inner plateau cleanly below with white backing
+  \node[anchor=north,font=\scriptsize,text=black!85,fill=white,inner sep=1.5pt]
+    at (0,-1.38) {$\overline B_{\rho_j/3}(\alpha_u)$ ($\psi_u\equiv 1$)};
+
+  % Coordinate frame (a_u, k_{0,u}) placed cleanly to the left
+  \draw[black!70,->,line width=0.65pt] (-2.90,-1.55) -- (-2.90,-0.70)
+    node[above,font=\scriptsize] {$k_{0,u}$};
+  \draw[black!70,->,line width=0.65pt] (-2.90,-1.55) -- (-2.05,-1.55)
+    node[below,font=\scriptsize] {$a_u$};
+
+  % Zoom box around central peak band
+  \draw[black!60, densely dotted, line width=0.65pt]
+    (0.04,-0.15) rectangle (0.94,0.15);
+  \coordinate (ztop) at (0.94,0.15);
+  \coordinate (zbot) at (0.94,-0.15);
+\end{scope}
+
+% === Right: Zoomed view of one peak band & orthogonal drift locking ===
+\begin{scope}[shift={(3.15,-1.42)}]
+  \coordinate (rtop) at (0,2.84);
+  \coordinate (rbot) at (0,0);
+
+  % Outer zoom frame
+  \draw[black!60, line width=0.6pt, rounded corners=1.5pt, fill=white]
+    (0,0) rectangle (6.10,2.84);
+
+  % Single magnified peak band \mathcal{P}_{j,u}
+  \fill[stealthred!13] (0.05,0.68) rectangle (6.05,2.14);
+  \draw[stealthred!55, dashed, line width=0.55pt] (0.05,0.68) -- (6.05,0.68);
+  \draw[stealthred!55, dashed, line width=0.55pt] (0.05,2.14) -- (6.05,2.14);
+  % Center peak plane \phi_{0,u}/h_j \in 2\pi\Z
+  \draw[stealthred!40, dotted, line width=0.5pt] (0.05,1.41) -- (6.05,1.41);
+
+  % Two child balls inside the band
+  \draw[stealthred, fill=stealthred!30, line width=0.65pt] (1.15,1.34) circle (0.28cm);
+  \fill[stealthred] (1.15,1.34) circle (1.3pt);
+  \node[anchor=south,font=\scriptsize,text=stealthred!90!black]
+    at (1.15,1.66) {$\overline B_{5\rho_{j+1}}(\alpha_w)$};
+
+  \draw[stealthred, fill=stealthred!30, line width=0.65pt] (4.45,1.48) circle (0.28cm);
+  \fill[stealthred] (4.45,1.48) circle (1.3pt);
+
+  % Smooth trajectory Z(t,\alpha) gliding horizontally via B_{osc} \perp k_{0,u}
+  \draw[ssblue, line width=1.1pt, ->]
+    (1.15,1.34) .. controls (2.15,1.46) and (2.95,1.36) .. (3.70,1.44);
+  \fill[ssblue] (3.70,1.44) circle (1.3pt);
+  \node[anchor=south,font=\scriptsize,text=ssblue!90!black]
+    at (2.68,1.46) {$Z(t,\alpha)$};
+  \node[anchor=north,font=\scriptsize,text=ssblue!85!black]
+    at (2.68,1.32) {$B_{\rm osc}\perp k_{0,u}$};
+
+  % Band label cleanly inside top margin
+  \node[anchor=north west,font=\scriptsize,text=stealthred!90!black]
+    at (0.12,2.76) {Peak band $\mathcal P_{j,u}$ (width $\sim M_j^{-110}h_j/|k_{0,u}|$)};
+
+  % Vertical thickness indicator on right
+  \draw[black!65,<->,line width=0.5pt] (5.70,0.68) -- (5.70,2.14);
+
+  % Bottom note cleanly inside bottom margin
+  \node[anchor=south,font=\scriptsize,text=black!75]
+    at (3.05,0.10) {phase drift $\le \cC_N h_j L_{j-1}^4 \ll M_j^{-110}$ on $[0,T_j]$};
+\end{scope}
+
+% Connecting zoom lines
+\draw[black!40, densely dotted, line width=0.55pt] (ztop) -- (rtop);
+\draw[black!40, densely dotted, line width=0.55pt] (zbot) -- (rbot);
+\end{tikzpicture}
+\caption{Geometry of peak preservation (Lemma~\ref{lem:peak-lock},
+scales compressed for visibility). \emph{Left:} Cross-section of a
+parent wave packet $B_{\rho_j}(\alpha_u)$ in the $(a_u,k_{0,u})$-plane;
+child balls $\overline B_{5\rho_{j+1}}(\alpha_w)$ sit inside parallel
+peak bands $\mathcal P_{j,u}$ within the plateau $\psi_u\equiv1$.
+\emph{Right:} Because the oscillatory drift satisfies
+$B_{\rm osc}\perp k_{0,u}$, relative trajectories $Z(t,\alpha)$ glide
+parallel to the peak band and remain locked inside $\mathcal P_{j,u}$
+throughout $[0,T_j]$.}
+\label{fig:peak-lock}
+\end{figure}

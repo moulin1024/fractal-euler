@@ -1,0 +1,740 @@
+\section{Fractal packing and the terminal flow}\label{sec:packing}
+
+In this section we select the wave-packet centers within the inductive
+framework of Proposition~\ref{prop:tree-sync} so that the limiting
+Lagrangian singular set has prescribed Hausdorff dimension $D\in[0,3]$
+and zero three-dimensional volume. Passing to the limit $j\to\infty$
+yields a smooth solution of \eqref{eq:euler} on $[0,T_*)$ whose
+vorticity diverges as $t\uparrow T_*$, together with a terminal
+volume-preserving homeomorphism $X(T_*,\cdot)$ that preserves this
+dimension. Finally, we summarize exterior smooth continuation away from
+the physical singular set (proved in full in
+Appendix~\ref{app:continuation}) and establish the fixed-time Orlicz
+stealth bound~\eqref{eq:fixed-time-stealth} in physical units.
+Throughout, the analytical inputs are
+Lemmas~\ref{lem:single-step-flat} and~\ref{lem:peak-lock} at every
+generation.
+
+\subsection{Choosing the tree during the induction}
+
+Let $T_*:=\lim_{j\to\infty}s_j$. Until the final rescaling in
+Section~\ref{sec:rescaling} below, we work in the normalized time
+variable of the approximations $U_j$. All distances on $\T^3$ are
+measured with the flat metric, and every small ball considered below
+admits an isometric lift to $\R^3$.
+
+The Hausdorff dimension of the limiting label set is governed by the
+asymptotic growth of the packet count $N_j=|V_j|$ relative to the
+inverse radius $1/\rho_j$, namely $\lim_{j\to\infty}\log N_j/\log(1/\rho_j)$.
+Heuristically, each parent ball of radius $\rho_{j-1}$ accommodates
+three nested levels of geometric packing
+(Figure~\ref{fig:packing-regimes}):
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
+\item placing children on a single peak plane yields roughly
+$(\rho_{j-1}/\rho_j)^2$ sites per parent, reaching dimensions
+$0\le D\le 2$;
+\item since consecutive peak planes are separated by roughly
+$\rho_j^{1/2}$ to leading order in the exponent, utilizing all parallel
+peak planes contributes up to an additional $\frac12$, reaching
+$2<D\le 5/2$;
+\item for $5/2<D\le 3$, placing multiple offset layers inside the small
+phase thickness of each peak band supplies the remaining $\frac12$,
+while a deliberate logarithmic deficit in the layer count keeps the
+total packet volume summable and forces zero volume even at $D=3$.
+\end{enumerate}
+
+To make these counts precise, we set
+\[
+ \mathfrak{q}_j:=Q_{j-1},\qquad
+ A_j^{\rm rad}:=\log(1/\rho_j)=\mathfrak{q}_j+10C_0\sigma_j
+ \qquad(j\ge0).
+\]
+For each $j\ge1$, we place the children of a parent $u\in V_{j-1}$
+inside its plateau ball $B_{r_{j-1}}(\alpha_u)$ of radius
+$r_{j-1}=\rho_{j-1}/4$. Because the generation-$(j-1)$ wave has already
+been constructed, its initial label phase $\phi_{0,u}$ is affine on
+this plateau, so consecutive peak planes are separated by the exact
+spacing $\Delta_u:=2\pi h_{j-1}/|k_{0,u}|$. Recall that $k_{0,u}$ is
+obtained by applying the transpose of the prior deformation gradient at
+launch to the incoming physical wavevector (which has length $1$ at a
+root and length $\sqrt2$ at a successor). Since the prior deformation
+and its inverse are bounded by $B_1:=1$ for $j=1$ and by
+$B_j:=M_{j-2}^4$ for $j\ge2$, we obtain
+\[
+ \Delta_u=\frac{2\pi h_{j-1}}{|k_{0,u}|},
+ \qquad
+ \frac{c h_{j-1}}{B_j}\le\Delta_u\le C B_j h_{j-1}.
+\]
+Because $\Delta_u$ depends slightly on the parent $u$, we restrict to a
+common number of planes available inside every parent ball. Setting
+$c_*:=1/256$, we define
+\[
+ H_j^{\rm pl}:=\frac{c_* r_{j-1}}{B_j h_{j-1}},\qquad
+ \log H_j^{\rm pl}=\tfrac12\mathfrak{q}_j-\mathfrak{q}_{j-1}
+  -10C_0\sigma_{j-1}-\log B_j+\log(c_*/4).
+\]
+Since $B_j^{-1}\le|k_{0,u}|\le2B_j$, every parent satisfies
+$H_j^{\rm pl}\Delta_u\le2\pi c_*r_{j-1}<r_{j-1}/32$. By
+Lemma~\ref{lem:F3-F4} and the bound $p_{j-1}\ge400^3$, we may ensure
+that $\log H_j^{\rm pl}\ge\mathfrak{q}_j/3$ at every generation.
+Moreover, for each fixed construction we have
+$\log H_j^{\rm pl}/\mathfrak{q}_j\to\frac12$ as $j\to\infty$, which
+accounts for the additional exponent $\frac12$ noted above.
+
+Let $\mathfrak b_j$ denote the common branching number (children per
+parent) at generation $j$, and let $a_j^{\rm mesh}$ denote the spacing
+of the in-plane square grid. In every construction below we have
+$N_j=\prod_{i=1}^j\mathfrak b_i$ and
+$a_j^{\rm mesh}\ge12\rho_j$; every parent receives the same number of
+children even when parent phase periods differ. For comparison, a
+centered square of side $r_{j-1}/4$ at spacing $16\rho_j$ accommodates
+$\asymp(r_{j-1}/\rho_j)^2$ sites, giving the single-plane capacity
+\begin{equation}\label{eq:single-plane-cap}
+ \log N_j^{\rm plane}
+ =2(\mathfrak{q}_j-\mathfrak{q}_0)+20C_0(\sigma_j-\sigma_0)+O(j).
+\end{equation}
+
+\paragraph{One plane per parent ($0\le D\le2$).}
+For $0\le D<2$ we define $g(R):=DR$. At $D=2$ we define
+$g(R):=2R-R/\log R$, whose deficit is sublinear in $R$ and therefore
+does not change the dimension. We set
+\[
+ \mathfrak b_j:=\left\lfloor
+    \exp\big(g(\mathfrak{q}_j)-g(\mathfrak{q}_{j-1})\big)\right\rfloor .
+\]
+When $D=0$, we take the parent center itself as the unique child. When
+$D>0$, we choose $\mathfrak b_j$ points inside a centered square grid
+of $\lceil\sqrt{\mathfrak b_j}\rceil$ rows and columns on the central
+peak plane, with mesh spacing
+$a_j^{\rm mesh}:=r_{j-1}/(8\lceil\sqrt{\mathfrak b_j}\rceil)$. Because
+$0\le g'\le2$ on the relevant scales, we have
+\[
+ \frac{\sqrt{\mathfrak b_j}\,\rho_j}{r_{j-1}}
+ \le 4\exp\big(-10C_0(\sigma_j-\sigma_{j-1})\big),
+\]
+which guarantees the separation bound $a_j^{\rm mesh}\ge12\rho_j$ from
+the very first step. For any fixed $D>0$, the increments
+$g(\mathfrak{q}_j)-g(\mathfrak{q}_{j-1})$ are eventually bounded below
+by a positive multiple of $\mathfrak{q}_j$, so the logarithmic losses
+from taking integer parts are summable. Consequently, we obtain
+$\log N_j=g(\mathfrak{q}_j)-g(\mathfrak{q}_0)+O(1)$, with the upper
+bound $\log N_j\le g(\mathfrak{q}_j)-g(\mathfrak{q}_0)$ valid for all
+$j\ge0$.
+
+\paragraph{Multiple parallel peak planes ($2<D\le 5/2$).}
+For $2<D\le3$, we set $\theta_D:=2(\min(D,5/2)-2)$ and
+$m_j^\parallel:=\lfloor(H_j^{\rm pl})^{\theta_D}\rfloor$, which lies in
+$[1,H_j^{\rm pl}]$ once $Q_{-1}$ is sufficiently large. Define the target inter-plane spacing
+$d_j^\parallel:=r_{j-1}/m_j^\parallel$. Inside each parent $u\in V_{j-1}$,
+we select the peak planes carrying integer phase indices
+\[
+ \left\lfloor\frac{d_j^\parallel}{8\Delta_u}\right\rfloor q,
+ \qquad
+ q=-\lfloor m_j^\parallel/2\rfloor,\ldots,
+   \lceil m_j^\parallel/2\rceil-1,
+\]
+where $q=0$ corresponds to the central peak plane. Since
+$d_j^\parallel/(8\Delta_u)\ge4$, consecutive selected planes have
+actual separation in $[d_j^\parallel/16,d_j^\parallel/8]$, and the
+outermost selected plane lies within distance $r_{j-1}/16$ of
+$\alpha_u$. On each selected plane we place an identical square grid of
+side at most $r_{j-1}/4$, centered at the normal projection of
+$\alpha_u$, with mesh spacing $a_j^{\rm mesh}:=16\rho_j$ and
+$P_j^{\rm side}:=\lfloor r_{j-1}/(64\rho_j)\rfloor$ sites per side. For
+$D\le5/2$ this completes the child placement, and we set $n_j:=1$. The
+inter-plane separation is amply larger than $12\rho_j$ because
+$d_j^\parallel\ge B_jh_{j-1}/c_*\gg\rho_j$.
+
+\paragraph{Offset layers inside a peak band ($5/2<D\le3$).}
+Sites restricted to exact peak planes cannot exceed dimension $5/2$:
+each parent admits at most $C(1+B_jr/h_{j-1})(1+r/\rho_j)^2$ separated
+points on exact planes (where $r=r_{j-1}$), whose logarithm is at most
+$(5/2+o(1))\mathfrak{q}_j$, while the parent count contributes only
+$O(A_{j-1}^{\rm rad})=o(\mathfrak{q}_j)$ by disjointness. However, the
+phase condition~\eqref{eq:flat-sep} permits a small phase offset around
+each peak plane, allowing multiple parallel layers inside each peak
+band.
+
+Accordingly, for $5/2<D\le3$ we write $\nu:=D-5/2\in(0,1/2]$, set
+$m:=m_j^\parallel=\lfloor H_j^{\rm pl}\rfloor$ and
+$d:=d_j^\parallel=r/m$, and around each main peak plane we place $n_j$
+parallel copies of the in-plane grid at normal offsets
+$q'b_j^{\rm lay}$ ($-\lfloor n_j/2\rfloor\le q'<\lceil n_j/2\rceil$,
+$q'\in\Z$), where
+\begin{equation}\label{eq:band-layers}
+ w_j:=\frac{h_{j-1}M_{j-1}^{-110}}{8B_j},\qquad
+ n_j:=\left\lfloor\exp\!\big(\nu(1-1/p_j)\mathfrak{q}_j\big)\right\rfloor,
+ \qquad b_j^{\rm lay}:=\frac{w_j}{n_j}.
+\end{equation}
+The zero-offset layer $q'=0$ appears exactly once in each band. Notice
+that the exponent of $n_j$ deliberately leaves a deficit
+$\nu\mathfrak{q}_j/p_j$, where $p_j$ is fixed by the global schedule
+before the generation-$j$ centers are chosen.
+
+\begin{lemma}[Admissibility of the layers]\label{lem:bands}
+For $Q_{-1}$ sufficiently large and every generation $j\ge1$, the
+single-plane, multi-plane, and layered child grids constructed above
+satisfy the radius bound~\eqref{eq:plateau-radius} and the separation
+condition~\eqref{eq:flat-sep}. Moreover, in the layered regime
+$5/2<D\le3$, the spatial scales satisfy
+\[
+ 16\rho_j\ll b_j^{\rm lay}\le w_j\ll d_j^\parallel\ll r_{j-1},
+\]
+where each ratio denoted by $\ll$ tends to zero as $j\to\infty$ for
+fixed $Q_{-1}$ and uniformly in $j\ge1$ as $Q_{-1}\to\infty$.
+\end{lemma}
+
+\begin{proof}
+The single-plane placement was already verified above, so we treat the
+multi-plane and layered grids. We check in four steps the phase
+condition, the ordering of scales, the pairwise separation, and the
+plateau containment.
+
+\emph{Step 1 (Phase condition).}
+In the layered regime, the maximal normal offset from a main peak plane
+is at most $w_j/2$. Since $|k_{0,u}|\le2B_j$, the definition of $w_j$
+in \eqref{eq:band-layers} implies that the phase distance of every site
+to a peak plane is at most
+$(w_j/2)|k_{0,u}|/h_{j-1}\le M_{j-1}^{-110}/8$, which is strictly below
+the tolerance $\frac12 M_{j-1}^{-110}$ required by~\eqref{eq:flat-sep}.
+
+\emph{Step 2 (Ordering of scales).}
+The critical ratio is $b_j^{\rm lay}/(16\rho_j)$. Substituting
+\eqref{eq:band-layers}, $\sigma_j=400\sigma_{j-1}$, and
+$\log B_j\le4\sigma_{j-1}$, we obtain
+\begin{equation}\label{eq:layer-margin}
+\begin{split}
+ \log\frac{b_j^{\rm lay}}{16\rho_j}
+ &\ge \left(\tfrac12-\nu+\frac{\nu}{p_j}\right)\mathfrak{q}_j
+      +320\sigma_j-110\sigma_{j-1}-\log B_j-\log128\\
+ &\ge\frac{\mathfrak{q}_j}{2p_j}+300\sigma_j.
+\end{split}
+\end{equation}
+At $D=3$ (that is, $\nu=\frac12$), the first term on the second line
+comes entirely from the logarithmic deficit in~\eqref{eq:band-layers}.
+Hence $16\rho_j\ll b_j^{\rm lay}$. Next, $b_j^{\rm lay}\le w_j$ holds
+immediately since $n_j\ge1$; moreover, $d_j^\parallel\ge B_jh_{j-1}/c_*$
+implies $w_j/d_j^\parallel\ll1$, and $d_j^\parallel/r_{j-1}=1/m_j^\parallel\ll1$.
+
+\emph{Step 3 (Pairwise separation).}
+Distinct peak bands are separated by at least $d_j^\parallel/32$;
+within a single band, distinct layers are separated by $b_j^{\rm lay}$
+whenever $n_j\ge2$; and within a single layer, distinct grid sites are
+separated by $16\rho_j$. By Step~2, all three distances are at least
+$12\rho_j$, establishing the first condition in~\eqref{eq:flat-sep}.
+
+\emph{Step 4 (Containment inside parent balls).}
+For every site in a multi-plane or layered grid, the total normal
+displacement from $\alpha_u$ is at most $r_{j-1}/8$ and the tangential
+displacement is at most $\sqrt2\,r_{j-1}/8$. Hence every child center
+lies inside $B_{r_{j-1}}(\alpha_u)$, verifying~\eqref{eq:plateau-radius}.
+Children of distinct parents are already separated at scale $\rho_{j-1}$
+by the inductive separation of $V_{j-1}$, and by Lemma~\ref{lem:peak-lock}
+every closed child ball $\overline B_{5\rho_j}(\alpha_w)$ is contained
+in the parent peak set $\mathcal P_{j-1,u}$.
+\end{proof}
+
+\input{fig_packing_regimes}
+
+At every generation all parents share the same positive branching
+number $\mathfrak b_j$, even when their phase periods differ. We
+construct the tree and the approximating fields alternately using
+Proposition~\ref{prop:tree-sync}: in particular, $U_{j-1}$ and its
+phases $\phi_{0,u}$ are fixed before the generation-$j$ centers are
+selected. Because the new balls $\overline B_{5\rho_j}(\alpha_w)$ are
+pairwise disjoint, the local profile estimates in~\eqref{eq:orders}
+take a maximum over nodes, the global mean stress
+in~\eqref{eq:global-stress} is inverted once on $\T^3$, and frequency
+truncation acts on the entire increment; none of these steps multiplies
+the error by $n_j$ or $N_j$. Every subsequent reference to $U_j$ denotes
+the approximation with all layers present.
+
+\paragraph{Counting the packets.}
+For $D>2$ we have
+$\mathfrak b_j=m_j^\parallel n_j(P_j^{\rm side})^2$ exactly. Since
+$\rho_{j-1}/(512\rho_j)\le P_j^{\rm side}\le\rho_{j-1}/(256\rho_j)$,
+this gives
+\begin{equation}\label{eq:multi-plane-cap}
+ \log N_j
+ =2(A_j^{\rm rad}-A_0^{\rm rad})
+   +\sum_{i=1}^j\log(m_i^\parallel n_i)+O(j).
+\end{equation}
+Moreover $\log m_j^\parallel/\mathfrak{q}_j\to\theta_D/2$
+and $\log n_j/\mathfrak{q}_j\to(D-5/2)_+$ because $p_j\to\infty$; each
+integer part shifts the logarithm by at most $\log2$, and earlier
+generations contribute $O(\mathfrak{q}_{j-1})=o(\mathfrak{q}_j)$ to
+the sum in~\eqref{eq:multi-plane-cap} since $p_{j-1}\to\infty$. Thus
+the limiting exponent for $D>2$ is $2+\theta_D/2+(D-5/2)_+=D$. Hence
+$\log N_j/A_j^{\rm rad}\to D$ for every placement.
+
+\paragraph{Total volume of the packets.}
+All fixed-time integral bounds depend on the total spatial volume
+occupied by the packets of generation $j$, which is comparable to
+$N_j\rho_j^3$. When $D<3$ this volume decays as a positive power of
+$\rho_j$; at $D=3$ it decays more slowly than any power of $\rho_j$ yet
+still overwhelms every power of $M_j$. The following lemma gives a
+unified estimate covering all placements.
+
+\begin{lemma}[Volume on the full tree]\label{lem:volume}
+Define the total packet volume proxy $V_j^{\rm vol}:=N_j\rho_j^3$ and
+the decay exponent $\mathfrak l_j:=\mathfrak{q}_j/(2p_j)=Q_j/(2p_j^2)$.
+For $Q_{-1}$ sufficiently large and every placement constructed in this
+subsection, every generation $j\ge0$ satisfies
+\begin{equation}\label{eq:slice-volume}
+ V_j^{\rm vol}\le e^{-\mathfrak l_j},\qquad
+ \frac{\mathfrak l_{j+1}}{\mathfrak l_j}\ge\frac{p_0}{2}.
+\end{equation}
+Moreover, for every fixed $\gamma>0$, the ratio
+$\sigma_j^\gamma/\mathfrak l_j$ tends to zero both as $j\to\infty$ for
+fixed $Q_{-1}$ and uniformly in $j\ge0$ as $Q_{-1}\to\infty$. At $D=3$,
+we have the exact asymptotic $-\log V_j^{\rm vol}\sim\mathfrak l_j$ as
+$j\to\infty$ for fixed $Q_{-1}$.
+\end{lemma}
+
+\begin{proof}
+At the root generation, $V_0^{\rm vol}=\rho_0^3\le e^{-\mathfrak l_0}$
+for large $Q_{-1}$. We establish the first inequality
+in~\eqref{eq:slice-volume} for the layered and the unlayered placements, then verify
+the growth and comparison bounds for $\mathfrak l_j$, and finally derive
+the $D=3$ asymptotic.
+
+\emph{Step 1 (Layered regime $5/2<D\le3$).}
+Prior to taking integer parts, the ratio $V_j^{\rm vol}/V_{j-1}^{\rm vol}$
+equals
+\[
+ \frac{c_*\rho_{j-1}}{4B_j h_{j-1}}\,
+ e^{\nu(1-1/p_j)\mathfrak{q}_j}
+ \left(\frac{\rho_{j-1}}{256\rho_j}\right)^2
+ \left(\frac{\rho_j}{\rho_{j-1}}\right)^3.
+\]
+All powers of $\rho_{j-1}$ cancel identically, and each of the four
+integer parts costs at most a factor of $2$. Setting
+$c_2:=c_*/(4\cdot256^2)$ and $\Gamma_j:=3-D+\nu/p_j$, we obtain for
+every $j\ge1$
+\begin{equation}\label{eq:volume-ratio}
+ \frac{c_2}{16B_j}\,e^{-\Gamma_j\mathfrak{q}_j-320\sigma_j}
+ \le\frac{V_j^{\rm vol}}{V_{j-1}^{\rm vol}}
+ \le\frac{c_2}{B_j}\,e^{-\Gamma_j\mathfrak{q}_j-320\sigma_j}.
+\end{equation}
+Because $\Gamma_j-1/(2p_j)=(1/2-\nu)(1-1/p_j)\ge0$, the upper bound
+in~\eqref{eq:volume-ratio} implies $V_j^{\rm vol}\le e^{-\mathfrak l_j}$
+by induction. At $D=3$ (where $\nu=\frac12$), this difference vanishes
+identically, so the decay factor $e^{-\mathfrak l_j}$ arises entirely
+from the logarithmic deficit in~\eqref{eq:band-layers}.
+
+\emph{Step 2 (Unlayered placements $D\le5/2$).}
+For $0\le D\le2$, the one-plane bound gives
+$\log N_j\le g(\mathfrak{q}_j)\le D\mathfrak{q}_j$. For $2<D\le5/2$, the
+formula for $H_i^{\rm pl}$ yields
+$\sum_{i=1}^j\log m_i^\parallel\le\theta_D\sum_{i=1}^j(\mathfrak{q}_i/2-\mathfrak{q}_{i-1})\le(D-2)\mathfrak{q}_j$,
+which we insert into~\eqref{eq:multi-plane-cap}. In both cases
+\[
+ \log V_j^{\rm vol}\le -(3-D)\mathfrak{q}_j
+  -320\sigma_j+O(j)\le-\frac{\mathfrak{q}_j}{4},
+\]
+where $\mathfrak{q}_j\ge p_0^j Q_{-1}$ allows the lower-order terms to
+be absorbed.
+
+\emph{Step 3 (Properties of $\mathfrak l_j$ and the $D=3$ asymptotic).}
+From the definition of $\mathfrak l_j$, we have
+$\mathfrak l_{j+1}/\mathfrak l_j=p_j^2/p_{j+1}\ge p_j/2\ge p_0/2$,
+proving the second inequality in~\eqref{eq:slice-volume}. Rewriting
+\[
+ \frac{\sigma_j^\gamma}{\mathfrak l_j}
+ =\frac{2p_j}{\sqrt{\mathfrak{q}_j}}
+  \left(\frac{\sigma_j^{2\gamma}}{\mathfrak{q}_j}\right)^{1/2}
+\]
+and invoking $p_j\le p_0+j$ together with~\eqref{eq:F4} gives both
+stated limits for $\sigma_j^\gamma/\mathfrak l_j$. Finally, at $D=3$ we
+have $\Gamma_j\mathfrak{q}_j=\mathfrak l_j$, so summing the logarithms
+in~\eqref{eq:volume-ratio} yields
+\[
+ -\log V_j^{\rm vol}
+ =3A_0^{\rm rad}+\sum_{i=1}^j
+  \big(\mathfrak l_i+320\sigma_i+\log B_i+O(1)\big).
+\]
+For fixed $Q_{-1}$, the earlier terms contribute
+$O(\mathfrak l_{j-1})=o(\mathfrak l_j)$, while
+$\sum_{i=1}^j(320\sigma_i+\log B_i+O(1))=O(\sigma_j)=o(\mathfrak l_j)$.
+Thus $-\log V_j^{\rm vol}\sim\mathfrak l_j$ as $j\to\infty$.
+\end{proof}
+
+In particular, at $D=3$ the logarithmic volume loss
+$-\log V_j^{\rm vol}$ diverges while its ratio to $A_j^{\rm rad}$ tends
+to zero, allowing the limiting label set to have full Hausdorff
+dimension $3$ and zero three-dimensional volume simultaneously.
+
+\subsection{Intermediate scales and the terminal homeomorphism}
+
+\begin{lemma}[Dimension and modulus of continuity]\label{lem:frostman-bimod}
+Define the compact Lagrangian singular set
+\[
+ \Sigma_{\rm lag}:=\bigcap_{j\ge0}\bigcup_{u\in V_j}
+ \overline B_{\rho_j}(\alpha_u),
+\]
+and let $\mu$ denote the uniform branching probability measure on
+$\Sigma_{\rm lag}$. Then:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item For every $0<s<D$, there exists a constant $C_s>0$ (depending on
+$s$ and the construction) such that $\mu(B_R(x))\le C_s R^s$ for all
+$x\in\T^3$ and all $R>0$.
+\item The flow maps $X_j$ converge uniformly on $[0,T_*]\times\T^3$ to
+a continuous flow $X$ whose terminal map $X(T_*,\cdot)$ is a
+volume-preserving homeomorphism of $\T^3$ satisfying the
+$\varepsilon$-bi-modulus~\eqref{eq:eps-bimodulus}.
+\item Both $\Sigma_{\rm lag}$ and
+$\Sigma_{\rm phys}:=X(T_*,\Sigma_{\rm lag})$ have Hausdorff dimension
+$D$ and zero three-dimensional Lebesgue measure.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We proceed in four steps: establishing the topological structure and
+upper dimension bound for $\Sigma_{\rm lag}$, proving the Frostman
+measure bound~\textup{(i)} across all intermediate scales $R$, passing
+to the terminal flow $X(T_*,\cdot)$, and deriving its modulus of
+continuity~\eqref{eq:eps-bimodulus} to conclude~\textup{(iii)}.
+
+\emph{Step 1 (Topology, zero volume, and upper dimension bound).}
+By strict nesting and vanishing diameters $\rho_j\to0$, each infinite
+path through the tree determines a unique point of $\Sigma_{\rm lag}$,
+and the uniform product measure $\mu$ on paths assigns mass $1/N_j$ to
+each generation-$j$ ball $\overline B_{\rho_j}(\alpha_u)$. When $D>0$,
+every sufficiently late generation branches and distinct paths are
+separated by disjoint closed balls at their first split, so
+$\Sigma_{\rm lag}$ is compact, perfect, and totally disconnected (a
+Cantor set); when $D=0$, the set reduces to the single root point $z$.
+Covering $\Sigma_{\rm lag}$ by the generation-$j$ balls and using
+$\log N_j/A_j^{\rm rad}\to D$ gives $\dimH\Sigma_{\rm lag}\le D$, and the same covers have total
+volume at most $C V_j^{\rm vol}\to0$ by~\eqref{eq:slice-volume},
+including at $D=3$.
+
+\emph{Step 2 (Frostman bound across intermediate scales).}
+Fix $0<s<D$. Because the logarithmic count ratios obey
+$\lim_{j\to\infty}\log N_j/A_j^{\rm rad}=D>s$,
+there exists $C_s>0$ (depending on $s$ and the fixed construction) such
+that
+\begin{equation}\label{eq:mass-scale}
+ N_j^{-1}\le C_s\rho_j^s\qquad(j\ge0),
+\end{equation}
+which gives the Frostman bound at the construction radii $\rho_j$. To
+treat intermediate radii $R>0$, after at most doubling $R$ we may
+assume $x\in\Sigma_{\rm lag}$ and fix $j\ge1$ such that
+$r_j<R\le r_{j-1}$. Abbreviate $a:=a_j^{\rm mesh}$ and $r:=r_{j-1}$. By
+the inductive separation at level $j-1$, the ball $B_R(x)$ intersects
+descendants of a single parent $u\in V_{j-1}$.
+
+Suppose first that $R<a$. Because $a\ge12\rho_j$ and any inter-plane or
+inter-layer spacing is at least $a$, the ball $B_R(x)$ meets $O(1)$
+generation-$j$ child balls. Combining this count with
+\eqref{eq:mass-scale} and $\rho_j<4R$ yields $\mu(B_R(x))\le C_s R^s$.
+
+Suppose next that $a\le R\le r$. We unify all placements by setting
+$m:=m_j^\parallel$, $n:=n_j$, and $d:=r/m$ (with $m:=1$ on a single
+plane); for $5/2<D\le3$ we set $w:=w_j$, whereas on unlayered levels we
+set $n:=1$ and $w:=a$. Putting $b:=w/n$, we have
+\[
+ a\le b\le w\le d\le r,\qquad \mathfrak b_j\ge c\,mn(r/a)^2,
+\]
+where the lower bound on $\mathfrak b_j$ for a single plane follows
+from $r/a=8\lceil\sqrt{\mathfrak b_j}\rceil\le16\sqrt{\mathfrak b_j}$.
+Projecting onto the common normal of the parent's grids, the enlarged
+ball $B_{R+\rho_j}(x)$ intersects at most $C\min(m,1+R/d)$ peak bands
+by band separation, and within each band at most $C\min(n,1+R/b)$
+layers. Counting in-plane grid sites on each layer yields
+\begin{equation}\label{eq:band-count}
+ \mu(B_R(x))\le\frac{C}{N_j}\left(\frac{R}{a}\right)^2
+  \min(n,1+R/b)\min(m,1+R/d)
+ \qquad(a\le R\le r).
+\end{equation}
+Up to an absolute constant factor, the product of the two minima is
+majorized piecewise on the four subintervals by
+\[
+ \begin{array}{c|cccc}
+ R &[a,b]&[b,w]&[w,d]&[d,r]\\ \hline
+ \text{majorant factor}&1&R/b&n&nR/d\\
+ \text{exponent of }R\text{ after dividing by }R^s&2-s&3-s&2-s&3-s.
+ \end{array}
+\]
+These four majorants match at adjacent endpoints (degenerate intervals
+collapsing to a point). After dividing by $R^s$, the majorant is
+monotone on each subinterval and strictly increasing on $[b,w]$ and
+$[d,r]$ since $3-s>0$. Consequently, its maximum on $[a,r]$ is attained
+at $R\in\{a,w,r\}$. At $R=a$ the bound follows from
+\eqref{eq:mass-scale}, and at $R=r$ the ratio is at most
+$C N_{j-1}^{-1}r^{-s}\le C_s$ by the lower bound on $\mathfrak b_j$ and
+\eqref{eq:mass-scale} at level $j-1$. This completes the bound whenever
+$w=a$.
+
+When $D>5/2$, it remains to check $R=w$. Substituting $R=w$ into the
+majorant and using $\mathfrak b_j\ge c\,mn(r/a)^2$ gives
+\[
+ \frac{\mu(B_w(x))}{w^s}
+ \le C N_{j-1}^{-1}r^{-3}d\,w^{2-s}
+ \le C r^{-3}\left(\frac{d}{w}\right)w^{3-s}.
+\]
+Since $m\ge H_j^{\rm pl}/2$, we have
+$d/w\le C B_j^2 M_{j-1}^{110}$, while $w\le e^{-\mathfrak{q}_j/2}$ and
+$3\log(1/r)+2\log B_j+110\sigma_{j-1}=o(\mathfrak{q}_j)$ at fixed
+initial scale. Thus the right-hand side is bounded by
+$\exp(-(3-s)\mathfrak{q}_j/2+o(\mathfrak{q}_j))$, which is uniformly
+bounded because $s<3$. Enlarging $C_s$ to cover large radii and
+finitely many initial generations establishes~\textup{(i)}. Summing
+over any cover yields $\dimH\Sigma_{\rm lag}\ge s$ for every $0<s<D$,
+hence $\dimH\Sigma_{\rm lag}=D$. (At $D=3$ the strict inequality $s<3$
+is necessary, since $s=3$ would force $1\le C N_j\rho_j^3$,
+contradicting~\eqref{eq:slice-volume}.)
+
+\emph{Step 3 (Convergence to the terminal flow $X(T_*,\cdot)$).}
+To compare consecutive flows, we define $Z_i:=X_{i-1}^{-1}\circ X_i$ at
+time $t\in[0,T_*]$. Differentiating gives
+$\partial_t Z_i=F_{i-1}(t,Z_i)^{-1}\Delta U_i(t,X_i)$. Applying the
+increment bound~\eqref{eq:G4-branch} and composing with $X_{i-1}$, we
+obtain uniformly on $[0,T_*]$
+\begin{equation}\label{eq:flow-tail}
+ \|X_i-X_{i-1}\|_\infty
+ \le C M_{i-1}^8 L_i^{-0.49}\le C L_i^{-0.48},
+ \qquad
+ \|X-X_{i-1}\|_\infty\le C L_i^{-0.48}.
+\end{equation}
+The first estimate is summable in $i$, yielding the uniform limit $X$
+and the tail estimate in~\eqref{eq:flow-tail}. Because
+$\|X_i^{-1}-X_{i-1}^{-1}\|_\infty\le M_{i-1}^4\|X_i-X_{i-1}\|_\infty$
+is also summable, the inverses converge uniformly as well, producing
+mutually inverse continuous maps at every $t\in[0,T_*]$. For every
+continuous function $f$ on $\T^3$,
+$\int_{\T^3}f\circ X(T_*)=\lim_{j\to\infty}\int_{\T^3}f\circ X_j(T_*)=\int_{\T^3}f$,
+so $X(T_*,\cdot)$ is volume-preserving. By injectivity and compactness,
+$|\Sigma_{\rm phys}|=|X(T_*)^{-1}(\Sigma_{\rm phys})|=|\Sigma_{\rm lag}|=0$.
+
+\emph{Step 4 (Modulus of continuity and dimension preservation).}
+We balance the Lipschitz constant $M_{j-1}^4$ of $X_{j-1}$ against the
+tail displacement $C L_j^{-0.48}$ in~\eqref{eq:flow-tail}. For any two
+distinct labels at sufficiently small distance $r'>0$, choose the
+unique generation $j$ satisfying $L_j^{-0.47}\le r'<L_{j-1}^{-0.47}$.
+Then $L_j^{-0.48}=o(M_{j-1}^{-4}r')$, so combining the bilateral
+Lipschitz bounds for $X_{j-1}$ with~\eqref{eq:flow-tail} places the
+terminal separation $|X(T_*,x)-X(T_*,y)|$ between
+$e^{-5\sigma_{j-1}}r'$ and $e^{5\sigma_{j-1}}r'$. By
+Lemma~\ref{lem:F3-F4}, we have
+$\sigma_{j-1}=o((\log(1/r'))^\varepsilon)$ for every $\varepsilon>0$,
+which proves~\eqref{eq:eps-bimodulus}. Taking any $0<\varepsilon<1$
+shows that both $X(T_*,\cdot)$ and its inverse are H\"older continuous
+of every order strictly below $1$, which preserves Hausdorff dimension
+and proves $\dimH\Sigma_{\rm phys}=\dimH\Sigma_{\rm lag}=D$.
+\end{proof}
+
+\subsection{Limiting solution and vorticity blowup}
+
+We now pass to the limit $j\to\infty$ in the approximate fields $U_j$
+to obtain a smooth Euler solution $u$ on $[0,T_*)$, verify its
+continuous extension to $T_*$ in every $W^{1,p}$ ($1\le p<\infty$), and
+prove that $\|\omega(t)\|_\infty\to\infty$ as $t\uparrow T_*$.
+
+\paragraph{Smooth convergence on $[0,T_*)$.}
+Fix the background field and the initial scale $Q_{-1}$. For any
+$T'<T_*$ and any integer $m\ge0$, all sufficiently large generations
+$j$ satisfy $T'\le s_{j-1}$ and $p_j\ge m+8$. By~\eqref{eq:early}, the
+tail of the series $\sum_{j\ge0}\Delta U_j$ converges absolutely in
+$C([0,T'];C^m)$, defining a smooth limit $u$ on $[0,T_*)\times\T^3$ with
+smooth initial datum $u_0:=U_{-1}(0)+\sum_{j\ge0}\Delta U_j(0)$.
+Because $U_j$ is supported in Fourier frequencies $|\xi|\le L_j$, the
+Euler residual $R_j=\partial_t U_j+\PP(U_j\cdot\nabla U_j)$ has Fourier
+support in $|\xi|\le 2L_j$; hence~\eqref{eq:step-output} yields
+\[
+ \sup_{0\le t\le T'}\|R_j(t)\|_{H^m}
+ \le C_m L_j^m\sup_{0\le t\le T'}\|R_j(t)\|_\infty
+ \le C_m L_j^{m-2p_{j+1}}\longrightarrow0
+ \qquad(j\to\infty).
+\]
+Since spatial $C^{m+1}$ convergence implies convergence of
+$U_j\cdot\nabla U_j$ in $C([0,T'];H^m)$ and the Leray projector $\PP$
+is bounded on $H^m$, passing to the limit in the time-integrated
+equation gives $\partial_t u=-\PP(u\cdot\nabla u)$ on $[0,T_*)$. We
+recover the zero-mean pressure $P$ from $-\Delta P=\tr((\nabla u)^2)$;
+differentiating both equations in time shows that $u$ and $P$ are
+smooth in all space-time variables. Uniqueness follows from the
+standard $L^2$ energy estimate for smooth Euler solutions, and passing
+to the limit in the flow integral equation identifies $X$ as the
+particle flow of $u$ on $[0,T_*)$.
+
+\paragraph{Continuous $W^{1,p}$ extension to $T_*$.}
+Although the gradients $\nabla\Delta U_j$ do not converge uniformly up
+to $T_*$, they are large only on sets of rapidly shrinking volume. At
+each fixed instant $t\in[0,T_*]$, volume preservation bounds the
+measure of the active support in~\eqref{eq:G4-branch} by
+$C N_j\rho_j^3=C V_j^{\rm vol}$. For every fixed $1\le p<\infty$,
+Lemma~\ref{lem:volume} and~\eqref{eq:slice-volume} therefore yield
+\[
+ \sum_{j\ge0}\sup_{0\le t\le T_*}\|\nabla\Delta U_j(t)\|_p
+ \le C\sum_{j\ge0}
+       \big(\exp(\sigma_j-\mathfrak l_j/p)+L_j^{-1/3}\big)<\infty.
+\]
+Together with the summable uniform velocity bound
+in~\eqref{eq:G4-branch}, this implies that $u$ extends continuously to
+$[0,T_*]$ in $W^{1,p}$ for every $1\le p<\infty$ and uniformly in
+space. We write $u_T:=u(T_*)$ and $\omega_T:=\curl u_T$ for the
+terminal trace and its distributional curl.
+
+\paragraph{Vorticity blowup as $t\uparrow T_*$.}
+We first establish a uniform lower bound on the vorticity of $U_j$ on
+the peak bands. Fix $w\in V_j$ and $\alpha\in\mathcal P_{j,w}$ (the
+peak set of Lemma~\ref{lem:peak-lock}; in particular, every
+$\alpha\in\Sigma_{\rm lag}$ belongs to $\mathcal P_{j,w}$ for its
+level-$j$ ancestor $w$). On $[s_j,T_*]$, the logarithmic derivative
+bound $C M_{j-1}^4$ and the duration bound $T_*-s_j\le M_j^{-1/4}$
+ensure that $G_w(t)/M_j=1+o(1)$ uniformly. Because $a_w\perp k_w$, the
+rank-one gradient $a_w(t)k_w(t)^T$ in~\eqref{eq:G3-branch} has curl of
+exact magnitude $G_w(t)$. Consequently, uniformly in $w\in V_j$ and
+$\alpha\in\mathcal P_{j,w}$,
+\begin{equation}\label{eq:terminal-peak}
+ |\curl U_j(t,X_j(t,\alpha))|\ge(1-o(1))M_j
+ \qquad(s_j\le t\le T_*).
+\end{equation}
+
+To deduce blowup of the limiting vorticity $\omega=\curl u$, we must
+account for all increments from generation $j+1$ onward. Increments
+with $i\ge j+2$ are negligible on $[s_j,s_{j+1}]$ by~\eqref{eq:early};
+to avoid generation $j+1$, we evaluate at a label missed by all
+level-$(j+1)$ packets. Choose $\alpha$ at distance $3\rho_{j+1}$ from
+some center $\alpha_v$ with $v\in V_{j+1}$, and let $w\in V_j$ be the
+parent of $v$. By Lemma~\ref{lem:peak-lock}\textup{(i)} we have
+$\alpha\in\mathcal P_{j,w}$, whereas by~\eqref{eq:flat-sep} the label
+$\alpha$ lies outside $\overline B_{\rho_{j+1}}(\alpha_{v'})$ for every
+$v'\in V_{j+1}$. For any $t\in[s_j,s_{j+1}]$ and $x:=X_j(t,\alpha)$,
+the wave term of~\eqref{eq:gradient-expansion} for generation $j+1$
+vanishes at $(t,x)$ while its remainder is at most $L_{j+1}^{-1/3}$;
+for $i\ge j+2$ we have $t\le s_{i-1}$, so~\eqref{eq:early} bounds the
+sum of all subsequent gradients by $O(L_{j+1}^{-3})$. Combining this
+with~\eqref{eq:terminal-peak} gives $\omega(t,x)=\curl U_j(t,x)+o(1)$,
+and therefore
+\begin{equation}\label{eq:vorticity-floor}
+ \|\omega(t)\|_\infty\ge(1-o(1))M_j
+ \qquad(s_j\le t\le s_{j+1}).
+\end{equation}
+In particular, $\|\omega(t)\|_\infty\to\infty$ as $t\uparrow T_*$,
+which rules out any global smooth continuation of $u$ past $T_*$.
+
+The simple avoidance argument above does not control the vorticity
+along the singular trajectories themselves. Section~\ref{sec:joint-blowup}
+addresses those trajectories directly by summing all later gradients,
+establishing joint space-time divergence at every
+$x_*\in\Sigma_{\rm phys}$, essential unboundedness of $\omega_T$, Dini
+directional regularity, and terminal nondifferentiability of $u_T$
+(Theorem~\ref{thm:directional-regularity}).
+
+\subsection{Local continuation away from the singular set}
+
+\begin{lemma}[Smooth Euler continuation on a compact regular region]
+\label{lem:local-continuation}
+For every compact subset $K\subset\T^3\setminus\Sigma_{\rm phys}$,
+there exist an open neighborhood of $K$ and a time $T'>T_*$ (both
+possibly depending on $K$) such that the restriction of $u$ extends
+smoothly across $T_*$ as a local solution of \eqref{eq:euler} on that
+neighborhood up to time $T'$.
+\end{lemma}
+
+The proof proceeds in two stages and is presented in full in
+Appendix~\ref{app:continuation}. First, because the active packet
+supports shrink uniformly toward $\Sigma_{\rm phys}$, the solution
+admits a smooth spatial limit away from $\Sigma_{\rm phys}$; an
+induction on material derivatives $\mathcal{D}^i u$ combining global
+$W^{1,q}$ divergence--curl estimates with interior elliptic regularity
+then yields locally uniform limits of all mixed space-time derivatives
+of $u$ and $P$ up to $T_*$. Second, cutting off $u$ and $P$ near
+$\Sigma_{\rm phys}$, extending the truncated fields smoothly across
+$T_*$, and solving a globally forced Euler system with prescribed
+smooth divergence (both supported away from $K$) continues the unforced
+solution smoothly across $T_*$ on a neighborhood of $K$.
+
+\subsection{Physical rescaling and fixed-time stealth}\label{sec:rescaling}
+
+We now return to the physical time variable of the prescribed target
+field $v$ and compare our solution with $v$ on every fixed time slice.
+For the chosen nondegenerate background, define
+\[
+ u^{\rm ph}(\lambda t,x):=\lambda^{-1}u(t,x),\qquad
+ P^{\rm ph}(\lambda t,x):=\lambda^{-2}P(t,x),\qquad
+ T^{\rm ph}:=\lambda T_*.
+\]
+This rescaling preserves \eqref{eq:euler} and the particle flow at
+corresponding times, so all preceding conclusions carry over since
+$0<\lambda<\infty$. For the fixed background, we have
+$\lambda^{\pm1}\le C_v$ and $T^{\rm ph}\to0$ as $Q_{-1}\to\infty$. The
+set $\Sigma_{\rm lag}$ shrinks to $z$, and the same holds for
+$\Sigma_{\rm phys}$ by the uniform velocity bound.
+
+Define the pointwise velocity-and-gradient deviation at physical time
+$t\in[0,T^{\rm ph}]$ by
+$H(t,x):=|u^{\rm ph}(t,x)-v(x)|+|\nabla(u^{\rm ph}(t,x)-v(x))|$.
+Writing $L:=L_{-1}$ and
+$E_j(t):=\bigcup_{w\in V_j}\cS_{j,w}(t)$, the initialization bound
+\eqref{eq:G2} and the increment bound~\eqref{eq:G4-branch} yield for
+every $t\in[0,T_*)$
+\begin{equation}\label{eq:deviation-slice}
+ H(\lambda t,x)\le\eta_L+C_v\sum_{j\ge0}M_j\mathbf1_{E_j(t)}(x),
+ \qquad
+ \eta_L:=C_v\!\left(T_*+\|\Pi_Lv-v\|_{C^1}
+            +\sum_{j\ge0}L_j^{-1/3}\right)\longrightarrow0.
+\end{equation}
+Here $\eta_L$ collects the uniformly small global errors, while the sum
+records the localized packet gradients. At the terminal time $t=T_*$,
+the absolutely convergent $L^1$ gradient series established above
+implies that~\eqref{eq:deviation-slice} continues to hold almost
+everywhere.
+
+To integrate~\eqref{eq:deviation-slice} against the Orlicz gauge
+$\Psi_{b,\gamma}$ of~\eqref{eq:orlicz}, observe that at each fixed time
+$t\in[0,T_*]$, the Borel--Cantelli lemma and~\eqref{eq:slice-volume}
+ensure that the set $\limsup_{j\to\infty}E_j(t)$ has measure zero.
+Partitioning the complement according to the largest index $j$ for
+which $x\in E_j(t)$ (where the right-hand side
+of~\eqref{eq:deviation-slice} is at most $\eta_L+2C_v M_j$, and at most
+$\eta_L$ outside $\bigcup_{j\ge0}E_j(t)$), we obtain for every fixed
+$b,\gamma>0$
+\begin{equation}\label{eq:orlicz-slice}
+ \sup_{0\le t\le T^{\rm ph}}
+ \int_{\T^3}\Psi_{b,\gamma}\big(H(t,x)\big)\,dx
+ \le\Psi_{b,\gamma}(\eta_L)+C_v\sum_{j\ge0}
+       \exp\big(C_{v,b,\gamma}\sigma_j^\gamma-\mathfrak l_j\big)
+ \longrightarrow0
+\end{equation}
+as $Q_{-1}\to\infty$. Indeed, by Lemma~\ref{lem:volume}, each summand
+is eventually bounded by $\exp(-\mathfrak l_j/2)$ uniformly in
+$j\ge0$, and $\mathfrak l_j\ge(p_0/2)^j Q_{-1}/(2p_0)$ forces the
+entire series to vanish in the limit. The identical argument applies to
+every power $H^p$ ($p>0$).
+
+\subsection{A single sequence for all gauges}\label{sec:diagonal}
+
+The estimates above hold for each fixed background as
+$Q_{-1}\to\infty$. We now choose one sequence $u^{(n)}$ that
+satisfies~\eqref{eq:fixed-time-stealth} for all gauges at once. Let $v$
+be the prescribed field. We set $v_n:=v$ when $\nabla v(z)\ne0$, and
+otherwise $v_n(x):=v(x)+n^{-1}e_2\sin(x_1-z_1)$ in standard coordinates,
+so that $\|v_n-v\|_{C^1}=O(1/n)$.
+
+For each $n\ge1$, once $v_n$ is fixed, we choose $Q_{-1}(n)\ge n$ so
+large that the physical lifetime satisfies $T^{(n)}<1/n$ (and
+$T^{(n)}<T^{(n-1)}/2$ for $n\ge2$), that $\Sigma_{\rm lag}^{(n)}$ lies in
+$B_{1/n}(z)$, and that
+$H_n:=|u^{(n)}-v_n|+|\nabla(u^{(n)}-v_n)|$ obeys
+\[
+ \sup_{0\le t\le T^{(n)}}\int_{\T^3}
+ \big(H_n(t,x)+\Psi_{n,n}(2H_n(t,x))\big)\,dx<\frac{1}{n}.
+\]
+The last condition can be met by~\eqref{eq:orlicz-slice}, whose proof
+applies equally to $2H_n$ and to powers of $H_n$.
+
+Now fix any $b,\gamma>0$ and put $z':=\log(1+2H_n)$. On the set
+$\{z'\ge1\}$ we have $b(z')^\gamma\le n(z')^n$ for all sufficiently
+large $n$, so that $\Psi_{b,\gamma}(2H_n)\le\Psi_{n,n}(2H_n)$ there. On
+$\{z'<1\}$ the function $\Psi_{b,\gamma}(2H_n)$ is bounded and tends to
+zero in measure by the $L^1$ bound, uniformly in $t$. Hence its integral
+tends to zero uniformly in $t$. Because $\|v_n-v\|_{C^1}=O(1/n)$ and
+$\Psi_{b,\gamma}(a+d)\le\Psi_{b,\gamma}(2a)+\Psi_{b,\gamma}(2d)$ for all
+$a,d\ge0$, we obtain~\eqref{eq:fixed-time-stealth} for every fixed gauge.
+Together with the joint divergence of the vorticity and the essential
+unboundedness of $\omega_T$, which are proved in
+Section~\ref{sec:joint-blowup}, this completes the proof of
+Theorem~\ref{thm:fractal-blowup}.

@@ -1,0 +1,175 @@
+\section{Notation and parameters}\label{sec:notation}
+
+We fix here the analytical conventions, differential identities, and
+global parameter schedule used throughout the construction.
+
+\subsection{Basic conventions and flow identities}
+
+\begin{itemize}[leftmargin=2em]
+\item \emph{Domain and metric.}
+We work on the flat torus $\T^3=(\R/2\pi\Z)^3$ with normalized Lebesgue
+measure ($|\T^3|=1$) and the flat distance $|x-y|$. All $C^m$ and $L^p$
+norms are spatial unless a time interval is explicitly indicated, and
+estimates hold uniformly over the stated time intervals unless a time
+argument is specified.
+
+\item \emph{Derivatives, flow, and pressure.}
+Endpoint time derivatives on closed intervals are one-sided. For a
+smooth divergence-free velocity field $u$ (or normalized velocity $U$),
+$X$ denotes its particle flow starting at the identity, $A=\nabla u$
+(or $\nabla U$) denotes the Jacobian matrix $A_{ab}=\partial_b u_a$
+measured in the operator norm $\|\cdot\|_{\rm op}$ (also written
+$\|\cdot\|$ for matrices), and $\omega=\curl u$. On $\T^3$ we normalize
+the pressure $P$ to have zero spatial mean at each time, so that
+$-\Delta P=\tr(A^2)$; on local space-time regions $P$ may be adjusted by
+a smooth function of time.
+
+\item \emph{Smooth continuation.}
+A smooth periodic solution $u$ of \eqref{eq:euler} on $[0,T)$ admits
+\emph{smooth continuation past $T$} if it extends to a smooth periodic
+solution of \eqref{eq:euler} on $[0,T+\eta)$ for some $\eta>0$; the
+zero-mean pressure then extends smoothly alongside $u$.
+
+\item \emph{Material derivatives and deformation.}
+In normalized time, for a smooth divergence-free velocity $U$ with flow
+$X$, write $D_t=\partial_t+U\cdot\nabla$,
+$f^\#(t,\alpha)=f(t,X(t,\alpha))$, $F=D_\alpha X$,
+$R=D_t U+\nabla P$, and $\cH(P)=\sup_{t,x}\lambda_{\max}(\nabla^2 P)$.
+Then
+\begin{equation}\label{eq:flow-identities}
+ \det F=1,\quad F_t=A^\#F,\quad
+ D_t A=-A^2-H,\quad F_{tt}=-H^\# F,\qquad
+ H=\nabla^2P-\nabla R .
+\end{equation}
+
+\item \emph{Weighted norms.}
+For $L\ge2$ and $K\ge2$, define the frequency-weighted norms
+\[
+ [f]_m=\max_{|\nu|+d\le m}L^{-|\nu|}
+       \|\partial_x^\nu\partial_\theta^d f\|_\infty,\qquad
+ \|g\|_{H_L^m}^2=\sum_{|\nu|\le m} L^{-2|\nu|}\|\partial^\nu g\|_2^2,
+\]
+where the $2\pi$-periodic phase variable $\theta$ is omitted for
+ordinary fields, and the same definitions apply in label coordinates.
+We write $\cC_m$ for constants of the form $C_m K^{C_m}$, allowing
+enlargement after finitely many operations, where $C_m$ depends only on
+the indicated derivative order and fixed wave profiles. We write
+$X\lesssim Y$ for $X\le CY$ with a universal constant $C>0$, and
+$X\asymp Y$ if both $X\lesssim Y$ and $Y\lesssim X$.
+\end{itemize}
+
+\subsection{Parameters and the common time schedule}\label{sec:parameters}
+
+All scales of the multi-wave cascade are fixed in advance in terms of a
+single large external parameter $Q_{-1}$ (together with a fixed integer
+$p_0\ge400^3$, $C_0=32$, and fixed smooth profiles specified in
+Section~\ref{sec:engine}). The design rests on two deliberately
+decoupled ladders of scales: the gradient ladder
+$M_j=\exp(q^3\,400^j)$ grows at a fixed super-exponential rate
+$M_{j+1}=M_j^{400}$ so that the transfer durations
+$s_{j+1}-s_j\approx M_j^{-1/2+o(1)}$ are summable (the exponent $400$
+carries no special intrinsic significance; any sufficiently large fixed
+constant would serve equally well), whereas the
+frequency cutoff ladder $L_j=e^{Q_j}$ ($Q_j=p_jQ_{j-1}$, $p_j\to\infty$)
+climbs vastly faster than any fixed power of $M_j$. Every low-order
+polynomial loss $K_j^{C(p_j)}$ is thus absorbed by $L_{j-1}^{1/10}$,
+while the new oscillation wavelength $h_j=L_j^{-1/2}$ sits deep below
+the packet radius $\rho_j$. The roles of the parameters at generation
+$j$ are summarized below:
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{0.52\linewidth}@{}}
+\toprule
+Symbol & Formula & Role at generation $j$\\
+\midrule
+$Q_j, L_j$ & $Q_j=p_jQ_{j-1},\ L_j=e^{Q_j}$ & Fourier cutoff of $U_j$ ($p_j$ is the step-$j$ degree).\\
+$\sigma_j, M_j$ & $\sigma_j=q^3\,400^j,\ M_j=e^{\sigma_j}$ & Target gradient scale of generation-$j$ waves at time $s_j$.\\
+$K_j$ & $K_j=M_j^{10}$ & Budget absorbing all low-order polynomial losses.\\
+$\delta_j$ & $\delta_j=M_j^{-4}$ & Relative width of the slope peak of the wave profile.\\
+$\rho_j$ & $\rho_j=L_{j-1}^{-1}K_j^{-C_0}$ & Radius of each generation-$j$ packet ball in label space.\\
+$h_j$ & $h_j=L_j^{-1/2}$ & Fast oscillation wavelength of generation-$j$ waves.\\
+$N_j^{\rm exp}$ & $N_j^{\rm exp}=24p_{j+1}$ & Order of the asymptotic wave expansion at step $j$.\\
+$D_j, \bar\kappa_j$ & $D_j=e^{(j+3)^2},\ \bar\kappa_{j+1}=2\bar\kappa_j/D_j^2$ & Rescaled transfer duration $D_j/\bar\kappa_j$ and reference coupling ratio ($\bar\kappa_0=\kappa_0=e^{-q^2}$).\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Explicitly, setting $q=\log(p_0Q_{-1})$, for every $j\ge0$ we define
+\begin{equation}\label{eq:F1}
+\begin{gathered}
+ Q_j=p_jQ_{j-1},\qquad L_j=e^{Q_j},\qquad
+ \sigma_j=q^3\,400^j,\qquad M_j=e^{\sigma_j},\\
+ K_j=M_j^{10},\qquad \delta_j=M_j^{-4},\qquad
+ \rho_j=L_{j-1}^{-1}K_j^{-C_0},\qquad h_j=L_j^{-1/2},\\
+ N_j^{\rm exp}=24p_{j+1},\qquad D_j=e^{(j+3)^2},\qquad
+ \kappa_0=e^{-q^2},
+\end{gathered}
+\end{equation}
+using the same formulas for $L_{-1},\sigma_{-1},M_{-1}$. The common
+normalized time schedule shared by all nodes of generation $j$ is
+\[
+ \bar\kappa_0=\kappa_0,\quad
+ \bar\kappa_{j+1}=2\bar\kappa_j/D_j^2,\quad
+ \bar\Omega_j=\sqrt{2M_j},\quad s_0=0,\quad
+ s_{j+1}=s_j+\frac{D_j}{\bar\kappa_j\bar\Omega_j},\quad
+ T_j=s_j+M_j^{-1/4}.
+\]
+Thus generation-$j$ waves ($j\ge1$) switch on just after $s_{j-1}$,
+amplify until $s_j$, and drive generation $j+1$ over $[s_j,s_{j+1}]$,
+while $U_j$ is defined on the longer interval $[0,T_j]$.
+
+\paragraph{Degree thresholds.}
+The degrees $p_j$ must diverge so that derivatives of every order are
+eventually controlled, yet grow slowly enough that constants depending
+on $p_j$ are absorbed by a small power of $L_{j-1}$. For each
+$p\ge p_0$, let $C(p)K^{C(p)}$ dominate all fixed-order constants
+entering Section~\ref{sec:engine} (including finite products in the
+final bounds) for both $p^+\in\{p,p+1\}$ and $N=24p^+$; their finiteness
+and independence of the number of packets are verified in
+Section~\ref{sec:engine}. Choose a nondecreasing function $W(p)$ such
+that $\log C(p)+10C(p)(pQ)^{1/3}\le Q/10$ for all $Q\ge W(p)$, take
+$Q_{-1}\ge W(p_0)$, and set
+$p_{j+1}=p_j+\mathbf{1}_{\{Q_j\ge W(p_j+1)\}}$.
+Then $Q_{j-1}\ge W(p_j)$, $p_0\le p_j\le p_0+j$, and $p_j\to\infty$
+(since a bounded sequence would stabilize at some $p$ while
+$Q_j\to\infty$ eventually forces $Q_j\ge W(p+1)$).
+
+For $Q_{-1}$ sufficiently large, $q^3\le Q_0^{1/3}$ gives
+$\sigma_j\le Q_j^{1/3}$ (as $p_j^{1/3}\ge400$), and together with
+$\log Q_j\le q+j\log(p_0+j)$ we obtain
+\begin{equation}\label{eq:F2}
+ C(p_j)K_j^{C(p_j)}\le L_{j-1}^{1/10},
+ \qquad 1+\log L_j\le M_j,\qquad L_j^{-1/3}\le M_j^{-100}.
+\end{equation}
+Hence every polynomial power of $M_j$ is dominated by $L_{j-1}^{1/10}$,
+whereas the new wavelength $h_j=L_{j-1}^{-p_j/2}$ is a very high
+negative power of $L_{j-1}$; in particular
+$h_j\ll\rho_j\le L_{j-1}^{-1}\ll K_j^{-1}\le M_j^{-1}\ll1$.
+
+Two further uniform comparisons—controlling the rescaled transfer
+duration and the startup amplitude—are recorded in the next lemma, whose
+elementary proof is deferred to Appendix~\ref{app:aux}.
+
+\begin{lemma}[Bounds uniform in the generation]\label{lem:F3-F4}
+Let $Q_{-1}$ be sufficiently large. For every finite sequence starting at
+$\kappa_0$ with $D_i^{-2}\le\kappa_{i+1}/\kappa_i\le3D_i^{-2}$ for
+$0\le i<j$, and $c_1=2e^{-1/8}/\sqrt{13}$, one has
+\begin{equation}\label{eq:F3}
+ 2+2D_j/\kappa_j\le M_j^{1/10000},\qquad
+ c_1/\sqrt{\kappa_j}\ge100Q_{j+2}.
+\end{equation}
+For each fixed $\gamma>0$, the ratio
+$d_j(\gamma)=\sigma_j^\gamma/Q_{j-1}$ satisfies
+\begin{equation}\label{eq:F4}
+ \lim_{j\to\infty}d_j(\gamma)=0\quad(Q_{-1}\text{ fixed}),
+ \qquad \lim_{Q_{-1}\to\infty}\sup_{j\ge0}d_j(\gamma)=0.
+\end{equation}
+\end{lemma}
+
+Since $\bar\kappa_j$ satisfies the hypothesis of Lemma~\ref{lem:F3-F4},
+\eqref{eq:F3} yields $s_j+\bar\Omega_j^{-1}<s_{j+1}<T_{j+1}<T_j$ (as
+$s_{j+1}-s_j\le M_j^{-1/2+1/10000}$ and $M_{j+1}^{-1/4}=M_j^{-100}$).
+We denote the common normalized blowup time by
+$T_*=\lim_j s_j=\lim_j T_j$.

@@ -1,0 +1,100 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[>=stealth]
+\definecolor{ssblue}{HTML}{3B6998}
+\definecolor{stealthred}{HTML}{A4243B}
+\definecolor{singleteal}{HTML}{2B7A78}
+
+% Left panel (a): Multi-packet torus geometry
+\begin{scope}[shift={(0,0.10)}]
+  \node[anchor=south, font=\footnotesize, text=black!85]
+    at (2.15,3.95) {(a) Disjoint packets on $\T^3$};
+
+  \draw[black!55, line width=0.6pt, fill=ssblue!3] (0,0) rectangle (4.30,3.82);
+  \node[anchor=south east, font=\scriptsize, text=black!55] at (4.22,0.06) {$\T^3$};
+
+  \foreach \y in {0.42, 1.18, 1.94, 2.70, 3.40}{
+    \draw[ssblue!45, line width=0.6pt, ->]
+      (0.12,\y) .. controls (1.35,\y+0.26) and (2.85,\y-0.24) .. (4.18,\y+0.05);
+  }
+  \node[anchor=north west, font=\scriptsize, text=ssblue!90!black]
+    at (0.14,3.74) {$U_{j-1}+H_j^{\rm av}$};
+
+  \foreach \cx/\cy/\ang in {1.18/2.72/15, 3.15/2.82/-20, 1.48/1.05/-12, 3.28/1.10/22}{
+    \begin{scope}[shift={(\cx,\cy)}, rotate=\ang]
+      \clip (0,0) circle (0.55cm);
+      \fill[white] (-0.62,-0.62) rectangle (0.62,0.62);
+      \fill[stealthred!10] (-0.62,-0.62) rectangle (0.62,0.62);
+      \foreach \dy in {-0.38,-0.23,-0.08,0.08,0.23,0.38}{
+        \draw[stealthred!75, line width=0.58pt] (-0.62,\dy) -- (0.62,\dy);
+      }
+    \end{scope}
+    \draw[stealthred!85, dashed, line width=0.6pt] (\cx,\cy) circle (0.55cm);
+  }
+
+  \draw[black!75, ->, line width=0.6pt] (1.18,2.72) -- (1.62,3.04);
+  \node[above right, font=\tiny, text=black!85, inner sep=1pt] at (1.50,2.98) {$\rho_j$};
+
+  \draw[stealthred!90!black, ->, line width=0.65pt] (2.14,0.72) -- (2.58,0.62)
+    node[right, font=\tiny, inner sep=1pt] {$a_u$};
+  \draw[stealthred!90!black, ->, line width=0.65pt] (2.14,0.72) -- (2.24,1.16)
+    node[above, font=\tiny, inner sep=1pt] {$k_u$};
+\end{scope}
+
+% Right panel (b): Spectral scale separation
+\begin{axis}[
+  name=specax,
+  at={(5.30cm,0.10cm)},
+  anchor=south west,
+  width=6.6cm,
+  height=3.82cm,
+  scale only axis=true,
+  xmin=0, xmax=10.5,
+  ymin=0, ymax=1.25,
+  xtick={1.2, 3.6, 8.8},
+  xticklabels={$L_{j-1}$, $\rho_j^{-1}$, $h_j^{-1}\!\ge\!M_j^{150}$},
+  ytick=\empty,
+  xlabel={Frequency $\log|\xi|$},
+  ylabel={Spectral support},
+  xlabel style={font=\scriptsize},
+  ylabel style={font=\scriptsize},
+  tick label style={font=\scriptsize},
+  axis lines=left,
+  axis line style={black!75, line width=0.65pt},
+  title={(b) Spectral scale separation},
+  title style={font=\footnotesize, yshift=1pt},
+  clip=false,
+]
+  \addplot[ssblue, fill=ssblue!18, line width=0.9pt, domain=0.1:2.4, samples=80]
+    {0.82*exp(-((x-1.2)/0.55)^2)} \closedcycle;
+  \node[above, font=\scriptsize, text=ssblue!95!black] at (axis cs:1.2,0.84) {$U_{j-1}$};
+
+  \addplot[singleteal, fill=singleteal!18, line width=0.9pt, domain=2.5:4.7, samples=80]
+    {0.58*exp(-((x-3.6)/0.45)^2)} \closedcycle;
+  \node[above, font=\scriptsize, text=singleteal!95!black] at (axis cs:3.6,0.60) {$\psi_u$};
+
+  \fill[black!4] (axis cs:4.8,0.02) rectangle (axis cs:7.9,1.12);
+  \draw[decorate, decoration={brace, amplitude=4pt}, black!65, line width=0.55pt]
+    (axis cs:4.85,0.68) -- (axis cs:7.85,0.68);
+  \node[above, font=\scriptsize, text=black!80] at (axis cs:6.35,0.78)
+    {$h_j \ll \rho_j / L_{j-1}^8$};
+  \node[below, font=\tiny, text=black!60] at (axis cs:6.30,0.52)
+    {$\|E_\nabla\| \le \cC_N h_j L_{j-1}^4$};
+
+  \addplot[stealthred, fill=stealthred!22, line width=1.0pt, domain=8.0:9.6, samples=80]
+    {1.05*exp(-((x-8.8)/0.30)^2)} \closedcycle;
+  \node[above, font=\scriptsize, text=stealthred!95!black] at (axis cs:8.8,1.07) {$h\,a f_\delta(\phi/h)$};
+\end{axis}
+\end{tikzpicture}
+\caption{Spatial and spectral structure of the single-step multi-wave
+engine (Lemma~\ref{lem:single-step-flat}).
+\textup{(a)}~Disjoint Craik--Criminale packets $B_{\rho_j}(\alpha_u)$
+($a_u\perp k_u$) advected by the smooth background $U_{j-1}$, with the
+global mean correction $H_j^{\rm av}=\sum_{\ell\ge2}h^\ell m_\ell$
+obtained from Lemma~\ref{lem:mean-inverse}.
+\textup{(b)}~Separation between background frequencies $L_{j-1}$,
+envelope scale $\rho_j^{-1}$ (envelope $\psi_u$), and carrier frequency
+$h_j^{-1}\ge M_j^{150}$ (wavelength $h=h_j$) suppresses pressure and cross-interaction
+errors uniformly in the packet count.}
+\label{fig:engine-blueprint}
+\end{figure}

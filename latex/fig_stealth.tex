@@ -1,0 +1,157 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\definecolor{ssblue}{HTML}{3B6998}
+\definecolor{stealthred}{HTML}{A4243B}
+\definecolor{singleteal}{HTML}{2B7A78}
+
+% Left panel: Peak vorticity L^\infty
+\begin{axis}[
+  name=leftax,
+  width=0.46\textwidth,
+  height=4.55cm,
+  scale only axis=false,
+  xmin=0, xmax=1.04,
+  ymin=-0.15, ymax=4.5,
+  xtick={0,0.25,0.5,0.75,1},
+  xticklabels={$0$, $0.25$, $0.5$, $0.75$, $1$},
+  ytick={0,1,2,3,4},
+  xlabel={Normalized time $t/T$},
+  ylabel={$\log_{10}\!\big(\|\omega(t)\|_{L^\infty}/\|\omega_0\|_{L^\infty}\big)$},
+  xlabel style={font=\footnotesize},
+  ylabel style={font=\scriptsize},
+  tick label style={font=\scriptsize},
+  grid=major,
+  grid style={black!8, line width=0.3pt},
+  axis line style={black!70, line width=0.55pt},
+  title={(a) Peak vorticity},
+  title style={font=\footnotesize, yshift=1pt},
+  clip=true,
+]
+  \draw[black!45, densely dotted, line width=0.65pt]
+    (axis cs:1,-0.15) -- (axis cs:1,4.5);
+  \node[anchor=south east,font=\scriptsize,text=black!65]
+    at (axis cs:0.99,3.90) {$t=T$};
+
+  \draw[black!30, dotted, line width=0.6pt]
+    (axis cs:0,0) -- (axis cs:1,0);
+
+  \addplot[
+    ssblue, line width=1.1pt, densely dashed,
+    domain=0:0.99996, samples=260
+  ] {-ln(1-x)/ln(10)};
+
+  \addplot[
+    stealthred, line width=1.25pt,
+    domain=0:0.9992, samples=420
+  ] {
+    0.04
+    + 0.72/(1 + exp(-80*(x - 0.74)))
+    + 0.92/(1 + exp(-170*(x - 0.885)))
+    + 1.15/(1 + exp(-320*(x - 0.955)))
+    + 1.35/(1 + exp(-520*(x - 0.984)))
+    + 1.60/(1 + exp(-800*(x - 0.995)))
+  };
+
+  % Minimalist annotations
+  \node[anchor=south west,font=\scriptsize,text=ssblue!90!black]
+    at (axis cs:0.18,1.15) {$\sim (T-t)^{-1}$};
+  \draw[ssblue!80!black,->,line width=0.45pt,>=stealth]
+    (axis cs:0.38,1.15) -- (axis cs:0.56,0.40);
+
+  \node[anchor=south,font=\scriptsize,text=stealthred!90!black]
+    at (axis cs:0.60,2.10) {pulses $I_j$};
+  \draw[stealthred!80!black,->,line width=0.45pt,>=stealth]
+    (axis cs:0.66,2.08) -- (axis cs:0.755,0.85);
+\end{axis}
+
+% Right panel: Spatial L^{10} deviation
+\begin{axis}[
+  name=rightax,
+  at={($(leftax.east)+(1.55cm,0)$)},
+  anchor=west,
+  width=0.46\textwidth,
+  height=4.55cm,
+  scale only axis=false,
+  xmin=0, xmax=1.04,
+  ymin=-0.15, ymax=3.4,
+  xtick={0,0.25,0.5,0.75,1},
+  xticklabels={$0$, $0.25$, $0.5$, $0.75$, $1$},
+  ytick={0,1,2,3},
+  xlabel={Normalized time $t/T$},
+  ylabel={$\log_{10}\!\big(1+\|\omega-\omega_0\|_{L^{10}}/\|\omega_0\|_{L^{10}}\big)$},
+  xlabel style={font=\footnotesize},
+  ylabel style={font=\scriptsize},
+  tick label style={font=\scriptsize},
+  grid=major,
+  grid style={black!8, line width=0.3pt},
+  axis line style={black!70, line width=0.55pt},
+  title={(b) Spatial $L^{10}$ deviation},
+  title style={font=\footnotesize, yshift=1pt},
+  clip=true,
+]
+  \draw[black!45, densely dotted, line width=0.65pt]
+    (axis cs:1,-0.15) -- (axis cs:1,3.4);
+  \node[anchor=south east,font=\scriptsize,text=black!65]
+    at (axis cs:0.99,2.92) {$t=T$};
+
+  \addplot[
+    ssblue, line width=1.1pt, densely dashed,
+    domain=0:0.99999, samples=260
+  ] {-0.416*ln(1-x)/ln(10)}; % exponent 1-2c_l/p with c_l=2.92, p=10
+
+  \addplot[
+    singleteal, line width=1.1pt, densely dotted,
+    domain=0:0.9992, samples=420
+  ] {
+    0.05
+    + 0.22/(1 + exp(-170*(x - 0.885)))
+    + 0.45/(1 + exp(-320*(x - 0.955)))
+    + 0.65/(1 + exp(-520*(x - 0.984)))
+    + 0.85/(1 + exp(-800*(x - 0.995)))
+  };
+
+  \addplot[
+    stealthred, line width=1.3pt,
+    domain=0:1.0, samples=200
+  ] {0.02 + 0.02*x^2};
+  \fill[stealthred] (axis cs:1.0,0.04) circle (1.5pt);
+
+  % Minimalist annotations
+  \node[anchor=south west,font=\scriptsize,text=ssblue!90!black]
+    at (axis cs:0.10,1.42) {$p>2c_l\approx5.8$};
+  \draw[ssblue!80!black,->,line width=0.45pt,>=stealth]
+    (axis cs:0.42,1.42) -- (axis cs:0.74,0.27);
+
+  \node[anchor=south west,font=\scriptsize,text=stealthred!90!black]
+    at (axis cs:0.18,0.42) {$\le\varepsilon$};
+  \draw[stealthred!80!black,->,line width=0.45pt,>=stealth]
+    (axis cs:0.28,0.42) -- (axis cs:0.38,0.06);
+\end{axis}
+
+% Compact shared legend
+\node[anchor=south,inner sep=3.5pt,draw=black!15,rounded corners=2pt,fill=black!1.5,align=center,font=\scriptsize]
+  at ($($(leftax.north)!0.5!(rightax.north)$)+(0,0.85cm)$) {%
+  \tikz[baseline=-0.5ex]{\draw[ssblue,line width=1.1pt,densely dashed] (0,0)--(0.45,0);}\,Self-similar \cite{Elgindi21,CH22}%
+  \hspace{1.4em}%
+  \tikz[baseline=-0.5ex]{\draw[singleteal,line width=1.15pt,densely dotted] (0,0)--(0.45,0);}\,Single-point \cite{ABC26,Jaswal26}%
+  \\[2pt]
+  \tikz[baseline=-0.5ex]{\draw[stealthred,line width=1.25pt] (0,0)--(0.45,0);}\,Fractal (Thm.~\ref{thm:fractal-blowup})%
+};
+\end{tikzpicture}
+\caption{Schematic comparison of blowup dynamics and fixed-time
+visibility (scales compressed).
+\textup{(a)}~Self-similar blowup \cite{Elgindi21,CH22} grows as
+$(T-t)^{-1}$, whereas multiscale cascades \cite{ABC26,Jaswal26} and
+Theorem~\ref{thm:fractal-blowup} amplify via delayed pulses $I_j$.
+\textup{(b)}~The nearly self-similar solutions of \cite{CH22}
+concentrate at a ring with length exponent $c_l\approx2.92$. By scaling
+their $L^p$ norms diverge as $t\uparrow T$ for $p>2c_l$, in particular
+in $L^{10}$. (For the point singularity of \cite{Elgindi21} the
+threshold is of order $1/\alpha$.) The single-point solutions of
+\cite{ABC26,Jaswal26} also diverge in $L^{10}$, since their terminal
+vorticity lies in no $L^p$ with $p>2$ \cite[Theorem~1.5]{Jaswal26}. Our
+fractal blowup stays $\varepsilon$-stealthy at fixed time
+(Theorem~\ref{thm:fractal-blowup}\textup{(iii)}).}
+\label{fig:stealth-comparison}
+\end{figure}

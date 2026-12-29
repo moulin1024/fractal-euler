@@ -1,0 +1,171 @@
+\section{Main results}\label{sec:results}
+
+To measure fixed-time proximity to the background field $v$ beyond
+polynomial $W^{1,p}$ norms, define for $b,\gamma>0$ the increasing
+Orlicz-type gauge
+\begin{equation}\label{eq:orlicz}
+ \Psi_{b,\gamma}(r)=\exp\!\big(b[\log(1+r)]^\gamma\big)-1
+ \qquad (r\ge0),
+\end{equation}
+integrated directly without assuming convexity. Growth at infinity is
+super-polynomial for $\gamma>1$ and sub-power for $0<\gamma<1$, while
+$\Psi_{p,1}(r)\ge r^p$ for $p\ge1$.
+
+\begin{theorem}[Prescribed fractal blowup and fixed-time stealth]\label{thm:fractal-blowup}
+Fix a smooth divergence-free field $v$ on $\T^3$, a point $z\in\T^3$,
+and a dimension $0\le D\le3$. There exists a sequence of smooth
+divergence-free initial data $u_0^{(n)}$ whose maximal smooth
+solutions $u^{(n)}$ of \eqref{eq:euler} have finite lifetimes
+$T^{(n)}\downarrow0$ and satisfy the following properties. For each $n$,
+abbreviate $T=T^{(n)}$ and suppress the superscript in
+\textup{(i)}--\textup{(ii)}.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item \emph{Terminal flow and fractal singular set.}
+Let $X(t,\cdot)$ be the particle flow of $u$ with $X(0,x)=x$. It has a
+uniform terminal limit $X(T,\cdot)$, which is a volume-preserving
+homeomorphism of $\T^3$. For every $\varepsilon>0$ and
+all sufficiently small $r=|x-y|>0$, with $C=C_{\varepsilon,n}$,
+\begin{equation}\label{eq:eps-bimodulus}
+ r e^{-C(\log(1/r))^\varepsilon}\le |X(T,x)-X(T,y)|
+ \le r e^{C(\log(1/r))^\varepsilon}.
+\end{equation}
+There is a compact set $\Sigma_{\rm lag}$—a single point for $D=0$ and
+a Cantor set for $D>0$—satisfying
+$\sup_{\alpha\in\Sigma_{\rm lag}^{(n)}}|\alpha-z|\to0$. Putting
+$\Sigma_{\rm phys}=X(T,\Sigma_{\rm lag})$, both sets have zero volume
+(even at $D=3$), and
+\begin{equation}\label{eq:exact-dim}
+ \begin{gathered}
+  \dimH\Sigma_{\rm lag}=\dimH\Sigma_{\rm phys}=D,\\
+  \lim_{\substack{(t,x)\to(T,x_*)\\ t<T}}|\omega(t,x)|=\infty
+      \qquad(x_*\in\Sigma_{\rm phys}),
+ \end{gathered}
+\end{equation}
+with the limit uniform in $x_*\in\Sigma_{\rm phys}$.
+
+\item \emph{Exterior smooth continuation.}
+For every compact $K\Subset\T^3\setminus\Sigma_{\rm phys}$, all
+space-time derivatives of $u$ converge uniformly on $K$ as $t\uparrow T$,
+and on a neighborhood of $K$ the solution extends smoothly across $T$ as
+a local solution of \eqref{eq:euler} (the neighborhood and extra time
+may depend on $K$).
+
+\item \emph{Fixed-time stealth.}
+For every $1\le p<\infty$ we have $u\in C([0,T];W^{1,p})$; the
+distributional curl $\omega_T$ of the terminal trace lies in every such
+$L^p$ space and is essentially unbounded. Furthermore, for every
+$b,\gamma>0$,
+\begin{equation}\label{eq:fixed-time-stealth}
+ \sup_{0\le t\le T^{(n)}}\int_{\T^3}
+ \Psi_{b,\gamma}\big(|u^{(n)}(t)-v|+|\nabla(u^{(n)}(t)-v)|\big)\,dx
+ \longrightarrow0 \qquad(n\to\infty).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+By Sobolev embedding with $p>3/(1-\alpha)$, part~\textup{(iii)} yields
+uniform-in-time convergence $u^{(n)}\to v$ in $C^\alpha$ for every
+$0<\alpha<1$; in particular, the physical singular sets
+$\Sigma_{\rm phys}^{(n)}$ also shrink to $z$. Two consequences can be
+compared directly with the earlier single-point solutions of
+\cite{ABC26,Jaswal26} (see also Figure~\ref{fig:stealth-comparison}).
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item \emph{At the blowup time.} Here $u^{(n)}(T^{(n)})$ lies in
+$W^{1,p}$ for every $p<\infty$ and in $C^\alpha$ for every $\alpha<1$.
+For the earlier solutions, with the parameter of the construction large
+enough, $\curl u(T)\notin L^p$ for every $p>2$ and $u(T)\notin C^{5/6}$
+\cite[Theorem~1.5]{Jaswal26}.
+\item \emph{At the initial time.} By~\eqref{eq:fixed-time-stealth} at
+$t=0$, data whose solutions blow up in arbitrarily short time are dense
+among the smooth divergence-free fields in $W^{1,p}$ for every
+$p<\infty$ and in $C^\alpha$ for every $\alpha<1$. Density was known in
+$L^\infty$, in $H^1$ and in $C^\alpha$ for $\alpha<5/6$
+\cite[Theorem~1.3]{Jaswal26}.
+\end{enumerate}
+
+\input{fig_stealth}
+
+\begin{theorem}[Directional regularity and terminal nondifferentiability]\label{thm:directional-regularity}
+Each solution $u=u^{(n)}$ constructed in
+Theorem~\ref{thm:fractal-blowup}, with velocity gradient $A=\nabla u$
+and vorticity $\omega=\curl u$, further satisfies the following
+geometric properties near its singular set $\Sigma_{\rm phys}$ at
+blowup time $T=T^{(n)}$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item \emph{Rank-one gradient limit and Dini directional regularity.}
+There exist orthogonal unit vector fields $a_*,k_*$ on
+$\Sigma_{\rm phys}$ such that, uniformly in $x_*\in\Sigma_{\rm phys}$
+as $(t,x)\to(T,x_*)$ with $t<T$,
+\[
+ \frac{A}{\|A\|_{\rm op}}\longrightarrow a_*k_*^T,\qquad
+ \frac{\omega}{|\omega|}\longrightarrow k_*\times a_*,
+ \qquad \frac{|\omega|}{\|A\|_{\rm op}}\longrightarrow1 .
+\]
+These three quantities and $1/|\omega|$ extend Dini continuously to a
+relative neighborhood of $\{T\}\times\Sigma_{\rm phys}$ in
+$[0,T]\times\T^3$, with $1/|\omega|=0$ on $\{T\}\times\Sigma_{\rm phys}$.
+For each fixed solution and every $m>0$, their oscillation between any
+two points in that neighborhood at small distance
+$r=|t-t'|+|x-x'|>0$ is bounded by $C_{m,n}[\log(e/r)]^{-m}$, and
+$(a_*,k_*)$ obeys the same modulus on $\Sigma_{\rm phys}$. On any
+neighborhood of a terminal singular point, however, neither
+$A/\|A\|_{\rm op}$ nor $\omega/|\omega|$ satisfies a spatial H\"older
+bound of any positive order uniform up to $T$.
+
+\item \emph{Terminal nondifferentiability.}
+At each $x_*\in\Sigma_{\rm phys}$, the terminal velocity $u_T$ is
+nondifferentiable: its two-sided directional difference quotients
+satisfy, as $h\to0$,
+\[
+ V_h=\frac{u_T(x_*+hk_*)-u_T(x_*)}{h},\qquad
+ a_*\cdot V_h\longrightarrow+\infty,\qquad
+ \frac{V_h}{|V_h|}\longrightarrow a_* .
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Lean formalization]\label{rem:verification}
+The proofs below are analytic and self-contained.
+Theorems~\ref{thm:fractal-blowup} and~\ref{thm:directional-regularity}
+have also been proved in Lean~4, in the directory \texttt{lean} of the
+project repository, building on mathlib and on the Lean library that
+accompanies \cite{ABC26}. Lean checks these proofs, whereas the agreement
+of the formal statements with the text was checked by reading only. The
+\texttt{README} in that directory lists the steps at which the two
+arguments differ in detail.
+\end{remark}
+
+\paragraph{Idea of the construction.}
+The engine of our construction is a localized Craik--Criminale shear
+wave \cite{CC86}. Given a smooth flow $U$ and a particle label $\alpha$,
+adding a high-frequency wave
+\[
+ h\,a\,f(\phi/h),\qquad k=\nabla\phi,\qquad a\cdot k=0
+\]
+(where $\phi$ is advected by $U$ and $f$ is a bounded periodic profile)
+alters the velocity only by $O(h|a|)$, while shifting its gradient by
+the rank-one matrix $f'(\phi/h)\,ak^T$. Because $a\cdot k=0$, the
+leading self-convection of the wave vanishes identically, so the sum
+remains an approximate Euler solution even when its gradient dominates
+$\nabla U$. Along the trajectory of $\alpha$, $(a,k)$ evolves by a
+closed ordinary differential equation driven solely by $\nabla U$. If
+$|\nabla U|\asymp M_j$, a suitably aligned wave amplifies its gradient
+to $M_{j+1}=M_j^{400}$ within time at most $M_j^{-1/2+1/10000}$ and can
+then serve as the background shear for the next generation. Since these
+durations are summable, infinitely many generations fit into a finite
+time horizon $[0,T_*)$.
+
+To realize a compact singular set of prescribed Hausdorff dimension
+$0\le D\le3$, we plant many generation-$(j+1)$ waves inside disjoint
+small balls near the peaks of generation-$j$ waves: placing children on
+a single peak plane reaches $0\le D\le2$; using all parallel peak
+planes of a parent adds up to $1/2$, reaching $D\le5/2$; and for
+$5/2<D\le3$, placing offset layers inside the thickness of each peak
+band supplies the remaining $1/2$, while a logarithmic deficit in the
+layer count keeps the total volume summable and forces zero volume even
+at $D=3$. Executing this simultaneous tree cascade confronts three
+obstacles—nonlocal pressure and mean-flow coupling across many packets,
+keeping child trajectories locked inside parent peak bands, and
+synchronizing all branches onto a single common time schedule—which are
+resolved in Sections~\ref{sec:engine} and~\ref{sec:induction} with
+bounds completely independent of the number of packets.

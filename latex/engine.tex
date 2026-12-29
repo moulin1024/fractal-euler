@@ -1,0 +1,1020 @@
+\section{The single-step multi-wave engine}\label{sec:engine}
+
+In this section we construct the core PDE perturbation step of our
+cascade. Given a smooth approximate Euler solution $U_{j-1}$ supported
+in Fourier space on $|\xi|\le L_{j-1}$, we simultaneously add one
+localized shear wave on each of $N_j$ disjoint balls of particle
+labels, using a single global pressure and achieving error bounds
+completely independent of $N_j$ (Lemma~\ref{lem:single-step-flat}).
+The multi-generation peak locking and tree synchronization are carried
+out in Section~\ref{sec:induction}.
+
+\paragraph{Order of dependencies.}
+To avoid any circularity, we fix the ingredients in the following
+strict order. First, we fix the wave profiles, the degree thresholds
+$W(p)$, and the self-contained ODE handover of
+Appendix~\ref{app:handover}. Second, at each generation $j$,
+Lemma~\ref{lem:mean-inverse} supplies the global mean inverses used by
+Lemma~\ref{lem:single-step-flat}, Lemma~\ref{lem:peak-lock} locks all
+child balls into parent peak bands, and Proposition~\ref{prop:tree-sync}
+closes the induction. Third, Section~\ref{sec:packing} passes to the
+terminal limit and extracts a single sequence
+(Section~\ref{sec:diagonal}), and Section~\ref{sec:joint-blowup}
+establishes the directional estimates.
+
+\subsection{Background initialization}
+
+We initiate the induction from a Galerkin approximation $U_{-1}$ whose
+initial datum is a rescaled Fourier truncation of the prescribed smooth
+divergence-free field $v$. Let $\Pi_L$ denote the sharp Fourier
+projection onto $|\xi|\le L$, and let $\PP$ denote the Leray projection
+onto divergence-free fields (retaining constant vectors). The purpose of
+the normalization factor $\lambda$ below is to ensure that at the root
+$z$, the background shear acts on a chosen unit vector $e$ with
+normalized couplings $b_o=1$ and $\kappa_o=\kappa_0$ in
+Section~\ref{sec:induction}.
+
+\begin{lemma}[Galerkin initialization]\label{lem:galerkin-init}
+Let $v$ be a smooth divergence-free vector field on $\T^3$ and let
+$z\in\T^3$ satisfy $\nabla v(z)\ne0$. There exist a unit vector
+$e\in\Sph^2$ and constants $t_v,H_v,C_v>0$ (depending only on $v,z,e$)
+such that, for $L=L_{-1}$ and $Q_{-1}$ sufficiently large, setting
+\[
+ d=(I-ee^T)\nabla\Pi_L v(z)e,\quad n=\frac{d}{|d|},\quad m=e\times n,\quad
+ k^{\rm in}=\frac{n-\kappa_0 m}{\sqrt{1+\kappa_0^2}},\quad
+ \lambda=\frac{\sqrt{1+\kappa_0^2}}{|d|},
+\]
+the Galerkin solution $U_{-1}$ of
+\[
+ \partial_t U_{-1}=-\Pi_L\PP(U_{-1}\cdot\nabla U_{-1}),\qquad
+ U_{-1}(0)=\lambda\Pi_L v,
+\]
+exists smoothly on $[0,T_0]\subset[0,\min(1,t_v)]$ with
+$(H_v+2)T_0^2\le1$, $|\log\lambda|\le\sigma_0/8$, and obeys
+\begin{equation}\label{eq:G2}
+ \|U_{-1}(t)-\lambda v\|_{C^1}
+ \le C_v t+\lambda\|\Pi_L v-v\|_{C^1}
+ \qquad (0\le t\le T_0),
+\end{equation}
+together with $\|R_{-1}\|_{C^1}\le L_{-1}^{-2p_0}$,
+$\|\nabla^2 P_{-1}\|_\infty\le H_v$, and
+$\|U_{-1}\|_{C^1}+\|F_{-1}\|_\infty+\|F_{-1}^{-1}\|_\infty\le M_{-1}^4$.
+\end{lemma}
+
+\begin{proof}
+Since $\nabla v(z)$ is traceless and nonzero, it is not a scalar
+multiple of the identity and therefore cannot preserve every line. We
+may thus fix a unit vector $e\in\Sph^2$ such that
+$d_*=(I-ee^T)\nabla v(z)e\ne0$. Because $\Pi_L v\to v$ in $C^1$ as
+$L\to\infty$, we have $d\to d_*$, so $d\ne0$ and both $\lambda$ and
+$\lambda^{-1}$ remain bounded independently of $L$ for large $Q_{-1}$.
+
+To control $U_{-1}$ uniformly in $L$, fix an integer $r\ge2p_0+8$. In
+the $H^r$ energy pairing for the Galerkin equation, both $\Pi_L$ and
+$\PP$ drop out and the highest-order transport term cancels by
+integration by parts. Every remaining commutator term is a product of
+derivatives of $U_{-1}$ in which at least one factor has order at most
+$r-2$, which we bound in $L^\infty$ by Sobolev embedding. We obtain
+\[
+ \partial_t\|U_{-1}\|_{H^r}^2\le C_r\|U_{-1}\|_{H^r}^3 .
+\]
+Integrating this differential inequality yields a common time interval
+$[0,t_v]$ (independent of $L$) on which $U_{-1}$ stays uniformly bounded
+in $H^r$ and $\partial_t U_{-1}$ stays uniformly bounded in $H^{r-1}$.
+
+The Euler residual of $U_{-1}$ is precisely the high-frequency tail
+removed by the Galerkin projection, namely
+$R_{-1}=(I-\Pi_L)\PP(U_{-1}\cdot\nabla U_{-1})$. By Sobolev embedding
+and the frequency support of $I-\Pi_L$, we have
+\[
+ \|R_{-1}\|_{C^1}\le C\|R_{-1}\|_{H^3}
+ \le C L^{4-r}\|U_{-1}\|_{H^r}^2\le C_v L^{4-r}\le L^{-2p_0}
+\]
+for $Q_{-1}$ sufficiently large, since $r\ge2p_0+8$. From the Poisson
+equation $-\Delta P_{-1}=\tr((\nabla U_{-1})^2)$ and the uniform $H^r$
+bound, we likewise obtain $\|\nabla^2 P_{-1}\|_\infty\le H_v$
+independently of $L$. Integrating $\partial_t U_{-1}$ in time from
+$t=0$ gives \eqref{eq:G2}. Finally, enlarging $Q_{-1}$ ensures
+$T_0\le\min(1,t_v)$, $(H_v+2)T_0^2\le1$, $|\log\lambda|\le\sigma_0/8$,
+and all initial velocity and deformation bounds with budget $M_{-1}^4$.
+\end{proof}
+
+At a degenerate point where $\nabla v(z)=0$, we apply
+Lemma~\ref{lem:galerkin-init} to the perturbed smooth backgrounds
+$v_n(x)=v(x)+n^{-1}e_2\sin(x_1-z_1)$ in standard coordinates and choose
+$Q_{-1}$ afterward for each $n$.
+
+\subsection{The global mean inverse}
+
+At each order of the asymptotic wave expansion below, quadratic
+interactions among the packets generate a non-localized mean force $f$,
+leading to the linearized Euler equation $(D_t+A)b+\nabla q=f$,
+$\divg b=0$, around the current background $U$. Solving this equation
+as an initial-value problem via Gronwall's inequality would lose a
+factor $\exp\int\|A\|\,dt$, which cannot be absorbed by a fixed power
+of $K$. Instead, we prescribe the particle \emph{displacement} $\xi$
+to vanish at both endpoints $t=0$ and $t=T$. This turns the equation
+into a coercive variational problem whose solution is controlled solely
+by a one-sided upper bound on $\sym H$. This endpoint formulation is due
+to \cite{ABC26}, where it is solved with a bound in a H\"older norm. We
+need weighted bounds of every order that lose only the factor
+$L^{3/2}$, and give a self-contained proof in Appendix~\ref{app:aux}.
+
+\begin{lemma}[Fixed endpoints for the displacement]\label{lem:mean-inverse}
+Suppose $U$ is smooth and divergence free on $[0,T]$ ($0<T\le1$),
+supported in Fourier space on $|\xi|\le L$, and satisfies
+$\|U\|_{C^1}+\|F\|_\infty+\|F^{-1}\|_\infty\le K$ together with
+$\sym H\le H_* I$ for a constant $H_*$ obeying $H_*T^2\le1$. Then for
+every smooth forcing field $f$ on $[0,T]\times\T^3$, there exist a
+smooth divergence-free velocity field $b$ and a smooth zero-mean
+pressure $q$ solving $(D_t+A)b+\nabla q=f$, with $b=D_t\xi-A\xi$ for a
+smooth divergence-free displacement $\xi$ satisfying
+$\xi(0)=\xi(T)=0$. Moreover, for every integer $m\ge0$,
+\begin{equation}\label{eq:mean-inverse}
+ T^{-1}[b]_m+[D_tb]_m+[\nabla q]_m\le\cC_m L^{3/2}[f]_{m+2},
+\end{equation}
+where all norms are taken uniformly over $t\in[0,T]$.
+\end{lemma}
+
+\subsection{The branching step}
+
+We now set up the simultaneous construction of generation $j$ and state
+the main single-step result (Lemma~\ref{lem:single-step-flat}; see
+Figure~\ref{fig:engine-blueprint} for the spatial and spectral
+architecture).
+
+\input{fig_engine}
+
+\paragraph{The nodes and separation conditions.}
+Let $V_j$ be the finite nonempty set of nodes at generation $j$, and
+put $N_j=|V_j|\ge1$. There is one root $o$, with
+label $\alpha_o=z$ and $V_0=\{o\}$. We refer to the root and all its
+descendants as the \emph{tree}. Each child $w\in\mathrm{Ch}(u)$
+of a node $u\in V_j$ is assigned a label $\alpha_w\in B_{r_j}(\alpha_u)$,
+where
+\begin{equation}\label{eq:plateau-radius}
+ r_j=\rho_j/4 .
+\end{equation}
+We impose two geometric conditions on the centers:
+\begin{equation}\label{eq:flat-sep}
+\begin{aligned}
+ d(\alpha_v,\alpha_{v'})&\ge12\rho_j &&(v\ne v'\in V_j),\\
+ \dist\big(\phi_{0,u}(\alpha_w)/h_j,2\pi\Z\big)&\le\tfrac12 M_j^{-110}
+ &&(u\in V_j,\ w\in\mathrm{Ch}(u)).
+\end{aligned}
+\end{equation}
+The first condition guarantees that the packets of generation $j$ have
+disjoint supports, while the second places each child center near a
+peak of its parent wave (where the parent phase $\phi_{0,u}$ is
+constructed during step $j$ before the children are chosen). Only the
+separation of the current centers enters the construction of $U_j$;
+the phase condition controls generation $j+1$ in
+Section~\ref{sec:induction}. Note that we reserve half of the
+admissible phase tolerance $M_j^{-110}$ for a neighborhood of each
+child center, and each new packet carries its own local phase vanishing
+at its own center.
+
+\paragraph{Single-step notation.}
+Throughout the remainder of this section we fix $j\ge0$ and abbreviate
+\[
+ \begin{gathered}
+ U=U_{j-1},\quad T=T_j,\quad L=L_{j-1},\quad
+ p=p_j,\quad p^+=p_{j+1},\quad N=24p^+,\quad \Lambda=L_j=L^p,\\
+ M=M_j,\quad B=M_{j-1}^4=M^{1/100},\quad
+ K=M^{10},\quad \delta=M^{-4},\quad
+ h=\Lambda^{-1/2},\quad \rho=L^{-1}K^{-32}.
+ \end{gathered}
+\]
+When $j\ge1$, we set $s=s_{j-1}$ and define the smooth switch-on cutoff
+$\chi_j(t)=\chi(\bar\Omega_{j-1}(t-s))$, where
+$\chi\in C^\infty(\R;[0,1])$ vanishes on $(-\infty,0]$ and equals $1$
+on $[1,\infty)$. When $j=0$, we set $s=0$ and $\chi_0\equiv1$.
+
+\paragraph{The reference wave at each node.}
+For every node $v\in V_j$, let $A_v^*(t)=A^\#(t,\alpha_v)$ denote the
+background velocity gradient along the center trajectory
+$X(t,\alpha_v)$. A reference wavevector--amplitude pair $(k_v,a_v)$ on
+$[s,T]$ solves the linear ODE system
+\begin{equation}\label{eq:engine-reference}
+ \dot k_v=-A_v^{*T}k_v,\qquad
+ \dot a_v=-A_v^*a_v+2\hat k_v\hat k_v^T A_v^*a_v,\qquad
+ k_v\cdot a_v=0 ,
+\end{equation}
+where hats denote unit vectors. Writing $\beta_v=|a_v|>0$ and
+$G_v=\beta_v|k_v|$, we assume that for every $v\in V_j$ and all
+$s\le t'\le t\le T$,
+\begin{equation}\label{eq:wave-inputs}
+\begin{gathered}
+ G_v(s_j)=M,\qquad G_v\le2M,\qquad \beta_v\le4M,\quad
+ |k_v(s)|\le2,\qquad \hat k_v^T A_v^*\hat a_v\ge K^{-1},\\
+ K^{-1}\le |k_v|\le K,\qquad
+ \beta_v(t')/\beta_v(t)\le K,\\
+ \epsilon_{\rm in}:=\max_{v\in V_j}\sup_{s\le t\le s+\bar\Omega_{j-1}^{-1}}
+ \beta_v(t)\le\Lambda^{-40p^+}\quad(j\ge1),
+\end{gathered}
+\end{equation}
+with the convention $\epsilon_{\rm in}=0$ when $j=0$.
+
+Intuitively, step $j$ adds to $U$, near the trajectory of each
+$\alpha_v$, a localized shear wave of the form
+$h\,\chi_j\,a_v\,f_\delta(\phi/h)$ with $\nabla\phi\approx k_v$, where
+the phase $\phi$ is advected by $U$ and the periodic profile $f_\delta$
+has slope $f_\delta'$ attaining peaks of height $1$ on $2\pi\Z$. Thus
+the velocity changes only by $O(hM)$, whereas its gradient jumps by
+$\chi_j f_\delta'(\phi/h)\,a_v k_v^T$, which has norm $G_v$ at the
+peaks. The hypotheses \eqref{eq:wave-inputs} express that this gradient
+reaches $M$ at $t=s_j$ and never exceeds $2M$, that $|k_v|$ stays
+within $[K^{-1},K]$ while $\beta_v$ never drops by more than a factor
+of $K$, and that the wave is negligible during its switch-on window
+$[s,s+\bar\Omega_{j-1}^{-1}]$. The next lemma constructs $U_j$ with all
+bounds independent of the packet count $N_j$.
+
+\begin{lemma}[One step with disjoint label supports]\label{lem:single-step-flat}
+Suppose $U$ is smooth and divergence free on $[0,T]$, supported in
+Fourier space on $|\xi|\le L$, and satisfies
+\[
+ \|R\|_{C^1}\le L^{-2p},\qquad
+ \cH(P)\le H_v+\sum_{i<j} M_i^{-2},\qquad
+ \|U\|_{C^1}+\|F\|_\infty+\|F^{-1}\|_\infty\le B .
+\]
+Assume that the centers $\{\alpha_v\}_{v\in V_j}$ satisfy the
+separation condition in \eqref{eq:flat-sep} and that the reference
+pairs $\{(k_v,a_v)\}_{v\in V_j}$ satisfy \eqref{eq:engine-reference}
+and \eqref{eq:wave-inputs}. Then there exists a smooth divergence-free
+velocity field $U^+=U_j$ on $[0,T]$, supported in Fourier space on
+$|\xi|\le\Lambda$, obeying
+\begin{equation}\label{eq:step-output}
+\begin{gathered}
+ \|R_j\|_{C^1}\le\Lambda^{-2p^+},\qquad
+ \cH(P_j)\le\cH(P)+M^{-2},\\
+ \|U_j\|_{C^1}+\|F_j\|_\infty+\|F_j^{-1}\|_\infty\le M^4.
+\end{gathered}
+\end{equation}
+Moreover, setting $\Delta U_j=U_j-U$ and
+$\cS_{j,v}(t)=X(t,\overline B_\rho(\alpha_v))$ (taken empty when
+$j\ge1$ and $t\le s$), we have
+\begin{equation}\label{eq:G4-branch}
+ \begin{aligned}
+ \|\Delta U_j\|_\infty&\le C\Lambda^{-0.49},\\
+ |\nabla\Delta U_j(t,x)|&\le 6M\sum_{v\in V_j}\mathbf1_{\cS_{j,v}(t)}(x)
+                       +C\Lambda^{-1/3},
+ \end{aligned}
+\end{equation}
+and, when $j\ge1$, for every integer $0\le m\le p$,
+\begin{equation}\label{eq:early}
+ \sup_{0\le t\le s}\|\Delta U_j(t)\|_{C^m}\le L^{-p+m+4.1}.
+\end{equation}
+All constants and estimates are independent of $N_j$.
+\end{lemma}
+
+Observe that \eqref{eq:step-output} reproduces the background
+hypotheses at generation $j+1$ with $(\Lambda,p^+,M^4)$ in place of
+$(L,p,B)$. Estimate \eqref{eq:G4-branch} shows that the gradient
+changes by size $M$ only inside the transported packet balls
+$\cS_{j,v}(t)$, while \eqref{eq:early} guarantees that the increment is
+arbitrarily small in every fixed $C^m$ norm prior to switch-on.
+
+\paragraph{Strategy of the proof.}
+We obtain $U_j$ by truncating in frequency an asymptotic expansion
+\[
+ U_h\approx U+\sum_{\ell=1}^N h^\ell U_{[\ell]}(t,x,\phi/h),
+\]
+whose leading term is the sum of localized shear waves described above.
+Each successive order eliminates the residual left by the preceding
+ones at the cost of a factor $L^4$ and a power of $K$; because
+$h=L^{-p/2}$ with $p$ large, taking $N=24p^+$ orders drives the
+residual well below $\Lambda^{-2p^+}$.
+
+Two subtleties require care. First, the angle-averaged (mean) parts of
+the coefficients are not localized to individual packets, so all
+packets interact globally through the mean flow and the pressure; we
+handle these interactions by solving a single global mean equation at
+each order via Lemma~\ref{lem:mean-inverse}. Second, we have no uniform
+bound on the ratios $\beta_v/\beta_{v'}$ between different nodes while
+the waves amplify; we therefore estimate all oscillatory parts packet
+by packet relative to $\beta_v(t)$, which simultaneously makes every
+constant independent of $N_j$.
+
+The proof unfolds across Sections~\ref{sec:phase-pol}--\ref{sec:rel-flow}
+via four intermediate lemmas: Lemma~\ref{lem:polarization} constructs
+the phase and amplitude and compares them with $(k_v,a_v)$;
+Lemma~\ref{lem:coefficients} constructs and bounds the coefficients
+$U_{[\ell]}$; Lemma~\ref{lem:approximate} truncates $U_h$ to define
+$U_j$ and controls its residual and gradient; and
+Lemma~\ref{lem:relative-flow} bounds the relative flow
+$Z=X^{-1}\circ X_j$, after which we assemble the proof of
+Lemma~\ref{lem:single-step-flat}. Throughout
+Sections~\ref{sec:phase-pol}--\ref{sec:rel-flow}, the hypotheses of
+Lemma~\ref{lem:single-step-flat} remain in force, and no constant
+depends on $N_j$ or on the choice of node.
+
+\paragraph{Acceptable errors.}
+As we verify in Lemma~\ref{lem:coefficients}, at most $8N+25$ spatial
+and angular derivatives are used in this step. We include in
+$C(p)K^{C(p)}$ the constants $\cC_m$ at these orders together with the
+finitely many additional factors that arise below (namely the factor
+$K^{32}$ in the displacement comparison, the norm $B_0$ of the
+principal propagator in \eqref{eq:flow-linear}, and the fixed powers of
+$K$ multiplying high-frequency remainders). For each fixed $p$, all
+operations on these constants involve only finite sums and products
+depending on the two admissible expansion depths and the fixed wave
+profiles. By \eqref{eq:F2}, every resulting total coefficient $\cC_N$
+satisfies
+\[
+ \cC_N\,hL^8\le L^{8.1-p/2}\le\Lambda^{-0.49}\le M^{-147}.
+\]
+Consequently, any error bounded by $\cC_N hL^8$ is negligible in the
+pressure, gradient, and deformation estimates below. By contrast, the
+leading bounds $6M$ and $C\delta BM$ involve absolute constants
+independent of the expansion depth.
+
+\subsection{Phase and polarization}\label{sec:phase-pol}
+
+Our first task is to construct a transported phase $\phi$ ($D_t\phi=0$)
+and an orthogonal amplitude $a\perp\nabla\phi$ that agree with
+$(k_v,a_v)$ along each center trajectory and remain close to these
+reference vectors throughout the packet ball.
+
+For each node $v\in V_j$, set $k_{0,v}=F(s,\alpha_v)^T k_v(s)$ and
+define $\phi_{0,v}(\alpha)=k_{0,v}\cdot(\alpha-\alpha_v)$ on
+$B_{4\rho}(\alpha_v)$, smoothly cut off on $B_{5\rho}(\alpha_v)$ using
+a fixed rescaled bump function. Since the balls $B_{5\rho}(\alpha_v)$
+are pairwise disjoint by \eqref{eq:flat-sep}, we combine them into a
+single initial phase $\phi_0=\sum_{v\in V_j}\phi_{0,v}$. Defining the
+advected phase $\phi=\phi_0\circ X^{-1}$ and its gradient
+$k=\nabla\phi$, we obtain
+\[
+ D_t\phi=0,\qquad D_t k=-A^Tk,\qquad
+ k^\#=F^{-T}k_{0,v}\quad\text{on }B_{4\rho}(\alpha_v).
+\]
+In particular, $k^\#(t,\alpha_v)=k_v(t)$ along the center trajectory.
+Furthermore, the deformation bound $\|F\|_\infty+\|F^{-1}\|_\infty\le B$
+and \eqref{eq:wave-inputs} give $B^{-1}|k_v(s)|\le|k_{0,v}|\le 2B$.
+Because the affine function $\phi_{0,v}$ has size $O(|k_{0,v}|\rho)$ on
+its cutoff annulus, the flow bounds of Lemma~\ref{lem:mean-inverse}
+yield $\|\nabla^d\phi\|_\infty\le\cC_d L^{d-1}$ for every $d\ge1$.
+
+For the amplitude, consider the linear operator
+$\cL=-A+2\hat k\hat k^T A$. One verifies directly that the transport
+equation $D_t b=\cL b+g$ preserves the orthogonality $b\perp k$
+whenever $g\perp k$. Because the normal planes $k^\perp$ vary slightly
+with the label $\alpha$, we rotate them onto the common plane
+$n^\perp$, where $n_\alpha=\widehat{k^\#}$ and $n=\hat k_v$. Define the
+skew-symmetric matrix $C_\alpha$ and orthogonal rotation $O_\alpha$ by
+\[
+ C_\alpha=n_\alpha n^T-nn_\alpha^T,\qquad
+ O_\alpha=I+C_\alpha+\frac{C_\alpha^2}{1+n_\alpha\cdot n},
+ \qquad O_\alpha n=n_\alpha.
+\]
+As we show in the proof of Lemma~\ref{lem:polarization} below,
+$n_\alpha$ stays close to $n$ on $B_{3\rho}(\alpha_v)$, so the
+denominator $1+n_\alpha\cdot n$ stays close to $2$. Let $b$ be the
+unique solution of $D_t b=\cL b$ on the transported ball
+$X(t,B_{3\rho}(\alpha_v))$ with initial datum
+$b^\#(s,\alpha)=O_\alpha(s)a_v(s)$. Multiplying $b$ by a transported
+nonnegative smooth envelope $\psi_v$—equal to $1$ on
+$B_{\rho/2}(\alpha_v)$ and supported in $B_\rho(\alpha_v)$, whose derivatives cost at most
+$C_m K^{32m}$ in the weighted norm—and summing over all $v\in V_j$
+produces the global amplitude $a$ (with $\chi_j a=0$ for $j\ge1$ and
+$t\le s$).
+
+\begin{lemma}[Phase and polarization]\label{lem:polarization}
+Let $v\in V_j$ and $s\le t\le T$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item For every label $\alpha\in B_{3\rho}(\alpha_v)$, we have
+\begin{equation}\label{eq:slow-close}
+ \frac{|b^\#-a_v|}{\beta_v}+\frac{|k^\#-k_v|}{|k_v|}
+ \le CK^{15}L\rho,\qquad
+ \|A^\#-A_v^*\|+\|b^\# k^{\#T}-a_vk_v^T\|\le CK^{16}L\rho .
+\end{equation}
+\item On the transported ball $X(t,B_\rho(\alpha_v))$, we have
+$|a|\le2\beta_v$, $|a||k|\le3G_v$, and $\hat k^T A\hat a\ge(2K)^{-1}$
+wherever $a\ne0$.
+\item Let $\zeta$ and $g$ be smooth fields on the transported ball
+$X(t,B_{3\rho}(\alpha_v))$, possibly depending on the $2\pi$-periodic
+angle $\theta$, satisfying $D_t\zeta=\cL\zeta+g$ (with $D_t$ acting at
+fixed $\theta$), $\zeta(s)\perp k(s)$, and $g\perp k$. Then, with all
+weighted norms taken over this transported ball, for every integer
+$m\ge0$,
+\[
+ \sup_{s\le t\le T}\frac{[\zeta(t)]_m+[D_t\zeta(t)]_m}{\beta_v(t)}
+ \le\cC_m\left(\frac{[\zeta(s)]_m}{\beta_v(s)}
+ +\sup_{s\le t\le T}\frac{[g(t)]_m}{\beta_v(t)}\right).
+\]
+\end{enumerate}
+\end{lemma}
+
+We refer to part~\textup{(iii)} as the \emph{polarization estimate}: it
+asserts that no solution of the forced polarization equation grows
+faster than the reference amplitude $\beta_v(t)$, up to a polynomial
+factor in $K$.
+
+\begin{proof}
+We proceed in four steps: first comparing $k^\#$ with $k_v$, next
+rotating the amplitude equation to the fixed moving plane $n^\perp$,
+then bounding the center propagator in an adapted frame, and finally
+applying variation of constants and induction on the derivative order
+$m$.
+
+\emph{Step 1: Wavevector comparison.}
+On $B_{3\rho}(\alpha_v)$, Bernstein's inequality and the background
+bounds yield $\|\partial_\alpha A^\#\|\le CK^2L$. Differentiating
+$F_t=A^\# F$ with respect to $\alpha$ and using the propagator bound
+$\|F(t)F(r)^{-1}\|\le K^2$ gives
+\[
+ \|\partial_\alpha F\|\le CK^5 L,\qquad
+ \|\partial_\alpha F^{-1}\|\le CK^7 L .
+\]
+Since $k^\#=F^{-T}k_{0,v}$ agrees with $k_v$ at $\alpha_v$, the mean
+value theorem gives $|k^\#-k_v|\le CK^8 L\rho$ on $B_{3\rho}(\alpha_v)$,
+which in particular implies $|k^\#|\ge(2K)^{-1}$ by
+\eqref{eq:wave-inputs}. Passing to unit vectors and using
+$\dot n_\alpha=-(I-n_\alpha n_\alpha^T)A^{\#T} n_\alpha$ then yields
+$|n_\alpha-n|\le CK^9 L\rho$ and $|\dot n_\alpha-\dot n|\le CK^{10}L\rho$.
+
+\emph{Step 2: Rotation to the common plane $n^\perp$.}
+For any solution $\zeta$ as in~\textup{(iii)}, the rotated field
+$\widetilde\zeta=O_\alpha^T\zeta^\#$ takes values in $n^\perp$ and
+satisfies
+\[
+ \partial_t\widetilde\zeta=(\cL_*+E_\alpha)\widetilde\zeta+O_\alpha^T g^\#,
+\]
+where $\cL_*=-A_v^*+2nn^T A_v^*$ is the generator at the center and
+$E_\alpha=O_\alpha^T\cL^\# O_\alpha-O_\alpha^T\dot O_\alpha-\cL_*$ is
+the perturbation. From Step~1 and the explicit formula for $O_\alpha$,
+we have $\|O_\alpha-I\|\le CK^9L\rho$ and
+$\|\dot O_\alpha\|+\|E_\alpha\|\le CK^{10}L\rho$. Because both
+$\cL_*$ and $\cL_*+E_\alpha$ preserve $n^\perp$, the error matrix
+$E_\alpha$ maps $n^\perp$ into itself. Thus the equation at an
+arbitrary label $\alpha\in B_{3\rho}(\alpha_v)$ is a small perturbation
+of the center equation, so it suffices to bound the propagator of
+$\cL_*$ on $n^\perp$.
+
+\emph{Step 3: The center propagator.}
+In the orthonormal frame $(\hat a_v,n\times\hat a_v)$ of $n^\perp$, the
+propagator of $\partial_t-\cL_*$ from time $r$ to time $t$ is upper
+triangular. Its first diagonal entry is
+$H_1(t,r)=\beta_v(t)/\beta_v(r)$, because $a_v$ is a solution. Since
+$\tr A_v^*=0$, the tangential trace of $\cL_*$ on $n^\perp$ equals
+$n^T A_v^* n=-\partial_t\log|k_v|$, so the determinant of the
+propagator is $D_1(t,r)=|k_v(r)|/|k_v(t)|$. Solving the triangular
+system gives the off-diagonal entry
+\[
+ H_1(t,r)\int_r^t l(z)D_1(z,r)H_1(z,r)^{-2}\,dz,\qquad |l|\le CK,
+\]
+where the bound on the coupling coefficient $l$ follows by
+differentiating the unit vectors in \eqref{eq:engine-reference}. By
+\eqref{eq:wave-inputs}, we have $D_1(z,r)\le K^2$ and
+$H_1(z,r)^{-1}\le K$ for all $r\le z\le t$. Dividing the propagator by
+$H_1(t,r)$, its second diagonal entry is therefore at most $K^4$ and
+its off-diagonal entry is at most $CTK^5$. Hence the center propagator
+on $n^\perp$ has operator norm at most $CK^5 H_1(t,r)$.
+
+\emph{Step 4: Variation of constants and higher derivatives.}
+We now apply Duhamel's formula to $\partial_t\widetilde\zeta
+=\cL_*\widetilde\zeta+E_\alpha\widetilde\zeta+O_\alpha^T g^\#$ and
+divide by $\beta_v(t)$. Since $\rho=L^{-1}K^{-32}$ and $T\le1$, the
+perturbation $E_\alpha\widetilde\zeta$ is absorbed on the left-hand
+side because
+\[
+ CK^5 T\sup\|E_\alpha\|\le CK^{15} L\rho=CK^{-17}<1/4 .
+\]
+Taking $\zeta=b$ (so $g=0$ and $\widetilde\zeta(s,\alpha)=a_v(s)$) and
+applying this estimate to the difference $\widetilde\zeta-a_v$ yields
+the bound for $|b^\#-a_v|/\beta_v$ in \eqref{eq:slow-close}; the
+remaining inequalities in \eqref{eq:slow-close} follow from Step~1 and
+the bound on $\partial_\alpha A^\#$, proving~\textup{(i)}.
+Part~\textup{(ii)} then follows directly from~\textup{(i)},
+\eqref{eq:wave-inputs}, and $CK^{17}L\rho=CK^{-15}$, since the envelope
+takes values in $[0,1]$.
+
+Finally, for~\textup{(iii)}, the case $m=0$ is the same variation of
+constants with force $g$. For $m\ge1$, note that $n=n(t)$ is
+independent of $\alpha$ and $\theta$, so applying label and angular
+derivatives to $\widetilde\zeta$ preserves values in $n^\perp$. At each
+order, the highest-order perturbation term with no derivative on
+$E_\alpha$ is absorbed with the same factor $1/4$, while all remaining
+commutator terms involve derivatives of $g^\#$ and lower-order
+derivatives of $\widetilde\zeta$ with weighted coefficients bounded by
+$\cC_m$ (by the flow bounds and the explicit formula for $O_\alpha$).
+Induction on $m$, composition with $X^{-1}$, and reading off $D_t\zeta$
+from $D_t\zeta=\cL\zeta+g$ complete the proof.
+\end{proof}
+
+\subsection{Asymptotic coefficients}
+
+We next fix the periodic wave profile $f_\delta$ and construct the
+coefficients $U_{[\ell]}$ of the asymptotic expansion so that the Euler
+equations hold formally through order $h^N$.
+
+\paragraph{The asymmetric wave profile.}
+To keep the largest eigenvalue of the induced pressure Hessian small,
+the slope $f_\delta'$ must equal $1$ at its peaks while never falling
+below $-C\delta$. To construct such a profile, take a fixed even,
+smooth, nonnegative bump function of height $1$ at zero, rescale its
+width to $\delta$, periodize it with period $2\pi$, subtract its mean,
+and normalize its value at zero to $1$. Denote the resulting periodic
+function by $f_\delta'$, and let $f_\delta$ be its unique odd periodic
+primitive vanishing at zero. By construction,
+\[
+ -C\delta\le f'_\delta\le1,\quad f'_\delta(0)=1,\quad
+ \|f_\delta\|_\infty\le C\delta,\qquad
+ \|f_\delta^{(m)}\|_\infty\le C_m\delta^{1-m}\quad(m\ge1).
+\]
+
+\paragraph{Profile equations and divergence-free potentials.}
+In all profile calculations below, spatial derivatives $\nabla_x$ and
+material derivatives $D_t$ act at fixed angle $\theta$; we write
+$\langle\cdot\rangle$ for the average over $\theta\in\T$ and
+$\partial_\theta^{-1}$ for the unique zero-mean periodic primitive in
+$\theta$. We decompose each velocity coefficient as
+$U_{[\ell]}=m_\ell+V_{[\ell]}$, where $m_\ell$ is a global
+divergence-free mean field independent of $\theta$ (with $m_1=0$) and
+$V_{[\ell]}=\sum_{v\in V_j}v_{\ell,v}$ is a sum of packet-supported
+oscillations of zero angle mean. Similarly, we expand the pressure
+profile as
+\[
+ P_h=P+\sum_{\ell=2}^N h^\ell\bar p_\ell
+      +\sum_{\ell=1}^N h^{\ell+1} p_{\ell+1}^\circ ,
+\]
+where $\bar p_\ell$ is independent of $\theta$ and each
+$p_{\ell+1}^\circ$ has zero angle mean.
+
+Upon substituting $\theta=\phi/h$, the spatial gradient becomes
+$\nabla_x+h^{-1}k\partial_\theta$, whereas $D_t$ is unchanged because
+$D_t\phi=0$. Collecting powers of $h$ in the Euler equations shows that
+the coefficient of $h^\ell$ ($2\le\ell\le N$) vanishes provided that
+\[
+ (D_t+A)U_{[\ell]}+\nabla_x(\bar p_\ell+p_\ell^\circ)
+ +k\partial_\theta p_{\ell+1}^\circ+\Gamma_\ell
+ +\mathbf1_{\{\ell=2\}}h^{-2}R=0,
+\]
+where the quadratic interaction source $\Gamma_\ell$ is given by
+\[
+ \Gamma_\ell=
+ \sum_{i+b=\ell}U_{[i]}\cdot\nabla_x U_{[b]}
+ +\sum_{i+b=\ell+1}(k\cdot U_{[i]})\partial_\theta U_{[b]}
+ \qquad(i,b\ge1).
+\]
+Notice that the background residual $R$ is absorbed entirely at order
+$\ell=2$. At order $\ell=1$, we set
+\[
+ V_{[1]}=\chi_j a f_\delta,\qquad
+ \partial_\theta p_2^\circ=-2\chi_j f_\delta\,k^TAa/|k|^2 .
+\]
+Here and throughout this section, all divisions by $|k|^2$ are
+performed inside the transported $3\rho$ balls on expressions supported
+in the smaller $\rho$ balls (extended by zero outside); on each $3\rho$
+ball we have $|k|\ge(2K)^{-1}$ by \eqref{eq:slow-close}. Since
+$k\cdot V_{[1]}=0$ and $D_t a=\cL a$, the only first-order defect is
+the startup term $h\dot\chi_j a f_\delta(\phi/h)$.
+
+To ensure that the assembled velocity is automatically divergence free,
+we write each oscillatory coefficient as a transverse part $W_\ell$
+plus the slow curl of a vector potential from the preceding order.
+Setting $Q^{\rm pot}_0=0$, we define inductively for $1\le\ell\le N$
+\[
+ V_{[\ell]}=W_\ell+\curl_x Q^{\rm pot}_{\ell-1},\qquad
+ k\cdot W_\ell=0,\qquad
+ Q^{\rm pot}_\ell=-|k|^{-2}k\times\partial_\theta^{-1}W_\ell ,
+\]
+so that $W_1=V_{[1]}$. By the vector triple product identity and
+$k\cdot W_\ell=0$, we have
+$k\times\partial_\theta Q^{\rm pot}_\ell=W_\ell$. Taking $\divg_x$ of
+both sides and using $\curl_x k=0$ yields
+\[
+ \partial_\theta\big(k\cdot\curl_x Q^{\rm pot}_\ell\big)
+ =-\divg_x W_\ell=-\divg_x V_{[\ell]} .
+\]
+Thus the component of $V_{[\ell+1]}$ parallel to $k$ is completely
+determined by $Q^{\rm pot}_\ell$, leaving only $m_\ell$, $W_\ell$, and
+the pressures $\bar p_\ell, p_{\ell+1}^\circ$ to be solved for at order
+$\ell$.
+
+The same identity expresses the angle mean $\langle\Gamma_\ell\rangle$
+in divergence form. Indeed, the fast term in $\Gamma_\ell$ with $i=1$
+vanishes because $k\cdot U_{[1]}=0$, while for every $i+b=\ell$ we have
+$\partial_\theta(k\cdot U_{[i+1]})=-\divg_x U_{[i]}$; integrating by
+parts in $\theta$ gives
+$\langle(k\cdot U_{[i+1]})\partial_\theta U_{[b]}\rangle
+=\langle(\divg_x U_{[i]})U_{[b]}\rangle$. Combining this with the slow
+term yields
+\begin{equation}\label{eq:global-stress}
+ \langle\Gamma_\ell\rangle=\divg_x\sum_{i+b=\ell}
+ \left(m_b\otimes m_i+
+       \sum_{v\in V_j}\langle v_{b,v}\otimes v_{i,v}\rangle\right),
+\end{equation}
+where the divergence contracts the second index. Notice that each
+ordered pair contributes a global mean product (for example,
+$\divg_x(m_2\otimes m_2)$ at order $\ell=4$ need not vanish away from
+the packets).
+
+\begin{lemma}[Coefficients of the expansion]\label{lem:coefficients}
+Set $r_{[\ell]}=8N+20-4\ell$ and $w_\ell=4(\ell-1)$ for
+$1\le\ell\le N$. For each $2\le\ell\le N$, there exist smooth fields
+$m_\ell,\bar p_\ell$ on $[0,T]$ and $W_\ell,p^\circ_{\ell+1}$ on
+$[s,T]$ such that $\divg m_\ell=0$, $k\cdot W_\ell=0$, and the order-$\ell$
+profile equation holds on $[s,T]$ with
+$U_{[\ell]}=m_\ell+W_\ell+\curl_x Q^{\rm pot}_{\ell-1}$. The
+oscillatory fields have zero angle mean and are supported in
+$\bigcup_{v\in V_j}X(t,\overline B_\rho(\alpha_v))$; when $j\ge1$,
+their extensions by zero to $t\le s$ are smooth and satisfy the profile
+equations on $[0,T]$. Writing $p^\circ_{\ell+1,v}$ for the restriction
+of $p^\circ_{\ell+1}$ to packet $v$ and setting $\bar p_1=0$, we have
+at $r=r_{[\ell]}$ for all $1\le\ell\le N$:
+\begin{equation}\label{eq:orders}
+ \begin{aligned}
+ [m_\ell]_r+[D_tm_\ell]_r+[\nabla\bar p_\ell]_r
+     &\le\cC_N L^{w_\ell},\\
+ [v_{\ell,v}(t)]_r+[D_tv_{\ell,v}(t)]_r+
+ [p^\circ_{\ell+1,v}(t)]_r
+     &\le\cC_N L^{w_\ell}\beta_v(t)\qquad(s\le t\le T).
+ \end{aligned}
+\end{equation}
+Moreover, on each packet $v\in V_j$, the potentials satisfy
+\[
+ \big[\curl_x Q^{\rm pot}_\ell(t)\big]_{r_{[\ell]}-1}
+ +\big[D_t\curl_x Q^{\rm pot}_\ell(t)\big]_{r_{[\ell]}-1}
+ \le\cC_N L^{w_\ell+1}\beta_v(t)\qquad(s\le t\le T).
+\]
+\end{lemma}
+
+In short, advancing by one order in $h$ loses at most four derivatives
+of the profile and one factor of $L^4$.
+
+\begin{proof}
+We construct the coefficients and verify \eqref{eq:orders} by induction
+on $\ell$, splitting the order-$\ell$ equation at each stage into its
+angle mean and its zero-mean oscillation.
+
+\emph{Step 1: Solving for the angle mean.}
+At order $\ell\ge2$, taking the angle average of the profile equation
+yields the single global linearized Euler system on $[0,T]$,
+\[
+ (D_t+A)m_\ell+\nabla\bar p_\ell=
+ -\langle\Gamma_\ell\rangle-\mathbf1_{\{\ell=2\}} h^{-2}R.
+\]
+The right-hand side depends only on lower-order coefficients and the
+background residual $R$. By the hypotheses of
+Lemma~\ref{lem:single-step-flat}, we have $\sum_{i<j}M_i^{-2}<1/2$,
+$\|\nabla R\|_\infty\le1/2$, and $(H_v+2)T^2\le1$, so
+Lemma~\ref{lem:mean-inverse} applies with $H_*=H_v+2$ and supplies
+smooth solutions $(m_\ell,\bar p_\ell)$ on $[0,T]$. Note that
+multiplying the $\ell=2$ equation by $h^2$ cancels the entire
+background residual $R$.
+
+\emph{Step 2: Solving for the oscillation.}
+Subtracting the mean equation from the full order-$\ell$ equation, we
+define the known zero-mean oscillatory source
+\[
+ f_\ell=-\nabla_x p_\ell^\circ-\Gamma_\ell+\langle\Gamma_\ell\rangle
+        -(D_t+A)\curl_x Q^{\rm pot}_{\ell-1}.
+\]
+In the fast part of $\Gamma_\ell$, the $b=\ell$ term vanishes because
+$k\cdot U_{[1]}=0$, while the $i=\ell$ term involves only the already
+determined component $k\cdot U_{[\ell]}=k\cdot m_\ell
++k\cdot\curl_x Q^{\rm pot}_{\ell-1}$. Thus $f_\ell$ is completely
+known, and we seek $W_\ell\perp k$ and $p_{\ell+1}^\circ$ solving
+$(D_t+A)W_\ell+k\partial_\theta p_{\ell+1}^\circ=f_\ell$. Projecting
+orthogonally and parallel to $k$, we solve
+\[
+ \begin{aligned}
+ D_tW_\ell&=\cL W_\ell+(I-\hat k\hat k^T)f_\ell,\qquad W_\ell(s)=0,\\
+ \partial_\theta p_{\ell+1}^\circ
+ &=\big(k\cdot f_\ell-2k^T A W_\ell\big)/|k|^2 .
+ \end{aligned}
+\]
+Because $(I-\hat k\hat k^T)f_\ell\perp k$ has zero angle mean, the
+first equation preserves $k\cdot W_\ell=0$ and zero mean; since
+$k\cdot(D_t+A)W_\ell=2k^T A W_\ell$, the second equation enforces the
+component parallel to $k$. Setting
+$Q^{\rm pot}_\ell=-|k|^{-2}k\times\partial_\theta^{-1}W_\ell$ completes
+the construction at order $\ell$.
+
+Every term of $f_\ell$ contains at least one oscillatory factor (or its
+derivative), so the support remains contained in the transported $\rho$
+balls. When $j\ge1$, all time derivatives of $V_{[1]}$ and $p_2^\circ$
+vanish at $t=s$ by the definition of $\chi_j$; this flatness at $t=s$
+propagates inductively to $f_\ell$, $W_\ell$, $p_{\ell+1}^\circ$, and
+$Q^{\rm pot}_\ell$ (even in products of $m_i$ with oscillations), so
+their extensions by zero to $t\le s$ are smooth on $[0,T]$.
+
+\emph{Step 3: Inductive order estimates.}
+We first verify our derivative-order budget. The highest profile order
+is $r_{[1]}=8N+16$; the mean equation uses at most $r_{[2]}+3$
+derivatives, and $N+5\le r_{[N]}-1=4N+19$ suffices for frequency
+truncation. Differentiating $F$ and $k$ requires at most one further
+flow derivative at the highest profile order, so $8N+25$ spatial and
+angular derivatives suffice throughout.
+
+The base case $\ell=1$ of \eqref{eq:orders} follows directly from
+Lemma~\ref{lem:polarization}. Now fix $\ell\ge2$ and assume that
+\eqref{eq:orders} holds at all lower orders. Recall that each slow
+derivative costs one derivative order and one factor of $L$, each
+angular derivative costs one order, and $\partial_\theta^{-1}$ is
+bounded at equal order.
+
+For the mean estimate, observe that in \eqref{eq:global-stress} the
+packet sums have disjoint supports for every spatial derivative, so the
+weighted supremum of the sum equals the maximum over nodes $v\in V_j$,
+while the global product $m_b\otimes m_i$ uses the lower-order mean
+bounds. Applying $\divg_x$ followed by \eqref{eq:mean-inverse} consumes
+$r_{[\ell]}+3\le r_{[\ell-1]}$ derivatives and costs
+$L^{w_i+w_b+1+3/2}=L^{w_\ell-3/2}$. At $\ell=2$, the residual $R$ has
+frequency support in $|\xi|\le 2L$, so Bernstein's inequality gives
+$[h^{-2}R]_{r_{[2]}+2}\le C_r L^{-p}$. This establishes the first line
+of \eqref{eq:orders}.
+
+For the potentials, using the commutator
+$[D_t,\partial_i]=-(\partial_i U)\cdot\nabla$, the bounds on $W_\ell$
+and $D_t W_\ell$ at order $r_{[\ell]}$ immediately yield the claimed
+estimate for $\curl_x Q^{\rm pot}_\ell$ at order $r_{[\ell]}-1$. In
+particular, at index $\ell-1$ the completion
+$\curl_x Q^{\rm pot}_{\ell-1}$ and its contribution to $f_\ell$ at
+order $r_{[\ell]}$ are bounded by $\cC_N L^{w_\ell-3}\beta_v(t)$.
+
+Finally, we bound the remaining terms of $f_\ell$ on packet $v$. Both
+$\nabla_x p_\ell^\circ$ and the slow products in $\Gamma_\ell$ use at
+most $r_{[\ell]}+1$ lower-order derivatives and cost $L^{w_\ell-3}$.
+The dominant cost comes from the fast products, where $w_i+w_b=w_\ell$;
+in every nonzero term the $\theta$-differentiated factor has
+$b\le\ell-1$ (so $r_{[\ell]}+1$ derivatives are available), while the
+known factor $k\cdot m_\ell+k\cdot\curl_x Q^{\rm pot}_{\ell-1}$
+requires only order $r_{[\ell]}$. Subtracting $\langle\Gamma_\ell\rangle$
+eliminates all purely mean products, so on packet $v$ at least one
+factor of $\beta_v(t)$ survives in every oscillatory source while all
+other amplitudes are bounded by $K$. Applying the polarization estimate
+of Lemma~\ref{lem:polarization}\textup{(iii)} to $W_\ell$, reading off
+$p_{\ell+1}^\circ$, and adding the completion bound yield the second
+line of \eqref{eq:orders}, closing the induction without ever comparing
+amplitudes across distinct nodes.
+\end{proof}
+
+\subsection{The approximate solution}
+
+We now assemble the expansion coefficients into an exact
+divergence-free field $U_h$ and truncate it in frequency to obtain
+$U_j$. Writing $\mathcal{T}G(t,x)=G(t,x,\phi(t,x)/h)$ for phase
+substitution, the definition of the potentials gives
+\[
+ h^{\ell+1}\curl(\mathcal{T}Q^{\rm pot}_\ell)
+ =h^\ell\mathcal{T}W_\ell+h^{\ell+1}\mathcal{T}\curl_x Q^{\rm pot}_\ell .
+\]
+Summing over $1\le\ell\le N$ and regrouping powers of $h$, we define
+\[
+ \begin{aligned}
+ H_j^{\rm av}&=\sum_{\ell=2}^N h^\ell m_\ell,\qquad
+ O_j=\curl\sum_{\ell=1}^N h^{\ell+1}\mathcal{T} Q^{\rm pot}_\ell,\\
+ U_h&=U+H_j^{\rm av}+O_j
+ =U+\sum_{\ell=1}^N h^\ell\mathcal{T}U_{[\ell]}
+     +h^{N+1}\mathcal{T}\curl_x Q^{\rm pot}_N ,
+ \end{aligned}
+\]
+which is divergence free by construction. Let $S_\Lambda$ be a real,
+even, smooth Fourier multiplier obtained by dilating a fixed profile so
+that its symbol equals $1$ on $|\xi|\le\Lambda/2$ and vanishes for
+$|\xi|>\Lambda$. We define the next approximation $U_j$ and its raw
+Euler error $E^+$ by
+\[
+ U_j=U^+=S_\Lambda U_h,\qquad
+ E^+=\partial_tU_j+U_j\cdot\nabla U_j+\nabla\mathcal TP_h .
+\]
+Because the Leray projection $\PP$ annihilates gradients, the Euler
+residual of $U_j$ is simply $R_j=\PP E^+$.
+
+\begin{lemma}[The approximate solution]\label{lem:approximate}
+The field $U_j$ is smooth, divergence free, and supported in Fourier
+space on $|\xi|\le\Lambda$, and satisfies
+\[
+ \|R_j\|_{C^1}+\|E^+\|_{C^1}
+ \le\cC_N(h^{N-3}L^{4N}+h^{-2}\epsilon_{\rm in})\le\Lambda^{-2p^+}.
+\]
+Its increment $\Delta U_j=U_j-U$ obeys
+\begin{equation}\label{eq:osc-split}
+ \Delta U_j=S_\Lambda(H_j^{\rm av}+O_j),\qquad
+ \|H_j^{\rm av}\|_{C^m}\le L^{-p+m+4.1}\quad(m\le p),\qquad
+ \|O_j\|_\infty\le C\Lambda^{-0.49},
+\end{equation}
+where $O_j$ is supported in $\bigcup_{v\in V_j}\cS_{j,v}(t)$ and
+vanishes for $t\le s$ when $j\ge1$. Furthermore,
+\[
+ U_j=U+h\chi_j a f_\delta(\phi/h)+E_0,\qquad
+ \|E_0\|_\infty\le\cC_N h^2L^4,
+\]
+and its gradient satisfies
+\begin{equation}\label{eq:gradient-expansion}
+ \nabla U_j=A+\chi_j a k^T f'_\delta(\phi/h)+E_\nabla,\qquad
+ \|E_\nabla\|_\infty\le\cC_N h L^4.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We estimate the raw error of $U_h$, decompose the increment $Y=U_h-U$,
+bound the high-frequency truncation tail $Y^{\rm hi}=(I-S_\Lambda)Y$,
+and combine the resulting estimates to control $E^+$ and $R_j$.
+
+\emph{Step 1: Error before frequency truncation.}
+Note that $U_h$ includes one extra terminal coefficient
+$h^{N+1}\mathcal{T}\curl_x Q^{\rm pot}_N$ beyond order $N$. By
+Lemma~\ref{lem:coefficients} at $\ell=N$, this coefficient and its
+material derivative have order $r_{[N]}-1$ and norm at most
+$\cC_N L^{4N-3}$; its interaction with $U$ occurs through $D_t+A$, and
+its interaction with any increment carries an extra factor of $h$ that
+absorbs any fast derivative. Consequently, all terms through order $h^N$
+remain cancelled except for the first-order startup defect
+$h\dot\chi_j a f_\delta(\phi/h)$.
+
+Set $E_h=D_t U_h+(U_h-U)\cdot\nabla U_h+\nabla\mathcal{T}P_h$. At each
+remaining power $h^d$ ($N+1\le d\le 2N+2$), slow products cost at most
+$L^{4(d-2)+1}$ and fast products cost at most $L^{4(d-1)}$ (up to
+$\cC_N$), which also bounds the terminal pressure gradient and the
+material derivative of the terminal velocity term. Since $hL\le1$, the
+chain rule gives $\|\mathcal{T}G\|_{C^r}\le\cC_r h^{-r}[G]_r$. For the
+startup defect when $j\ge1$, we use
+$|\dot\chi_j|\le C\sqrt{M_{j-1}}\le CK$ together with the bound
+$\epsilon_{\rm in}$ from \eqref{eq:wave-inputs} on the support of
+$\dot\chi_j$. Summing over $d$ with $hL^4<1/2$ yields
+\[
+ \|E_h\|_{C^r}\le\cC_N
+ (h^{N+1-r}L^{4N}+h^{1-r}\epsilon_{\rm in})\qquad(0\le r\le3).
+\]
+
+\emph{Step 2: Bounds on the increment.}
+Let $Y=U_h-U=H_j^{\rm av}+O_j$. Because $U$ is supported in
+$|\xi|\le L\le\Lambda/2$, we have $S_\Lambda U=U$ and hence
+$\Delta U_j=S_\Lambda Y$. Summing $h^\ell L^{m+w_\ell}$ from $\ell=2$
+gives the $C^m$ bound on $H_j^{\rm av}$ in \eqref{eq:osc-split}, while
+$\cC_N h\le\Lambda^{-0.49}$ gives $\|O_j\|_\infty\le C\Lambda^{-0.49}$.
+The support and early-vanishing properties of $O_j$ follow directly
+from those of the potentials $Q^{\rm pot}_\ell$ in
+Lemma~\ref{lem:coefficients}.
+
+\emph{Step 3: The frequency truncation tail.}
+Set $Y^{\rm hi}=(I-S_\Lambda)Y$, so that $U_j=U_h-Y^{\rm hi}$. Because
+$Y$ oscillates at wavelength $h$ whereas $S_\Lambda$ cuts off only
+above frequency $\Lambda/2=h^{-2}/2$, this tail is tiny. Explicitly,
+the chain rule yields $\|Y\|_{C^m}\le\cC_N h^{1-m}$ for $m\le N+5$,
+and $\|D_t Y\|_{C^m}\le\cC_N h^{1-m}$ together with
+$\|\partial_t Y\|_{C^m}\le\cC_N h^{-m}$ for $m\le N+4$. Let
+$\mathcal{K}$ denote the Euclidean kernel of $S_\Lambda$ at unit scale;
+since its Fourier symbol equals $1$ near zero, $\int\mathcal{K}=1$ and
+all higher moments $\int y^\nu\mathcal{K}(y)\,dy$ ($|\nu|\ge1$) vanish.
+Expanding the periodic lift of $Y$ at $x-y/\Lambda$ around $x$ through
+order $N-1$, the integrated remainder costs $C_N\Lambda^{-N}=C_N h^{2N}$
+times the supremum of the $N$th spatial derivatives. Applying this to
+spatial derivatives of $Y$ and $\partial_t Y$ gives
+\[
+ \|Y^{\rm hi}\|_{C^m}\le\cC_N h^{N+1-m},\qquad
+ \|\partial_t Y^{\rm hi}\|_{C^m}\le\cC_N h^{N-m}\qquad(m\le4).
+\]
+In particular, all terms of $Y$ beyond the leading wave
+$h\chi_j a f_\delta(\phi/h)$ start at order $h^2 L^4$ by
+Lemma~\ref{lem:coefficients}, and $\|Y^{\rm hi}\|_\infty\le\cC_N h^{N+1}$,
+establishing the expansion for $U_j$ and the bound on $E_0$.
+Differentiating the leading term and combining \eqref{eq:orders} with
+$\|Y^{\rm hi}\|_{C^1}\le\cC_N h^N$ yields \eqref{eq:gradient-expansion}.
+
+\emph{Step 4: The residual.}
+Substituting $U_j=U_h-Y^{\rm hi}$ into the definition of $E^+$ gives
+\[
+ E^+=E_h-\partial_t Y^{\rm hi}-U_h\cdot\nabla Y^{\rm hi}
+      -Y^{\rm hi}\cdot\nabla U_h+Y^{\rm hi}\cdot\nabla Y^{\rm hi}.
+\]
+Since $\|U_h\|_{C^m}\le\cC_N h^{-m}$ for $m\le4$, distributing three
+derivatives across $U_h\cdot\nabla Y^{\rm hi}$ (placing $a$ on $U_h$)
+costs $\cC_N h^{-a}h^{N+1-(4-a)}=\cC_N h^{N-3}$, and the remaining
+truncation terms obey the same bound. By the Sobolev embedding
+$H^3\hookrightarrow C^1$ and boundedness of $\PP$ on $H^3$, we conclude
+that
+\[
+ \|R_j\|_{C^1}\le C\|E^+\|_{C^3}
+ \le\cC_N(h^{N-3}L^{4N}+h^{-2}\epsilon_{\rm in}).
+\]
+Using \eqref{eq:F2}, the two exponents in base $\Lambda$ are bounded by
+$-12p^++3/2+(96p^++1/10)/p\le -10p^+$ and
+$1+1/(10p)-40p^+\le -38p^+$, respectively. This proves the bounds on
+$R_j$ and $E^+$ with ample room to spare.
+\end{proof}
+
+\subsection{The relative flow}\label{sec:rel-flow}
+
+It remains to bound the new flow deformation $F_j$ and its inverse
+$F_j^{-1}$. Integrating \eqref{eq:gradient-expansion} directly in time
+would produce an unacceptable exponential of a power of $M$. Instead,
+we factor the new flow through the old one via $Z=X^{-1}\circ X_j$: in
+the labels of $X$, the leading linearized matrix is nilpotent, which
+eliminates the exponential growth completely.
+
+\begin{lemma}[The relative flow]\label{lem:relative-flow}
+Define the relative flow $Z=X^{-1}\circ X_j$ on $[0,T]\times\T^3$.
+Then $\|Z-\mathrm{id}\|_\infty\le\cC_N h\le\rho/12$, and $Z$ solves
+\begin{equation}\label{eq:relative-flow}
+ \begin{aligned}
+ \dot Z&=hB_{\rm osc}(t,Z,\phi_0(Z)/h)+e(t,Z),\\
+ B_{\rm osc}(t,y,\theta)&=F(t,y)^{-1}\chi_j(t)a^\#(t,y) f_\delta(\theta),\\
+ \|e\|_\infty&\le\cC_N h^2L^4,\qquad
+ \|\nabla_y e\|_\infty\le\cC_N h L^4 .
+ \end{aligned}
+\end{equation}
+Each trajectory of $Z$ visits at most one packet. Inside packet $v$, we
+have $k_{0,v}\cdot B_{\rm osc}=0$ and
+\begin{equation}\label{eq:flow-linear}
+ \partial_t D_\alpha Z=(\cN+\cE)D_\alpha Z,\qquad
+ \cN=(\partial_\theta B_{\rm osc}) k_{0,v}^T,\qquad
+ \|\cE\|_\infty\le\cC_N hL^4 ,
+\end{equation}
+while outside all packets the same equation holds with $\cN=0$.
+Consequently,
+\[
+ \|F_j\|_\infty+\|F_j^{-1}\|_\infty\le C(B+B^3M).
+\]
+\end{lemma}
+
+\begin{proof}
+Differentiating $X(t,Z(t,\alpha))=X_j(t,\alpha)$ in time gives
+$\dot Z=F(t,Z)^{-1}\Delta U_j^\#(t,Z)$, where the variable $y$ in
+\eqref{eq:relative-flow} denotes the spatial argument prior to
+evaluation at $Z(t,\alpha)$. Inserting the velocity expansion from
+Lemma~\ref{lem:approximate} yields \eqref{eq:relative-flow} with
+$e=F^{-1}E_0^\#$. The bound on $\|e\|_\infty$ is immediate, and the
+bound on $\|\nabla_y e\|_\infty$ follows from
+\eqref{eq:gradient-expansion}, since
+$\nabla E_0=E_\nabla-h\chi_j f_\delta(\phi/h)\nabla a$ and
+differentiating $F^{-1}$ costs at most $\cC_N L$.
+
+Integrating \eqref{eq:relative-flow} in time gives
+$\|Z-\mathrm{id}\|_\infty\le\cC_N h\le\rho/12$ before any derivative of
+$Z$ is estimated. Since the packet centers are separated by at least
+$12\rho$ by \eqref{eq:flat-sep}, each trajectory of $Z$ visits at most
+one packet. Inside packet $v$, the identities $k^\#=F^{-T}k_{0,v}$ and
+$a\perp k$ imply $k_{0,v}\cdot B_{\rm osc}=0$. Differentiating
+\eqref{eq:relative-flow} with respect to $\alpha$ therefore yields
+\eqref{eq:flow-linear} with $\cE=h\nabla_y B_{\rm osc}+\nabla_y e$,
+where differentiating $B_{\rm osc}$ at fixed $\theta$ costs at most
+$\cC_N L$.
+
+Crucially, the fixed covector $k_{0,v}$ annihilates
+$\partial_\theta B_{\rm osc}$ at every time along a trajectory, so
+$\cN(t)\cN(r)=0$ for all $t,r\in[0,T]$. The principal propagator of
+$\partial_t-\cN$ from $r$ to $t$ and its inverse are therefore given
+explicitly by $I\pm\int_r^t\cN$. Using $|k_{0,v}|\le2B$,
+$|a|\le2\beta_v$, and $|f'_\delta|\le1$, both have operator norm at
+most $B_0=1+CB^2M$. Applying variation of constants forwards and
+backwards in time bounds both full propagators by
+\[
+ B_0\exp(\cC_N B_0 h L^4)\le 2B_0,
+\]
+because $\cC_N B_0 h L^4\le\log 2$. Since $F_j=F(t,Z)D_\alpha Z$, the
+claimed bound on $\|F_j\|_\infty+\|F_j^{-1}\|_\infty$ follows
+immediately.
+\end{proof}
+
+We now assemble the results of
+Sections~\ref{sec:phase-pol}--\ref{sec:rel-flow} to complete the proof
+of the single-step branching lemma.
+
+\begin{proof}[Proof of Lemma~\ref{lem:single-step-flat}]
+Lemma~\ref{lem:approximate} already provides the smooth divergence-free
+field $U_j$ supported in $|\xi|\le\Lambda$ together with the residual
+bound $\|R_j\|_{C^1}\le\Lambda^{-2p^+}$ in \eqref{eq:step-output}. It
+remains to verify the increment, pressure, and deformation estimates.
+
+\emph{Increment bounds.}
+The uniform velocity bound in \eqref{eq:G4-branch} follows directly
+from \eqref{eq:osc-split}. The gradient bound in \eqref{eq:G4-branch}
+follows from \eqref{eq:gradient-expansion}, since $|a||k|\le3G_v\le6M$
+on each packet by Lemma~\ref{lem:polarization}\textup{(ii)}. When
+$j\ge1$ and $t\le s$, the oscillatory part $O_j$ vanishes, so
+\eqref{eq:osc-split} and the uniform $L^1$ kernel bound for $S_\Lambda$
+yield \eqref{eq:early} (incorporating that kernel constant into $C(p)$).
+
+\emph{Pressure Hessian upper bound.}
+On the support of $a$, the leading term with two fast derivatives in
+$\nabla^2(h^2\mathcal{T}p_2^\circ)$ equals
+\[
+ -2(\hat k^T A\hat a)|a||k|\chi_j f'_\delta(\phi/h)\,\hat k\hat k^T,
+\]
+and it vanishes where $a=0$. Although this matrix can have norm of
+order $BM$ at the wave peaks, it enters there with a negative
+(favorable) sign. Because $\hat k^T A\hat a>0$ by
+Lemma~\ref{lem:polarization}\textup{(ii)} and $f_\delta'\ge-C\delta$,
+its largest eigenvalue is at most $C\delta BM$ with an absolute
+constant. All remaining terms in $\nabla^2(h^2\mathcal{T}p_2^\circ)$
+cost at most $\cC_N(hL+h^2L^2)$; the mean pressure Hessians cost at
+most $\cC_N h^2 L^5$ in total, and the higher oscillatory Hessians cost
+at most $\cC_N\sum_{\ell=2}^N(hL^4)^{\ell-1}$ by \eqref{eq:orders}.
+From the definitions of $E^+$ and $R_j$, we have
+$\nabla^2 P_j=\nabla^2\mathcal{T}P_h+\nabla R_j-\nabla E^+$. Combining
+$\delta BM=M^{-2.99}$ with Lemma~\ref{lem:approximate}, we obtain
+\[
+ \cH(P_j)\le\cH(P)+CM^{-2.99}+\cC_N(hL^8+h^{-2}\epsilon_{\rm in})
+ \le\cH(P)+M^{-2}.
+\]
+
+\emph{Deformation bound.}
+By Lemma~\ref{lem:relative-flow}, we have
+$\|F_j\|_\infty+\|F_j^{-1}\|_\infty\le C(B+B^3M)=O(M^{1.03})$.
+Combining this with \eqref{eq:osc-split} and
+\eqref{eq:gradient-expansion} establishes the final bound in
+\eqref{eq:step-output} and completes the proof.
+\end{proof}

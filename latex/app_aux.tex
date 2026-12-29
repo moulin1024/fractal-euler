@@ -1,0 +1,160 @@
+\section{Auxiliary estimates}\label{app:aux}
+
+This appendix contains two self-contained technical proofs deferred
+from Sections~\ref{sec:notation} and~\ref{sec:engine}: the uniform
+parameter comparisons of Lemma~\ref{lem:F3-F4} and the endpoint
+variational inversion of Lemma~\ref{lem:mean-inverse}.
+
+\subsection{Proof of Lemma~\ref{lem:F3-F4}}
+
+\begin{proof}[Proof of Lemma~\ref{lem:F3-F4}]
+Since $\log D_i=(i+3)^2$ and $\log(1/\kappa_0)=q^2$, summing the
+logarithms of the ratios gives
+\[
+ q^2+cj^3\le\log(1/\kappa_j)\le q^2+C(j+3)^3 .
+\]
+On the other hand $\log M_j=q^3\,400^j$. Hence the logarithm of the
+first left side in \eqref{eq:F3}, divided by $\sigma_j$, is $O(q^{-1})$
+uniformly in $j$. This gives the first bound for large $q$. For the
+second bound we use $\log Q_{j+2}\le q+(j+2)\log(p_0+j+2)$ and obtain
+\[
+ \log(100Q_{j+2}\sqrt{\kappa_j}/c_1)
+ \le C+q-q^2/2+(j+2)\log(p_0+j+2)-c'j^3 .
+\]
+The last two terms together have a finite supremum over $j$, so the
+right side is negative for large $q$.
+
+For \eqref{eq:F4}, the ratio of successive $d_j$ is $400^\gamma/p_j$,
+which tends to zero for fixed $Q_{-1}$. This gives the first limit.
+For the second, fix an integer $m>p_0+2\cdot400^\gamma$. If
+$Q_{-1}\ge W(m)$ the degree reaches $m$ within $m$ steps and $d_j$ then
+decreases at least geometrically. The first $m+1$ terms are
+$O_{m,\gamma}(q^{3\gamma}/Q_{-1})$, which tends to zero.
+\end{proof}
+
+\subsection{Proof of Lemma~\ref{lem:mean-inverse}}
+
+\begin{proof}[Proof of Lemma~\ref{lem:mean-inverse}]
+We pass to label coordinates, where the divergence constraint does not
+move with the flow, and obtain the displacement from the Lax--Milgram
+theorem. Difference quotients then control spatial derivatives in
+$L^2$. One time derivative, read off from the equation, turns
+$L^2$ bounds in time into uniform bounds. The factor
+$L^{3/2}$ only comes from Sobolev embedding in the last step.
+
+\emph{Step 1 (The variational problem in label coordinates).}
+Set $\xi^\#=Fw$ and $b=D_t\xi-A\xi$. By $F_t=A^\#F$ and
+$D_tA=-A^2-H$ this gives
+\[
+ b^\#=Fw_t,\qquad (D_t+A)b=D_t^2\xi+H\xi .
+\]
+Pushforward by $F$ preserves the
+divergence-free condition since $F^T(\nabla\psi)^\#=\nabla_\alpha\psi^\#$
+and $\det F=1$. Let $\cV$ be the divergence-free
+label $L^2$ space including constants. We look for
+$w\in H^1_0(0,T;\cV)$ such that, for all $z$ in the same space,
+\[
+ \cB(w,z)=\int\big((Fw)_t\cdot(Fz)_t-H^\#Fw\cdot Fz\big)
+           =-\int g\cdot z,\qquad g=F^T f^\#.
+\]
+The integrals are over space and time. This is the weak form of the
+equation tested against divergence-free displacements that vanish at
+both endpoints.
+
+We first check that $\cB$ is coercive. Poincar\'e's inequality in time,
+applied to $Fw$, together with $\sym H\le H_*I$ and $H_*T^2\le1$ gives
+\[
+ \cB(w,w)\ge(1-\pi^{-2})\|(Fw)_t\|_2^2
+\ge cK^{-4}\|w_t\|_2^2 ,
+\]
+where the second inequality uses
+$w_t=F^{-1}((Fw)_t-A^\# Fw)$ and Poincar\'e once more. Only $\sym H$
+enters here, and the inequality uses that $w$ vanishes at the endpoints.
+To see that $\cB$ is continuous, subtract $\partial_t[(F_t w)\cdot Fz]$ inside
+the integral. By $F_{tt}=-H^\#F$ this cancels the full $H^\#$ term, and
+\[
+ \cB(w,z)=\int (G w_t)\cdot z_t+(Jw_t)\cdot z,\quad
+ G=F^TF,\qquad J=F_t^TF-F^TF_t .
+\]
+Thus Lax--Milgram applies. Only the displacement
+has prescribed endpoints.
+
+\emph{Step 2 (Weighted bounds for the flow coefficients).}
+We next show that $F,F^{-1},F_t,G,J$ have weighted bounds $\cC_m$.
+In the differentiated flow equation the highest derivative propagates
+by $F(t)F(r)^{-1}$. In the remaining terms Bernstein's inequality for
+$\partial^a U$ costs $L^{a-1}$, and the $a$ flow derivatives cost
+$L^{d-a}$ by induction. Hence
+$\|\nabla_\alpha^d X\|_\infty\le \cC_d L^{d-1}$ for $d\ge1$.
+Differentiating the inverse identity gives
+the same bounds for $X^{-1}$. This proves the claim. It also shows that
+composition in either direction costs at most
+$\cC_m$ in both weighted norms, using volume preservation for $L^2$.
+
+\emph{Step 3 (Spatial regularity by difference quotients).}
+Let $B_m=\|w_t\|_{L_t^2 H_L^m}$, $B_{-1}=0$. We show by induction on
+$m$ that
+\[
+ B_m\le\cC_m T\|g\|_{L_t^2 H_L^m}.
+\]
+At order zero test by
+$w$ and use $\|w\|_2\le T\|w_t\|_2$. For $m\ge1$ put
+$D=L^{-1}\nabla_\alpha$ and let $\tau_h$ translate by $h$ in one
+label coordinate. Apply $\Delta_h=(\tau_h-I)/(Lh)$ to the weak
+equation at order $D^\nu$, $|\nu|=m-1$. For $P_0\in\{G,J\}$ we have
+\[
+ \Delta_h D^\nu(P_0w_t)=(\tau_h P_0)\partial_t(\Delta_h D^\nu w)+E_{P_0},
+ \qquad \|E_{P_0}\|_2\le\cC_m B_{m-1}.
+\]
+Indeed a difference falling on $D^\nu w_t$ occurs only in the
+displayed leading term. In an earlier commutator a difference on
+the unknown costs at most $m-1$ derivatives in total.
+
+The translated
+bilinear form has the same coercivity constant. Translation preserves
+$\cV$ and both endpoint conditions, so we may test by $z=\Delta_h D^\nu w$.
+The $E_G$ term pairs with $z_t$, while $E_J$ and the
+force pair with $z$ and gain a factor $T$. Passing to
+weak limits as $h\to0$ gives
+\[
+ B_m\le\cC_m\big(T\|g\|_{L_t^2 H_L^m}+(1+T)B_{m-1}\big),
+\]
+which closes the induction.
+
+\emph{Step 4 (Time regularity and uniform-in-time bounds).}
+To pass from $L^2$ to uniform bounds in time we also need $w_{tt}$.
+At each time the compression $\cM=\PP_\alpha G|_{\cV}$ is self-adjoint
+and $\cM\ge K^{-2}I$. We first check that $\cM^{-1}$ acts on
+$\cV\cap H_L^m$. In $\cM b_0=g_0$ the same differences commute
+with $\PP_\alpha$. Testing against $\Delta_h D^\nu b_0$ and using
+the lower bound for the translated compression gives, for $m\ge1$,
+\[
+ \|b_0\|_{H_L^m}\le\cC_m\big(\|g_0\|_{H_L^m}+\|b_0\|_{H_L^{m-1}}\big).
+\]
+Thus the inverse on $\cV\cap H_L^m$ has norm at most $\cC_m$.
+The weak equation gives $(\cM w_t)_t=\PP_\alpha(Jw_t+g)$ in
+$L^2_t H_L^m$. Multiplication by $\cM^{-1}(t)$ preserves $H^1_t H_L^m$
+since the inverse is smooth in operator norm by the inverse identity.
+Thus $w_t\in H^1_t H_L^m$, so the derivative may be expanded, and
+\[
+ \cM w_{tt}=\PP_\alpha(g-2F^TF_t w_t),\qquad
+ \|w_{tt}\|_{L_t^2H_L^m}\le\cC_m\|g\|_{L_t^2H_L^m}.
+\]
+Repeated time differentiation gives smoothness for smooth data.
+For the quantitative bound we use only the one-dimensional Sobolev
+inequality
+\[
+ \sup_t\|w_t(t)\|_{H_L^m}\le T^{-1/2}B_m+T^{1/2}\|w_{tt}\|_{L_t^2H_L^m}
+ \le\cC_m T\sup_t\|g(t)\|_{H_L^m}.
+\]
+
+\emph{Step 5 (Pressure recovery and Sobolev embedding).}
+All divergence-free test fields occur under pushforward, so the
+remaining force is a periodic gradient. Since
+$\divg D_tb=\divg(Ab)$, we have
+$\nabla q=(I-\PP)(f-2Ab)$. This controls $\nabla q$ and $D_t b$
+in $H_L^m$ uniformly in time. Finally Fourier Cauchy--Schwarz and
+$\sum_{\xi\in\Z^3}(1+|\xi|^2/L^2)^{-2}\le CL^3$ bound the
+supremum norms by $L^{3/2}$ times the $H_L^{m+2}$ norms, which
+gives \eqref{eq:mean-inverse}.
+\end{proof}

@@ -1,0 +1,139 @@
+\documentclass[11pt]{article}
+
+\usepackage[hmargin=1.08in,vmargin=1.05in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{authblk}
+\usepackage{tocloft}
+\usepackage{enumitem}
+\usepackage{booktabs,array}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,decorations.pathreplacing}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=teal!55!black,urlcolor=blue!60!black]{hyperref}
+
+\numberwithin{equation}{section}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{openproblem}[theorem]{Open Problem}
+
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Sph}{\mathbb{S}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\slthree}{\mathfrak{sl}_3(\mathbb{R})}
+\DeclareMathOperator{\curl}{curl}
+\DeclareMathOperator{\divg}{div}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\ax}{ax}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\sym}{sym}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dimH}{\dim_{\mathcal{H}}}
+
+
+\hypersetup{pdftitle={Fractal blowup in unforced three-dimensional Euler flows},
+  pdfauthor={Mou Lin},bookmarksnumbered=true}
+\allowdisplaybreaks[1]
+\setcounter{tocdepth}{1}
+\setlength{\cftbeforesecskip}{1pt}
+\renewcommand{\cftsecfont}{\normalfont}
+\renewcommand{\cftsecpagefont}{\normalfont}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+
+\title{Fractal blowup in unforced three-dimensional Euler flows}
+\author{Mou Lin}
+\affil{Max Planck Computing and Data Facility\\
+  Gie\ss enbachstra\ss e 2, 85748 Garching, Germany\\
+  \href{mailto:mou.lin@mpcdf.mpg.de}{\texttt{mou.lin@mpcdf.mpg.de}}}
+\date{Revised research draft, December 27, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We establish \emph{fractal blowup} for the unforced three-dimensional
+incompressible Euler equations: for every $0\le D\le3$ we construct smooth
+periodic solutions that blow up in finite time on a compact set of
+Hausdorff dimension $D$. They start arbitrarily close to any given smooth
+divergence-free field. The particle flow extends to the blowup time as a
+volume-preserving homeomorphism that preserves this dimension, and the
+singular set has zero volume even at $D=3$. The vorticity diverges
+uniformly at the singular set, and away from it the solution continues
+smoothly past the blowup time.
+No $W^{1,p}$ norm with $p<\infty$ detects this blowup at a fixed time: up
+to and including the blowup time, the solutions stay arbitrarily close to
+the given field in all these norms. Already for a single singular point
+this separates them from the earlier solutions on $\T^3$, whose terminal
+vorticity lies in no $L^p$ with $p>2$.
+At the singular set the normalized velocity gradient has a rank-one
+limit. The vorticity direction extends Dini continuously up to the blowup
+time, with modulus $[\log(e/r)]^{-m}$ for every $m>0$, but satisfies no
+uniform H\"older bound. The terminal velocity is not differentiable at
+any singular point.
+\end{abstract}
+\tableofcontents
+
+\input{results}
+\input{main_results}
+\input{notation}
+\input{engine}
+\input{induction}
+\input{geometry}
+\input{directions}
+\section{Open problems}\label{sec:discussion}
+
+The constructions of Theorems~\ref{thm:fractal-blowup}
+and~\ref{thm:directional-regularity} leave two natural questions open.
+
+\begin{openproblem}[Positive-volume blowup]
+Can smooth, unforced periodic solutions of \eqref{eq:euler} blow up on
+a compact singular set of positive three-dimensional Lebesgue measure?
+If the vorticity diverges as $t\uparrow T$ at almost every point of such
+a set, Fatou's lemma rules out the fixed-time $L^p$ stealth of
+Theorem~\ref{thm:fractal-blowup}\textup{(iii)}.
+\end{openproblem}
+
+\begin{openproblem}[Sharp directional moduli]
+What is the sharpest spatial modulus of continuity for $\omega/|\omega|$
+compatible with finite-time blowup between the arbitrary logarithmic
+Dini modulus $[\log(e/r)]^{-m}$ of
+Theorem~\ref{thm:directional-regularity} and uniform H\"older
+continuity?
+\end{openproblem}
+
+\appendix
+\input{handover}
+\input{app_aux}
+\input{app_continuation}
+\input{references}
+\end{document}
